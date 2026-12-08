@@ -1,3 +1,4 @@
+import { findBaselineArea } from '../data/baseline';
 import type { ForecastDay, LocalForecast, WeatherHeadsUp, WeatherIconKind } from '../types';
 
 export interface OpenMeteoForecastPayload {
@@ -166,4 +167,85 @@ export function normalizeOpenMeteoForecast(
     days,
     attribution: 'Weather data by Open-Meteo (CC BY 4.0) using official national weather models.',
   };
+}
+
+interface ClientGeoResult {
+  name?: string;
+  latitude?: number;
+  longitude?: number;
+  country_code?: string;
+  admin1?: string;
+}
+
+async function geocodeClientPlace(
+  query: string,
+  expectedCountryCode: string | undefined,
+  signal?: AbortSignal,
+): Promise<ClientGeoResult | null> {
+  const trimmed = query.trim();
+  if (!trimmed) return null;
+  const res = await fetch(
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(trimmed)}&count=6&language=en&format=json`,
+    { signal },
+  );
+  if (!res.ok) return null;
+  const data = (await res.json()) as { results?: ClientGeoResult[] };
+  const results = Array.isArray(data.results) ? data.results : [];
+  if (results.length === 0) return null;
+
+  if (expectedCountryCode) {
+    const upper = expectedCountryCode.toUpperCase();
+    const matched = results.find(
+      (r) => typeof r.country_code === 'string' && r.country_code.toUpperCase() === upper,
+    );
+    if (matched) return matched;
+  }
+  return results[0] ?? null;
+}
+
+export async function fetchClientForecast(
+  country: string,
+  city: string,
+  signal?: AbortSignal,
+): Promise<LocalForecast | null> {
+  if (!country || country === 'Global') return null;
+
+  try {
+    const area = findBaselineArea(country);
+    const cleanCity = city.trim().slice(0, 80);
+    const primaryQuery = cleanCity || area?.capital || country;
+
+    let geo = await geocodeClientPlace(primaryQuery, area?.code, signal);
+    if (!geo && cleanCity) {
+      geo = await geocodeClientPlace(area?.capital || country, area?.code, signal);
+    }
+
+    if (!geo || typeof geo.latitude !== 'number' || typeof geo.longitude !== 'number') {
+      return null;
+    }
+
+    const forecastUrl =
+      `https://api.open-meteo.com/v1/forecast?latitude=${geo.latitude}&longitude=${geo.longitude}` +
+      `&timezone=auto&forecast_days=7` +
+      `&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m` +
+      `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max,uv_index_max`;
+
+    const res = await fetch(forecastUrl, { signal });
+    if (!res.ok) return null;
+    const rawForecast = (await res.json()) as OpenMeteoForecastPayload;
+    if (!rawForecast.current || !rawForecast.daily?.time?.length) {
+      return null;
+    }
+
+    const locationLabel = cleanCity ? `${cleanCity}, ${country}` : country;
+    const resolvedParts = [geo.name, geo.admin1].filter(
+      (part): part is string => typeof part === 'string' && part.trim().length > 0,
+    );
+    const resolvedPlace =
+      resolvedParts.length > 0 ? Array.from(new Set(resolvedParts)).join(', ') : locationLabel;
+
+    return normalizeOpenMeteoForecast(rawForecast, { locationLabel, resolvedPlace });
+  } catch {
+    return null;
+  }
 }

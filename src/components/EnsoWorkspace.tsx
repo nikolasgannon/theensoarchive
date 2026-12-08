@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { findBaselineServiceById } from '../data/baseline';
 import { RELIEF_SERVICES } from '../data/services';
 import type { EnsoTopic, LocalForecast, UpdateItem, UserSettings } from '../types';
+import { fetchClientForecast } from '../utils/forecast';
 import { getLanguageLocale } from '../utils/locale';
 import {
   loadSavedServiceIds,
@@ -116,10 +117,19 @@ export default function EnsoWorkspace() {
         const res = await fetch(`/api/forecast?${params.toString()}`, {
           signal: controller.signal,
         });
-        if (!res.ok) throw new Error('Failed to load forecast');
-        const data = (await res.json()) as { forecast?: LocalForecast | null };
+        const data = res.ok
+          ? ((await res.json()) as { forecast?: LocalForecast | null })
+          : { forecast: null };
+        let resolvedForecast = data.forecast ?? null;
+        if (!resolvedForecast && !controller.signal.aborted) {
+          resolvedForecast = await fetchClientForecast(
+            effectiveSettings.country,
+            effectiveSettings.city,
+            controller.signal,
+          );
+        }
         if (!cancelled) {
-          setForecast(data.forecast ?? null);
+          setForecast(resolvedForecast);
         }
       } catch {
         // Ignore aborts during location switch
