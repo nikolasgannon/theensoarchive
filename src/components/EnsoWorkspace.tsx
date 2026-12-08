@@ -297,11 +297,11 @@ export default function EnsoWorkspace() {
             <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] text-center">
               <h1
                 id="relief-heading"
-                className="font-heading text-[32px] sm:text-[42px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]"
+                className="font-heading text-[32px] sm:text-[40px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]"
               >
                 What do you need help with?
               </h1>
-              <p className="mt-[10px] max-w-[680px] mx-auto text-[16px] leading-[1.55] text-[#4A5568]">
+              <p className="mt-[10px] max-w-[680px] mx-auto text-[16px] leading-[1.6] text-[#4A5568]">
                 Built in response to the 2026–27 El Niño, one of the strongest events on record. Putting as many local resources as possible in one place for floods, drought, heat, storms, and everyday support.
               </p>
 
@@ -381,12 +381,12 @@ export default function EnsoWorkspace() {
                       </span>
                     )}
                     <div className="space-y-[4px] min-w-0">
-                      <span className="block font-heading text-[18px] font-extrabold text-[#174EA6]">
+                      <span className="block font-heading text-[18px] font-bold leading-[1.3] text-[#174EA6]">
                         {forecast
                           ? `${forecast.current.tempC}°C, ${forecast.current.condition}`
                           : 'Local weather'}
                       </span>
-                      <p className="text-[14px] leading-[1.5] text-[#334155]">
+                      <p className="text-[15px] leading-[1.55] text-[#334155]">
                         {forecast
                           ? `See the 7-day forecast and alerts for ${forecast.locationLabel}`
                           : 'Check your 7-day local forecast and weather alerts'}
@@ -407,10 +407,10 @@ export default function EnsoWorkspace() {
                   className="w-full text-start rounded-[24px] bg-[#FFF1E5] hover:bg-[#FFE5D0] p-[22px] sm:p-[24px] flex items-center justify-between gap-[16px] transition-colors cursor-pointer"
                 >
                   <div className="space-y-[4px] min-w-0">
-                    <span className="block font-heading text-[18px] font-extrabold text-[#9A3C00]">
+                    <span className="block font-heading text-[18px] font-bold leading-[1.3] text-[#9A3C00]">
                       Understand El Niño and La Niña
                     </span>
-                    <p className="text-[14px] leading-[1.5] text-[#4A3B32]">
+                    <p className="text-[15px] leading-[1.55] text-[#4A3B32]">
                       See how the 2026–27 El Niño affects local floods, heat, and drought
                     </p>
                   </div>

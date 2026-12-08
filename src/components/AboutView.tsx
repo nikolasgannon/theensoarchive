@@ -12,9 +12,9 @@ export function AboutView({
   return (
     <div className="w-full text-start">
       {/* Same soft top hero band and 1080px page rails as the main Relief page */}
-      <section className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[36px] sm:pt-[48px] pb-[28px]">
-        <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] space-y-[12px]">
-          <h1 className="font-heading text-[32px] sm:text-[42px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]">
+      <section className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[36px] sm:pt-[48px] pb-[20px]">
+        <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] space-y-[10px]">
+          <h1 className="font-heading text-[32px] sm:text-[40px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]">
             About The ENSO Archive
           </h1>
           <p className="text-[16px] leading-[1.6] text-[#4A5568]">
@@ -23,10 +23,10 @@ export function AboutView({
         </div>
       </section>
 
-      <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pt-[12px] pb-[56px] space-y-[40px]">
+      <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pt-[8px] pb-[56px] space-y-[40px]">
         <div className="space-y-[28px]">
           <section className="space-y-[8px]">
-            <h2 className="font-heading text-[20px] font-bold leading-[1.3] text-[#1D2433]">
+            <h2 className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]">
               Everyday life and severe weather
             </h2>
             <div className="space-y-[10px] text-[15px] leading-[1.65] text-[#4A5568]">
@@ -40,7 +40,7 @@ export function AboutView({
           </section>
 
           <section className="space-y-[8px]">
-            <h2 className="font-heading text-[20px] font-bold leading-[1.3] text-[#1D2433]">
+            <h2 className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]">
               Local help first
             </h2>
             <p className="text-[15px] leading-[1.65] text-[#4A5568]">
@@ -49,7 +49,7 @@ export function AboutView({
           </section>
 
           <section className="space-y-[8px]">
-            <h2 className="font-heading text-[20px] font-bold leading-[1.3] text-[#1D2433]">
+            <h2 className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]">
               Where the information comes from
             </h2>
             <p className="text-[15px] leading-[1.65] text-[#4A5568]">
@@ -58,7 +58,7 @@ export function AboutView({
           </section>
 
           <section className="space-y-[8px]">
-            <h2 className="font-heading text-[20px] font-bold leading-[1.3] text-[#1D2433]">
+            <h2 className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]">
               Private by default
             </h2>
             <p className="text-[15px] leading-[1.65] text-[#4A5568]">
@@ -76,7 +76,7 @@ export function AboutView({
             <div className="space-y-[12px]">
               <h2
                 id="about-ai-heading"
-                className="font-heading text-[20px] font-bold leading-[1.3] text-[#174EA6]"
+                className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#174EA6]"
               >
                 Why AI is optional and never built in
               </h2>
@@ -114,7 +114,7 @@ export function AboutView({
             <div className="space-y-[12px]">
               <h2
                 id="open-source-heading"
-                className="font-heading text-[20px] font-bold leading-[1.3] text-[#145C2E]"
+                className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#145C2E]"
               >
                 Free, open source, and community built
               </h2>

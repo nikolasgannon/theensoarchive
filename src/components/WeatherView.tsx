@@ -299,7 +299,7 @@ export function WeatherView({
       <section className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[36px] sm:pt-[48px] pb-[20px]">
         <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-[16px]">
           <div className="space-y-[10px]">
-            <h1 className="font-heading text-[32px] sm:text-[42px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]">
+            <h1 className="font-heading text-[32px] sm:text-[40px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]">
               {hasSpecificCountry ? `Weather for ${locationLabel}` : 'Local weather'}
             </h1>
             <p className="text-[16px] leading-[1.6] text-[#4A5568]">
@@ -325,7 +325,7 @@ export function WeatherView({
         </div>
       </section>
 
-      <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pt-0 pb-[56px] space-y-[48px]">
+      <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pt-[8px] pb-[56px] space-y-[40px]">
         {/* Local 7-day forecast section */}
         <section aria-label="Local 7-day forecast" className="space-y-[18px]">
 
@@ -475,7 +475,7 @@ export function WeatherView({
             <div>
               <h2
                 id="updates-heading"
-                className="font-heading text-[22px] sm:text-[26px] font-extrabold leading-[1.2] text-[#1D2433]"
+                className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
               >
                 News and alerts
               </h2>
@@ -549,10 +549,10 @@ export function WeatherView({
                     <UpdateKindIcon kind={kind} />
 
                     <div className="flex-1 min-w-0 space-y-[4px]">
-                      <span className="block max-w-[720px] font-heading text-[17px] sm:text-[18px] font-bold leading-[1.3] text-[#1D2433] group-hover:text-[#174EA6] transition-colors">
+                      <span className="block max-w-[720px] font-heading text-[18px] font-bold leading-[1.3] text-[#1D2433] group-hover:text-[#174EA6] transition-colors">
                         {cleanTitle}
                       </span>
-                      <p className="max-w-[720px] text-[14px] sm:text-[15px] leading-[1.55] text-[#4A5568] line-clamp-2">
+                      <p className="max-w-[720px] text-[15px] leading-[1.6] text-[#4A5568] line-clamp-2">
                         {cleanSummary}
                       </p>
                       <div className="pt-[4px] flex flex-wrap items-center gap-x-[12px] gap-y-[6px] text-[13px] font-medium text-[#5C667A]">

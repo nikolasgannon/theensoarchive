@@ -94,7 +94,7 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
     <div className="w-full text-start">
       <section className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[36px] sm:pt-[48px] pb-[20px]">
         <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] space-y-[10px]">
-          <h1 className="font-heading text-[32px] sm:text-[42px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]">
+          <h1 className="font-heading text-[32px] sm:text-[40px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]">
             Understand El Niño and La Niña
           </h1>
           <p className="text-[16px] leading-[1.6] text-[#4A5568]">
@@ -103,16 +103,15 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
         </div>
       </section>
 
-      <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pt-0 pb-[56px] space-y-[44px]">
-        {/* Section 1 — What is ENSO? */}
-        <section aria-labelledby="what-is-enso-heading" className="space-y-[16px]">
+      <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pt-[8px] pb-[56px] space-y-[40px]">
+        <section aria-labelledby="what-is-enso-heading" className="space-y-[10px]">
           <h2
             id="what-is-enso-heading"
-            className="font-heading text-[22px] sm:text-[26px] font-extrabold leading-[1.2] text-[#1D2433]"
+            className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
           >
             What is ENSO?
           </h2>
-          <div className="space-y-[12px] text-[15px] leading-[1.65] text-[#4A5568]">
+          <div className="space-y-[10px] text-[15px] leading-[1.65] text-[#4A5568]">
             <p>
               ENSO stands for the El Niño–Southern Oscillation, a natural cycle of warming and cooling across the central and eastern Pacific Ocean that shifts where rain, heat, drought, and storms land around the world.
             </p>
@@ -120,53 +119,23 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
               Normally, steady winds push warm surface water west towards Australia and Asia. When those winds weaken or reverse, warm water builds in the eastern Pacific instead. The 2026–27 El Niño is one of the strongest warming events on record, landing on top of already warmer oceans and pushing floods, heatwaves, drought, and storms harder than past cycles.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-[12px] pt-[4px]">
-            <div className="rounded-[20px] bg-[#FFF1E5] p-[20px] space-y-[6px]">
-              <h3 className="font-heading text-[17px] font-extrabold text-[#9A3C00]">
-                El Niño (Warm phase)
-              </h3>
-              <p className="text-[14px] leading-[1.55] text-[#4A5568]">
-                Warm water builds in the eastern Pacific, as we are seeing through 2026–27. Often brings hotter, drier conditions and bushfire risk to Australia and Southeast Asia, and heavy rain or floods to coastal South America.
-              </p>
-            </div>
-
-            <div className="rounded-[20px] bg-[#E7F6EC] p-[20px] space-y-[6px]">
-              <h3 className="font-heading text-[17px] font-extrabold text-[#145C2E]">
-                ENSO-Neutral (Near normal)
-              </h3>
-              <p className="text-[14px] leading-[1.55] text-[#4A5568]">
-                Pacific Ocean temperatures sit close to average, so local weather systems and nearby ocean warmth drive day-to-day conditions.
-              </p>
-            </div>
-
-            <div className="rounded-[20px] bg-[#E8F3FF] p-[20px] space-y-[6px]">
-              <h3 className="font-heading text-[17px] font-extrabold text-[#154A96]">
-                La Niña (Cool phase)
-              </h3>
-              <p className="text-[14px] leading-[1.55] text-[#4A5568]">
-                Stronger winds push warm water west. Often brings heavier rain, cyclones, and flooding to Australia and the western Pacific, with drier weather across parts of the Americas and East Africa.
-              </p>
-            </div>
-          </div>
         </section>
 
-        {/* Section 2 — The 2026-27 El Niño right now */}
         {latestOni && (
-          <section aria-labelledby="enso-right-now-heading" className="space-y-[16px]">
+          <section aria-labelledby="enso-right-now-heading" className="space-y-[14px]">
             <h2
               id="enso-right-now-heading"
-              className="font-heading text-[22px] sm:text-[26px] font-extrabold leading-[1.2] text-[#1D2433]"
+              className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
             >
               The 2026–27 El Niño right now
             </h2>
             <div className="bg-[#F7FAFF] rounded-[24px] p-[24px] sm:p-[28px] space-y-[20px]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[16px]">
-                <div className="space-y-[6px] max-w-[640px]">
-                  <h3 className="font-heading text-[20px] font-extrabold leading-[1.25] text-[#1D2433]">
+                <div className="space-y-[6px] max-w-[660px]">
+                  <h3 className="font-heading text-[18px] font-bold leading-[1.3] text-[#1D2433]">
                     {currentPhaseCopy.headline}
                   </h3>
-                  <p className="text-[15px] leading-[1.6] text-[#4A5568]">
+                  <p className="text-[15px] leading-[1.65] text-[#4A5568]">
                     {currentPhaseCopy.summary}
                   </p>
                 </div>
@@ -202,16 +171,15 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
           </section>
         )}
 
-        {/* Section 3 — Explore each phase in detail */}
-        <section aria-labelledby="explore-phases-heading" className="space-y-[16px]">
+        <section aria-labelledby="explore-phases-heading" className="space-y-[14px]">
           <div className="space-y-[6px]">
             <h2
               id="explore-phases-heading"
-              className="font-heading text-[22px] sm:text-[26px] font-extrabold leading-[1.2] text-[#1D2433]"
+              className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
             >
-              Explore each phase in detail
+              Explore each phase
             </h2>
-            <p className="text-[15px] leading-[1.6] text-[#4A5568]">
+            <p className="text-[15px] leading-[1.65] text-[#4A5568]">
               Open any topic below to see how each phase works and how climate change makes the 2026–27 El Niño extremes stronger.
             </p>
           </div>
@@ -226,11 +194,11 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
                   onClick={() => onSelectTopic(topic)}
                   className={`w-full text-start p-[24px] rounded-[24px] ${style.surface} ${style.hoverSurface} hover:-translate-y-[2px] hover:shadow-[0_10px_24px_rgba(29,36,51,0.08)] transition-[background-color,transform,box-shadow] duration-150 flex items-start justify-between gap-[16px] cursor-pointer`}
                 >
-                  <div className="space-y-[8px] min-w-0">
-                    <span className={`block font-heading text-[20px] font-extrabold leading-[1.25] ${style.heading}`}>
+                  <div className="space-y-[6px] min-w-0">
+                    <span className={`block font-heading text-[18px] font-bold leading-[1.3] ${style.heading}`}>
                       {topic.title}
                     </span>
-                    <p className="text-[14px] leading-[1.55] text-[#4A5568]">
+                    <p className="text-[15px] leading-[1.6] text-[#4A5568]">
                       {topic.summary}
                     </p>
                   </div>
