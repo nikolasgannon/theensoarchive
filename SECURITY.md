@@ -6,7 +6,7 @@ The ENSO Archive directs people facing severe weather, flooding, drought, heat, 
 
 If you find a security vulnerability, a hijacked or broken crisis domain, or an inaccurate emergency phone number:
 
-1. **Outdated or broken crisis links or phone numbers** Open an issue using the [Suggest or Update a Local Service](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=add-local-service.yml) form so it can be verified and fixed immediately.
+1. **Outdated or broken crisis links or phone numbers** Open an issue using the [Suggest or Update a Local Service](https://github.com/nikolasgannon/theensoarchive/issues/new?template=add-local-service.yml) form so it can be verified and fixed immediately.
 2. **Security vulnerabilities** Please use GitHub's private vulnerability reporting on this repository (under the **Security** tab -> **Report a vulnerability**) rather than posting exploit details in a public issue.
 
 ## Security and privacy commitments

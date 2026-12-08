@@ -145,7 +145,7 @@ export function AboutView({
             </div>
             <div className="pt-[2px] flex flex-wrap items-center gap-[10px]">
               <a
-                href="https://github.com/nikolasgannon/ensoarchive-info"
+                href="https://github.com/nikolasgannon/theensoarchive"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-[6px] h-[42px] px-[18px] rounded-full bg-[#137333] hover:bg-[#0F5C29] text-[#FFFFFF] text-[14px] font-semibold no-underline whitespace-nowrap transition-colors"
@@ -154,7 +154,7 @@ export function AboutView({
                 <span aria-hidden="true">↗</span>
               </a>
               <a
-                href="https://github.com/nikolasgannon/ensoarchive-info/issues/new/choose"
+                href="https://github.com/nikolasgannon/theensoarchive/issues/new/choose"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-[6px] h-[42px] px-[18px] rounded-full bg-[#FFFFFF] hover:bg-[#E6F4EA] text-[#137333] text-[14px] font-semibold no-underline whitespace-nowrap transition-colors"

@@ -16,9 +16,9 @@ Direct pushes to `main` are disabled. To propose code or data changes:
 
 If you do not write code, you do not need to fork anything. Open an issue directly using our templates:
 
-- [Add or Update a Local Relief Service](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=add-local-service.yml)
-- [Suggest a Feature or Improvement](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=feature-request.yml)
-- [Report a Bug or Broken Link](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=bug-report.yml)
+- [Add or Update a Local Relief Service](https://github.com/nikolasgannon/theensoarchive/issues/new?template=add-local-service.yml)
+- [Suggest a Feature or Improvement](https://github.com/nikolasgannon/theensoarchive/issues/new?template=feature-request.yml)
+- [Report a Bug or Broken Link](https://github.com/nikolasgannon/theensoarchive/issues/new?template=bug-report.yml)
 
 ## Rules for adding or updating relief services
 

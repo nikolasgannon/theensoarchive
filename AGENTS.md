@@ -1,4 +1,4 @@
-# Repository instructions for `ensoarchive-info`
+# Repository instructions for `theensoarchive`
 
 This repository builds `ensoarchive.info` (The ENSO Archive), an open-source severe weather relief directory and El Niño climate guide started by Nikolas Gannon in collaboration with National Geographic Young Explorer Erfan Firouzi.
 

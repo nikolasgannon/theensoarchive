@@ -9,7 +9,7 @@
 [![Astro 7](https://img.shields.io/badge/Astro-7-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
 [![Contributions Welcome](https://img.shields.io/badge/PRs%20%26%20Issues-Welcome-174EA6?style=for-the-badge)](./CONTRIBUTING.md)
 
-[Live Website](https://ensoarchive.info) | [Suggest a Local Service](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=add-local-service.yml) | [Request a Feature](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=feature-request.yml) | [Contributing Guide](./CONTRIBUTING.md)
+[Live Website](https://ensoarchive.info) | [Suggest a Local Service](https://github.com/nikolasgannon/theensoarchive/issues/new?template=add-local-service.yml) | [Request a Feature](https://github.com/nikolasgannon/theensoarchive/issues/new?template=feature-request.yml) | [Contributing Guide](./CONTRIBUTING.md)
 
 <br />
 
@@ -52,8 +52,8 @@ Every service, alert, and climate reading comes strictly from official public-in
 Requires **Node.js `>=22.23.4`** (Node 24 or 26 recommended).
 
 ```bash
-git clone https://github.com/nikolasgannon/ensoarchive-info.git
-cd ensoarchive-info
+git clone https://github.com/nikolasgannon/theensoarchive.git
+cd theensoarchive
 npm install
 npm run dev
 ```
@@ -92,7 +92,7 @@ npm run refresh-sources  # Re-fetch and live-verify official source snapshots
 
 Contributions are genuinely welcome, whether you are a local resident sharing a verified community helpline or a developer proposing a new feature.
 
-- **No coding needed** Use our [Suggest or Update a Local Service](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=add-local-service.yml), [Feature Request](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=feature-request.yml), or [Bug / Broken Link Report](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=bug-report.yml) forms.
+- **No coding needed** Use our [Suggest or Update a Local Service](https://github.com/nikolasgannon/theensoarchive/issues/new?template=add-local-service.yml), [Feature Request](https://github.com/nikolasgannon/theensoarchive/issues/new?template=feature-request.yml), or [Bug / Broken Link Report](https://github.com/nikolasgannon/theensoarchive/issues/new?template=bug-report.yml) forms.
 - **Code and data PRs** Fork this repository, create a branch in your fork, run `npm run check`, `npm test`, and `npm run build`, and open a Pull Request for maintainer review. Direct pushes to `main` are disabled so nothing impacts the live site without review.
 
 Read [CONTRIBUTING.md](./CONTRIBUTING.md) for the full guide.
