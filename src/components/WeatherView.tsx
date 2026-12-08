@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import type { LocalForecast, UpdateItem, WeatherIconKind } from '../types';
 import { deriveMainWeatherImpact } from '../utils/forecast';
+import { getLanguageLocale } from '../utils/locale';
 
 interface WeatherViewProps {
   country: string;
   city?: string;
+  language?: string;
   forecast: LocalForecast | null;
   forecastLoading: boolean;
   updates: UpdateItem[];
@@ -259,6 +261,7 @@ function UpdateKindIcon({ kind }: { kind: UpdateVisualKind }) {
 export function WeatherView({
   country,
   city = '',
+  language = 'English',
   forecast,
   forecastLoading,
   updates,
@@ -428,34 +431,53 @@ export function WeatherView({
 
               {/* 7-day forecast grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-[10px]">
-                {forecast.days.map((day, idx) => (
-                  <div
-                    key={day.date}
-                    className={`rounded-[20px] p-[14px] flex flex-col justify-between gap-[10px] ${
-                      idx === 0 ? 'bg-[#E8F0FE]' : 'bg-[#F7FAFF]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-[8px]">
-                      <span className="font-heading text-[15px] font-bold text-[#1D2433]">
-                        {day.dayLabel}
-                      </span>
-                      <WeatherGlyph kind={day.iconKind} size={24} />
+                {forecast.days.map((day, idx) => {
+                  let localizedDayLabel = day.dayLabel;
+                  if (idx >= 2 && language && language !== 'English') {
+                    try {
+                      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day.date.trim());
+                      if (match) {
+                        const utcDate = new Date(
+                          Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12),
+                        );
+                        localizedDayLabel = new Intl.DateTimeFormat(
+                          getLanguageLocale(language).lang,
+                          { weekday: 'short', timeZone: 'UTC' },
+                        ).format(utcDate);
+                      }
+                    } catch {
+                      localizedDayLabel = day.dayLabel;
+                    }
+                  }
+                  return (
+                    <div
+                      key={day.date}
+                      className={`rounded-[20px] p-[14px] flex flex-col justify-between gap-[10px] ${
+                        idx === 0 ? 'bg-[#E8F0FE]' : 'bg-[#F7FAFF]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-[8px]">
+                        <span className="font-heading text-[15px] font-bold text-[#1D2433]">
+                          {localizedDayLabel}
+                        </span>
+                        <WeatherGlyph kind={day.iconKind} size={24} />
+                      </div>
+                      <div className="space-y-[4px]">
+                        <p className="text-[13px] font-medium text-[#4A5568] leading-[1.35]">
+                          {day.condition}
+                        </p>
+                        <p className="text-[15px] font-bold text-[#1D2433] tabular-nums">
+                          {day.tempMaxC}°{' '}
+                          <span className="font-normal text-[#5C667A]">/ {day.tempMinC}°</span>
+                        </p>
+                        <p className="text-[12px] font-medium text-[#174EA6] tabular-nums">
+                          {day.rainChancePct}% rain
+                          {day.rainMm >= 1 ? ` · ${Math.round(day.rainMm)} mm` : ''}
+                        </p>
+                      </div>
                     </div>
-                    <div className="space-y-[4px]">
-                      <p className="text-[13px] font-medium text-[#4A5568] leading-[1.35]">
-                        {day.condition}
-                      </p>
-                      <p className="text-[15px] font-bold text-[#1D2433] tabular-nums">
-                        {day.tempMaxC}°{' '}
-                        <span className="font-normal text-[#5C667A]">/ {day.tempMinC}°</span>
-                      </p>
-                      <p className="text-[12px] font-medium text-[#174EA6] tabular-nums">
-                        {day.rainChancePct}% rain
-                        {day.rainMm >= 1 ? ` · ${Math.round(day.rainMm)} mm` : ''}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               <p className="text-[13px] text-[#5C667A]">

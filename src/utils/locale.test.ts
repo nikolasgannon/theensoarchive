@@ -4,6 +4,7 @@ import {
   detectBrowserLanguage,
   detectBrowserLocation,
   getLanguageLocale,
+  getTranslateBannerCopy,
 } from './locale';
 
 test('resolves all RTL languages to dir="rtl" with accurate BCP-47 tags', () => {
@@ -63,4 +64,28 @@ test('detectBrowserLocation resolves timezone and fallback locale region without
     city: '',
   });
   assert.equal(detectBrowserLocation('', []), null);
+});
+
+test('getTranslateBannerCopy returns null for English and native-language translate links for other languages', () => {
+  assert.equal(getTranslateBannerCopy('English'), null);
+  assert.equal(getTranslateBannerCopy(''), null);
+
+  const es = getTranslateBannerCopy('Spanish');
+  assert.ok(es);
+  assert.equal(es.dir, 'ltr');
+  assert.equal(es.lang, 'es');
+  assert.match(es.url, /tl=es/);
+  assert.match(es.buttonLabel, /Traducir/);
+
+  const ar = getTranslateBannerCopy('Arabic');
+  assert.ok(ar);
+  assert.equal(ar.dir, 'rtl');
+  assert.equal(ar.lang, 'ar');
+  assert.match(ar.url, /tl=ar/);
+
+  const fj = getTranslateBannerCopy('Fijian');
+  assert.ok(fj);
+  assert.equal(fj.dir, 'ltr');
+  assert.match(fj.url, /tl=fj/);
+  assert.match(fj.buttonLabel, /Fijian/);
 });

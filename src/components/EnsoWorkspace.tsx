@@ -3,7 +3,7 @@ import { findBaselineServiceById } from '../data/baseline';
 import { RELIEF_SERVICES } from '../data/services';
 import type { LocalForecast, UpdateItem, UserSettings } from '../types';
 import { fetchClientForecast } from '../utils/forecast';
-import { getLanguageLocale } from '../utils/locale';
+import { getTranslateBannerCopy } from '../utils/locale';
 import {
   loadSavedServiceIds,
   loadUserSettings,
@@ -43,6 +43,7 @@ export default function EnsoWorkspace() {
   const [searchTriggerCount, setSearchTriggerCount] = useState(0);
   const [reliefStage, setReliefStage] = useState<DrillStage>('categories');
   const [reliefResetCount, setReliefResetCount] = useState(0);
+  const [dismissedTranslateLang, setDismissedTranslateLang] = useState<string | null>(null);
 
   useEffect(() => {
     const existing = loadUserSettings();
@@ -146,11 +147,10 @@ export default function EnsoWorkspace() {
     };
   }, [effectiveSettings.country, effectiveSettings.city]);
 
-  useEffect(() => {
-    const { lang, dir } = getLanguageLocale(effectiveSettings.language);
-    document.documentElement.lang = lang;
-    document.documentElement.dir = dir;
-  }, [effectiveSettings.language]);
+  const translateBanner = useMemo(
+    () => getTranslateBannerCopy(effectiveSettings.language),
+    [effectiveSettings.language],
+  );
 
   const savedServices = useMemo(() => {
     return savedServiceIds
@@ -255,6 +255,39 @@ export default function EnsoWorkspace() {
         onOpenSetup={() => setIsSetupOpen(true)}
       />
 
+      {translateBanner && dismissedTranslateLang !== effectiveSettings.language && (
+        <div className="w-full bg-[#EEF5FF]">
+          <div
+            lang={translateBanner.lang}
+            dir={translateBanner.dir}
+            className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] py-[10px] flex flex-wrap items-center justify-between gap-[10px]"
+          >
+            <p className="text-[14px] leading-[1.5] text-[#1D2433]">
+              {translateBanner.message}
+            </p>
+            <div className="flex items-center gap-[8px] shrink-0">
+              <a
+                href={translateBanner.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-[6px] h-[34px] px-[14px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[#FFFFFF] text-[13px] font-semibold no-underline whitespace-nowrap transition-colors"
+              >
+                <span>{translateBanner.buttonLabel}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button
+                type="button"
+                aria-label="Dismiss translate banner"
+                onClick={() => setDismissedTranslateLang(effectiveSettings.language)}
+                className="w-[30px] h-[30px] rounded-full flex items-center justify-center text-[16px] leading-none text-[#4A5568] hover:bg-[#D2E3FC] hover:text-[#1D2433] cursor-pointer transition-colors"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {activeNav === 'about' ? (
         <main className="flex-1 w-full bg-[#FFFFFF]">
           <AboutView
@@ -268,6 +301,7 @@ export default function EnsoWorkspace() {
           <WeatherView
             country={effectiveSettings.country}
             city={effectiveSettings.city}
+            language={effectiveSettings.language}
             forecast={forecast}
             forecastLoading={forecastLoading}
             updates={orderedUpdates}

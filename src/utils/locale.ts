@@ -296,3 +296,119 @@ export function detectBrowserLocation(
 
   return null;
 }
+
+export interface TranslateBannerCopy {
+  message: string;
+  buttonLabel: string;
+  url: string;
+  dir: 'ltr' | 'rtl';
+  lang: string;
+}
+
+const GOOGLE_TRANSLATE_CODE_OVERRIDES: Record<string, string> = {
+  'zh-Hans': 'zh-CN',
+  fil: 'tl',
+  nb: 'no',
+  yue: 'zh-TW',
+};
+
+const NATIVE_TRANSLATE_STRINGS: Record<string, { message: string; buttonLabel: string }> = {
+  spanish: {
+    message:
+      'Esta guía está en inglés. Puedes traducir toda la página al español con un toque.',
+    buttonLabel: 'Traducir esta página',
+  },
+  portuguese: {
+    message:
+      'Este guia está em inglês. Você pode traduzir toda a página para o português com um toque.',
+    buttonLabel: 'Traduzir esta página',
+  },
+  french: {
+    message:
+      'Ce guide est en anglais. Vous pouvez traduire toute la page en français en un geste.',
+    buttonLabel: 'Traduire cette page',
+  },
+  arabic: {
+    message:
+      'هذا الدليل باللغة الإنجليزية. يمكنك ترجمة الصفحة بالكامل إلى العربية بنقرة واحدة.',
+    buttonLabel: 'ترجمة هذه الصفحة',
+  },
+  indonesian: {
+    message:
+      'Panduan ini dalam bahasa Inggris. Anda dapat menerjemahkan seluruh halaman ke bahasa Indonesia dengan satu ketukan.',
+    buttonLabel: 'Terjemahkan halaman ini',
+  },
+  'filipino (tagalog)': {
+    message:
+      'Ang gabay na ito ay nasa Ingles. Maaari mong isalin ang buong pahina sa Filipino sa isang pindot.',
+    buttonLabel: 'Isalin ang pahinang ito',
+  },
+  vietnamese: {
+    message:
+      'Hướng dẫn này bằng tiếng Anh. Bạn có thể dịch toàn bộ trang sang tiếng Việt chỉ với một chạm.',
+    buttonLabel: 'Dịch trang này',
+  },
+  swahili: {
+    message:
+      'Mwongozo huu uko kwa Kiingereza. Unaweza kutafsiri ukurasa mzima kwa Kiswahili kwa mguso mmoja.',
+    buttonLabel: 'Tafsiri ukurasa huu',
+  },
+  hindi: {
+    message:
+      'यह मार्गदर्शिका अंग्रेज़ी में है। आप एक टैप में पूरा पेज हिंदी में अनुवाद कर सकते हैं।',
+    buttonLabel: 'इस पेज का अनुवाद करें',
+  },
+  urdu: {
+    message:
+      'یہ رہنمائی انگریزی میں ہے۔ آپ ایک کلک میں پورا صفحہ اردو میں ترجمہ کر سکتے ہیں۔',
+    buttonLabel: 'اس صفحے کا ترجمہ کریں',
+  },
+  bengali: {
+    message:
+      'এই নির্দেশিকাটি ইংরেজিতে আছে। আপনি এক ট্যাপে পুরো পৃষ্ঠাটি বাংলায় অনুবাদ করতে পারেন।',
+    buttonLabel: 'এই পৃষ্ঠাটি অনুবাদ করুন',
+  },
+  'mandarin chinese': {
+    message: '本指南为英文版。您可以一键将整个页面翻译成中文。',
+    buttonLabel: '翻译此页面',
+  },
+  burmese: {
+    message:
+      'ဤလမ်းညွှန်သည် အင်္ဂလိပ်ဘာသာဖြင့်ဖြစ်သည်။ စာမျက်နှာတစ်ခုလုံးကို မြန်မာဘာသာသို့ တစ်ချက်နှိပ်၍ ဘာသာပြန်နိုင်ပါသည်။',
+    buttonLabel: 'ဤစာမျက်နှာကို ဘာသာပြန်ပါ',
+  },
+  nepali: {
+    message:
+      'यो मार्गदर्शिका अंग्रेजीमा छ। तपाईं एक ट्यापमा पूरा पृष्ठ नेपालीमा अनुवाद गर्न सक्नुहुन्छ।',
+    buttonLabel: 'यो पृष्ठ अनुवाद गर्नुहोस्',
+  },
+  somali: {
+    message:
+      'Hagahan wuxuu ku qoran yahay Ingiriisi. Waxaad bogga oo dhan ugu turjumi kartaa Af-Soomaali hal taabasho.',
+    buttonLabel: 'Turjun boggan',
+  },
+};
+
+export function getTranslateBannerCopy(
+  language: string | null | undefined,
+): TranslateBannerCopy | null {
+  const clean = (language ?? '').trim();
+  if (!clean || clean.toLowerCase() === 'english') {
+    return null;
+  }
+
+  const { lang, dir } = getLanguageLocale(clean);
+  const tl = GOOGLE_TRANSLATE_CODE_OVERRIDES[lang] ?? lang;
+  const url = `https://translate.google.com/translate?sl=en&tl=${encodeURIComponent(tl)}&u=${encodeURIComponent('https://ensoarchive.info')}`;
+  const nativeCopy = NATIVE_TRANSLATE_STRINGS[clean.toLowerCase()];
+
+  return {
+    message:
+      nativeCopy?.message ??
+      `This guide is written in English. Translate the full page into ${clean} in one tap.`,
+    buttonLabel: nativeCopy?.buttonLabel ?? `Translate to ${clean}`,
+    url,
+    dir,
+    lang,
+  };
+}
