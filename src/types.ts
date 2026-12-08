@@ -2,6 +2,7 @@ export interface UserSettings {
   country: string;
   city: string;
   language: string;
+  aiPromptsEnabled?: boolean;
 }
 
 export type CategoryId =

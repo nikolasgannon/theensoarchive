@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { ReliefService, UserSettings } from '../types';
 import {
+  buildSavedListLanguagePrompt,
+  buildSavedListShareText,
   buildServiceLanguagePrompt,
   buildServiceShareText,
   copyTextToClipboard,
@@ -25,9 +27,11 @@ export function MyListDrawer({
   onRemoveService,
   onClearAll,
 }: MyListDrawerProps) {
+  const aiPromptsEnabled = Boolean(settings.aiPromptsEnabled);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
+  const [copiedAllPrompt, setCopiedAllPrompt] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -61,19 +65,17 @@ export function MyListDrawer({
   }
 
   async function handleCopyAll() {
-    const text = savedServices
-      .map(
-        (s) =>
-          `${s.name}\n${s.organisation}\n${s.locationText}\n${s.hours}\n${s.url}`,
-      )
-      .join('\n\n');
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      // Ignore if clipboard blocked
-    }
+    const text = buildSavedListShareText(savedServices, settings);
+    await copyTextToClipboard(text);
     setCopiedAll(true);
-    setTimeout(() => setCopiedAll(false), 2000);
+    setTimeout(() => setCopiedAll(false), 2500);
+  }
+
+  async function handleCopyAllPrompt() {
+    const promptText = buildSavedListLanguagePrompt(savedServices, settings);
+    await copyTextToClipboard(promptText);
+    setCopiedAllPrompt(true);
+    setTimeout(() => setCopiedAllPrompt(false), 2500);
   }
 
   return (
@@ -117,21 +119,45 @@ export function MyListDrawer({
             </div>
           ) : (
             <>
-              <div className="flex items-center justify-between gap-[12px]">
-                <button
-                  type="button"
-                  onClick={handleCopyAll}
-                  className="h-[38px] px-[16px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer transition-colors"
-                >
-                  {copiedAll ? 'Copied full list ✓' : 'Copy full list'}
-                </button>
-                <button
-                  type="button"
-                  onClick={onClearAll}
-                  className="h-[38px] px-[14px] rounded-full bg-[#FFFFFF] hover:bg-[#FDECEB] text-[14px] font-medium text-[#4A5568] hover:text-[#9A2B1D] cursor-pointer transition-colors"
-                >
-                  Clear all
-                </button>
+              <div className="space-y-[10px]">
+                <div className="flex flex-wrap items-center justify-between gap-[8px]">
+                  <div className="flex flex-wrap items-center gap-[8px]">
+                    <button
+                      type="button"
+                      onClick={handleCopyAll}
+                      className={`h-[38px] px-[16px] rounded-full text-[14px] font-semibold cursor-pointer transition-colors ${
+                        aiPromptsEnabled
+                          ? 'bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[#174EA6]'
+                          : 'bg-[#1565D8] hover:bg-[#1152B3] text-[#FFFFFF]'
+                      }`}
+                    >
+                      {copiedAll ? 'Copied full details ✓' : 'Copy full list'}
+                    </button>
+                    {aiPromptsEnabled && (
+                      <button
+                        type="button"
+                        onClick={handleCopyAllPrompt}
+                        className="h-[38px] px-[16px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer transition-colors"
+                      >
+                        {copiedAllPrompt
+                          ? `Action prompt copied ✓`
+                          : `Copy AI action plan (${settings.language})`}
+                      </button>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onClearAll}
+                    className="h-[38px] px-[14px] rounded-full bg-[#FFFFFF] hover:bg-[#FDECEB] text-[14px] font-medium text-[#4A5568] hover:text-[#9A2B1D] cursor-pointer transition-colors"
+                  >
+                    Clear all
+                  </button>
+                </div>
+                {aiPromptsEnabled && (
+                  <p className="text-[13px] leading-[1.5] text-[#4A5568]">
+                    The action-plan prompt nests all saved organisations and local emergency numbers with safety questions, a travel plan, and simple step-by-step contact guidance.
+                  </p>
+                )}
               </div>
 
               <div className="flex flex-col gap-[12px]">
@@ -174,15 +200,17 @@ export function MyListDrawer({
                           <ShareIcon />
                           <span>{copiedId === service.id ? 'Copied ✓' : 'Share'}</span>
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => handleCopyPrompt(service)}
-                          className="inline-flex items-center h-[36px] px-[14px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[13px] font-semibold text-[#FFFFFF] cursor-pointer transition-colors"
-                        >
-                          {copiedPromptId === service.id
-                            ? 'Prompt copied ✓'
-                            : `Copy AI prompt (${settings.language})`}
-                        </button>
+                        {aiPromptsEnabled && (
+                          <button
+                            type="button"
+                            onClick={() => handleCopyPrompt(service)}
+                            className="inline-flex items-center h-[36px] px-[14px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[13px] font-semibold text-[#FFFFFF] cursor-pointer transition-colors"
+                          >
+                            {copiedPromptId === service.id
+                              ? 'Prompt copied ✓'
+                              : `Copy AI prompt (${settings.language})`}
+                          </button>
+                        )}
                       </div>
 
                       <button

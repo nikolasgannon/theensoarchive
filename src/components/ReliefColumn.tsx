@@ -35,11 +35,13 @@ interface ReliefColumnProps {
   savedServiceIds: string[];
   submittedSearch: string;
   searchTriggerCount: number;
+  resetTrigger?: number;
+  onStageChange?: (stage: DrillStage) => void;
   onClearSearch: () => void;
   onToggleSave: (serviceId: string) => void;
 }
 
-type DrillStage = 'categories' | 'sub-options' | 'results';
+export type DrillStage = 'categories' | 'sub-options' | 'results';
 type GeoStatus = 'idle' | 'requesting' | 'active' | 'denied';
 type ActionHorizonFilter = 'all' | 'immediate' | 'recovery';
 
@@ -115,9 +117,12 @@ export function ReliefColumn({
   savedServiceIds,
   submittedSearch,
   searchTriggerCount,
+  resetTrigger = 0,
+  onStageChange,
   onClearSearch,
   onToggleSave,
 }: ReliefColumnProps) {
+  const aiPromptsEnabled = Boolean(settings.aiPromptsEnabled);
   const [stage, setStage] = useState<DrillStage>('categories');
   const [selectedCategoryId, setSelectedCategoryId] = useState<CategoryId | null>(null);
   const [selectedSubOptionId, setSelectedSubOptionId] = useState<string | null>(null);
@@ -130,6 +135,18 @@ export function ReliefColumn({
   const [geoStatus, setGeoStatus] = useState<GeoStatus>('idle');
   const [userCoords, setUserCoords] = useState<GeoCoords | null>(null);
   const [geoNotice, setGeoNotice] = useState('');
+
+  useEffect(() => {
+    onStageChange?.(stage);
+  }, [stage, onStageChange]);
+
+  useEffect(() => {
+    if (resetTrigger === 0) return;
+    setSelectedCategoryId(null);
+    setSelectedSubOptionId(null);
+    setActionHorizonFilter('all');
+    setStage('categories');
+  }, [resetTrigger]);
 
   useEffect(() => {
     if (searchTriggerCount === 0) return;
@@ -330,13 +347,13 @@ export function ReliefColumn({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px]">
+          <div className="flex flex-col gap-[12px]">
             {selectedCategory.subOptions.map((sub) => (
               <button
                 key={sub.id}
                 type="button"
                 onClick={() => handleSelectSubOption(sub.id)}
-                className="w-full text-start px-[20px] py-[18px] bg-[#F4F7FC] hover:bg-[#E8F0FE] rounded-[18px] transition-colors flex items-center justify-between gap-[16px] cursor-pointer"
+                className="w-full text-start px-[22px] py-[18px] bg-[#F4F7FC] hover:bg-[#E8F0FE] rounded-[18px] transition-colors flex items-center justify-between gap-[16px] cursor-pointer"
               >
                 <span className="text-[15px] font-medium leading-[1.4] text-[#1D2433]">
                   {sub.label}
@@ -552,7 +569,11 @@ export function ReliefColumn({
                             setExpandedShareId((prev) => (prev === service.id ? null : service.id))
                           }
                           aria-expanded={isShareOpen}
-                          aria-label={`Share or copy AI prompt for ${service.name}`}
+                          aria-label={
+                            aiPromptsEnabled
+                              ? `Share or copy AI prompt for ${service.name}`
+                              : `Share ${service.name}`
+                          }
                           className={`inline-flex items-center gap-[6px] h-[38px] px-[14px] rounded-full text-[14px] font-semibold leading-none cursor-pointer transition-colors ${
                             isShareOpen
                               ? 'bg-[#E8F0FE] text-[#174EA6]'
@@ -650,11 +671,17 @@ export function ReliefColumn({
                         <div className="space-y-[4px]">
                           <p className="font-heading text-[15px] font-bold leading-[1.3] text-[#174EA6]">
                             {openedServiceIds[service.id]
-                              ? 'Opened in a new tab. Share this service or get guided AI help'
-                              : 'Share this service or copy a guided AI prompt'}
+                              ? aiPromptsEnabled
+                                ? 'Opened in a new tab. Share full details or copy an action-plan prompt'
+                                : 'Opened in a new tab. Share or copy full service details'
+                              : aiPromptsEnabled
+                                ? 'Share full details or copy a step-by-step AI action prompt'
+                                : 'Share or copy full service details'}
                           </p>
                           <p className="text-[13px] leading-[1.5] text-[#4A5568]">
-                            Copies all service details and the link into a prompt in {settings.language} so your AI tool can give directions, help you navigate the service, and ask short questions to tailor help to your exact experience.
+                            {aiPromptsEnabled
+                              ? `Copies all service details and local emergency numbers into a safety-first prompt in ${settings.language} to help plan travel, organise contacts, and contact this organisation step by step.`
+                              : 'Copies the full organisation details, opening hours, eligibility, official link, and local emergency numbers.'}
                           </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-[10px]">
@@ -664,19 +691,21 @@ export function ReliefColumn({
                             className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] cursor-pointer transition-colors"
                           >
                             <ShareIcon />
-                            <span>{copiedId === service.id ? 'Link and info copied ✓' : 'Share link and info'}</span>
+                            <span>{copiedId === service.id ? 'Full details copied ✓' : 'Share full details'}</span>
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => handleCopyServicePrompt(service)}
-                            className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[14px] font-semibold text-[#FFFFFF] cursor-pointer transition-colors"
-                          >
-                            <span>
-                              {copiedPromptId === service.id
-                                ? `Prompt copied in ${settings.language} ✓`
-                                : `Copy AI prompt (${settings.language})`}
-                            </span>
-                          </button>
+                          {aiPromptsEnabled && (
+                            <button
+                              type="button"
+                              onClick={() => handleCopyServicePrompt(service)}
+                              className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[14px] font-semibold text-[#FFFFFF] cursor-pointer transition-colors"
+                            >
+                              <span>
+                                {copiedPromptId === service.id
+                                  ? `Prompt copied in ${settings.language} ✓`
+                                  : `Copy AI prompt (${settings.language})`}
+                              </span>
+                            </button>
+                          )}
                         </div>
                       </div>
                     )}

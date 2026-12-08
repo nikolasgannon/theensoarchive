@@ -11,7 +11,7 @@ interface SetupModalProps {
   onClose: () => void;
 }
 
-type SetupStep = 1 | 2 | 3;
+type SetupStep = 1 | 2 | 3 | 4;
 
 export function SetupModal({
   isOpen,
@@ -25,6 +25,7 @@ export function SetupModal({
   const [selectedCountry, setSelectedCountry] = useState(initialSettings?.country ?? '');
   const [cityInput, setCityInput] = useState(initialSettings?.city ?? '');
   const [languageSearch, setLanguageSearch] = useState('');
+  const [selectedLanguage, setSelectedLanguage] = useState(initialSettings?.language ?? 'English');
 
   useEffect(() => {
     if (isOpen) {
@@ -33,6 +34,7 @@ export function SetupModal({
       setSelectedCountry(initialSettings?.country ?? '');
       setCityInput(initialSettings?.city ?? '');
       setLanguageSearch('');
+      setSelectedLanguage(initialSettings?.language ?? 'English');
     }
   }, [isOpen, initialSettings]);
 
@@ -85,10 +87,16 @@ export function SetupModal({
   }
 
   function handleSelectLanguage(language: string) {
+    setSelectedLanguage(language);
+    setStep(4);
+  }
+
+  function handleSelectAiPreference(aiPromptsEnabled: boolean) {
     onSave({
       country: selectedCountry || 'Global',
       city: selectedCountry === 'Global' ? '' : cityInput.trim(),
-      language,
+      language: selectedLanguage || 'English',
+      aiPromptsEnabled,
     });
   }
 
@@ -331,7 +339,7 @@ export function SetupModal({
                 </div>
               ) : (
                 filteredLanguages.map((language) => {
-                  const isCurrent = language === initialSettings?.language;
+                  const isCurrent = language === selectedLanguage;
                   return (
                     <button
                       key={language}
@@ -350,6 +358,82 @@ export function SetupModal({
                 })
               )}
             </div>
+          </div>
+        )}
+
+        {/* Step 4: Optional copyable AI planning prompts */}
+        {step === 4 && (
+          <div className="mt-[22px] space-y-[16px]" data-testid="setup-step-4">
+            <div className="flex items-center justify-between gap-[12px]">
+              <h3 className="font-heading text-[17px] font-bold leading-[1.3] text-[#1D2433]">
+                Optional AI action-plan prompts
+              </h3>
+              <button
+                type="button"
+                onClick={() => setStep(3)}
+                className="inline-flex items-center gap-[6px] h-[34px] px-[12px] rounded-full bg-[#F4F7FC] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] cursor-pointer transition-colors"
+              >
+                <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
+                <span>Back</span>
+              </button>
+            </div>
+
+            <div className="bg-[#F7FAFF] rounded-[18px] p-[16px] space-y-[8px] text-[14px] leading-[1.55] text-[#4A5568]">
+              <p className="text-[#1D2433] font-medium">
+                We understand the environmental and privacy impacts of AI, so we do not run or bury AI inside this site.
+              </p>
+              <p>
+                If you have internet access during an emergency and already use an AI assistant, this optional button lets you copy full service details and local emergency numbers into one structured prompt to help plan safe travel, organise contacts, and work through short-term goals step by step in {selectedLanguage}.
+              </p>
+            </div>
+
+            <div className="space-y-[10px]">
+              <button
+                type="button"
+                onClick={() => handleSelectAiPreference(true)}
+                data-testid="setup-ai-enable"
+                className={`w-full text-start p-[18px] rounded-[18px] transition-colors cursor-pointer space-y-[4px] ${
+                  initialSettings?.aiPromptsEnabled === true
+                    ? 'bg-[#E8F0FE] ring-2 ring-[#1565D8]'
+                    : 'bg-[#EEF4FF] hover:bg-[#E2ECFF]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-[12px]">
+                  <span className="font-heading text-[15px] font-bold text-[#174EA6]">
+                    Yes, show copyable AI prompts
+                  </span>
+                  <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[#1565D8]">→</span>
+                </div>
+                <p className="text-[13px] leading-[1.5] text-[#4A5568]">
+                  Adds an optional Copy AI prompt button for services, updates, and My List so you can paste full details into your own AI tool.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleSelectAiPreference(false)}
+                data-testid="setup-ai-disable"
+                className={`w-full text-start p-[18px] rounded-[18px] transition-colors cursor-pointer space-y-[4px] ${
+                  initialSettings?.aiPromptsEnabled === false
+                    ? 'bg-[#E8F0FE] ring-2 ring-[#1565D8]'
+                    : 'bg-[#F4F7FC] hover:bg-[#EAEFF8]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-[12px]">
+                  <span className="font-heading text-[15px] font-bold text-[#1D2433]">
+                    No thanks, keep it standard
+                  </span>
+                  <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[#4A5568]">→</span>
+                </div>
+                <p className="text-[13px] leading-[1.5] text-[#4A5568]">
+                  Keeps the site completely free of AI buttons. You can still copy and share full service details and links anytime.
+                </p>
+              </button>
+            </div>
+
+            <p className="text-[12px] leading-[1.5] text-[#5C667A]">
+              You can change this choice anytime from your location button in the top bar or on the About page.
+            </p>
           </div>
         )}
       </div>

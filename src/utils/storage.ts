@@ -13,6 +13,7 @@ export function loadUserSettings(): UserSettings | null {
         country: parsed.country.trim(),
         city: typeof parsed.city === 'string' ? parsed.city.trim() : '',
         language: parsed.language.trim(),
+        aiPromptsEnabled: parsed.aiPromptsEnabled === true,
       };
     }
     return null;

@@ -15,13 +15,14 @@ import { EducationAndUpdatesColumn } from './EducationAndUpdatesColumn';
 import { Header, type ActiveNavSection } from './Header';
 import { MyListDrawer } from './MyListDrawer';
 import { ReaderDrawer, type ReaderContent } from './ReaderDrawer';
-import { ReliefColumn } from './ReliefColumn';
+import { ReliefColumn, type DrillStage } from './ReliefColumn';
 import { SetupModal } from './SetupModal';
 
 const DEFAULT_SETTINGS: UserSettings = {
   country: 'Global',
   city: '',
   language: 'English',
+  aiPromptsEnabled: false,
 };
 
 export default function EnsoWorkspace() {
@@ -38,6 +39,8 @@ export default function EnsoWorkspace() {
   const [searchInput, setSearchInput] = useState('');
   const [submittedSearch, setSubmittedSearch] = useState('');
   const [searchTriggerCount, setSearchTriggerCount] = useState(0);
+  const [reliefStage, setReliefStage] = useState<DrillStage>('categories');
+  const [reliefResetCount, setReliefResetCount] = useState(0);
 
   useEffect(() => {
     const existing = loadUserSettings();
@@ -45,7 +48,12 @@ export default function EnsoWorkspace() {
     if (!resolved && typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       if (params.get('autostart') === '1') {
-        resolved = { country: 'Australia', city: 'Sydney', language: 'English' };
+        resolved = {
+          country: 'Australia',
+          city: 'Sydney',
+          language: 'English',
+          aiPromptsEnabled: true,
+        };
       }
     }
     setSettings(resolved);
@@ -168,6 +176,15 @@ export default function EnsoWorkspace() {
     setIsSetupOpen(false);
   }
 
+  function handleToggleAiPrompts() {
+    const next: UserSettings = {
+      ...effectiveSettings,
+      aiPromptsEnabled: !effectiveSettings.aiPromptsEnabled,
+    };
+    setSettings(next);
+    saveUserSettings(next);
+  }
+
   function handleToggleSaveService(serviceId: string) {
     setSavedServiceIds((prev) => {
       const next = prev.includes(serviceId)
@@ -205,8 +222,17 @@ export default function EnsoWorkspace() {
 
   function handleSelectNav(section: ActiveNavSection) {
     const wasAbout = activeNav === 'about';
+    const wasDrilled = reliefStage !== 'categories';
     navLockUntilRef.current = Date.now() + 700;
     setActiveNav(section);
+
+    if (section !== 'about' && wasDrilled) {
+      setSearchInput('');
+      setSubmittedSearch('');
+      setReliefStage('categories');
+      setReliefResetCount((c) => c + 1);
+    }
+
     const scrollToTarget = () => {
       if (section === 'enso-guide') {
         const target = document.getElementById('enso-guide-section');
@@ -225,8 +251,8 @@ export default function EnsoWorkspace() {
       }
     };
 
-    if (wasAbout && (section === 'enso-guide' || section === 'updates')) {
-      requestAnimationFrame(scrollToTarget);
+    if ((wasAbout || wasDrilled) && (section === 'enso-guide' || section === 'updates')) {
+      requestAnimationFrame(() => requestAnimationFrame(scrollToTarget));
     } else {
       scrollToTarget();
     }
@@ -255,7 +281,11 @@ export default function EnsoWorkspace() {
 
       {activeNav === 'about' ? (
         <main className="flex-1 w-full bg-[#F8FAFD]">
-          <AboutView onReturnToRelief={() => setActiveNav('relief')} />
+          <AboutView
+            aiPromptsEnabled={Boolean(effectiveSettings.aiPromptsEnabled)}
+            onToggleAiPrompts={handleToggleAiPrompts}
+            onReturnToRelief={() => setActiveNav('relief')}
+          />
         </main>
       ) : (
         <main className="flex-1 w-full">
@@ -325,62 +355,28 @@ export default function EnsoWorkspace() {
               savedServiceIds={savedServiceIds}
               submittedSearch={submittedSearch}
               searchTriggerCount={searchTriggerCount}
+              resetTrigger={reliefResetCount}
+              onStageChange={setReliefStage}
               onClearSearch={handleClearSearch}
               onToggleSave={handleToggleSaveService}
             />
           </div>
 
-          {/* Open, sunny ENSO Guide and Weather Updates aligned to the same 1080px rails */}
-          <div className="w-full bg-[#F7FAFF] py-[48px] sm:py-[56px]">
-            <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px]">
-              <EducationAndUpdatesColumn
-                country={effectiveSettings.country}
-                city={effectiveSettings.city}
-                updates={orderedUpdates}
-                updatesLoading={updatesLoading}
-                onSelectTopic={handleSelectTopic}
-                onSelectUpdate={handleSelectUpdate}
-              />
-            </div>
-          </div>
-
-          <footer className="w-full bg-[#FFFFFF] py-[28px]">
-            <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-[12px] text-[14px] leading-[1.55] text-[#4A5568] text-start">
-              <p>
-                Started by{' '}
-                <a
-                  href="https://www.nikolasgannon.com.au/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#174EA6] hover:underline underline-offset-4"
-                >
-                  Nikolas Gannon
-                </a>{' '}
-                in collaboration with National Geographic Young Explorer{' '}
-                <a
-                  href="https://thewildlifefocus.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#174EA6] hover:underline underline-offset-4"
-                >
-                  Erfan Firouzi
-                </a>{' '}
-                while planning an El Niño film project.
-              </p>
-              <div className="flex flex-wrap items-center gap-[12px] shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveNav('about');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="font-semibold text-[#174EA6] hover:underline underline-offset-4 cursor-pointer"
-                >
-                  About
-                </button>
+          {/* Open, sunny ENSO Guide and Weather Updates shown on the main overview only */}
+          {reliefStage === 'categories' && (
+            <div className="w-full bg-[#F7FAFF] py-[48px] sm:py-[56px]">
+              <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px]">
+                <EducationAndUpdatesColumn
+                  country={effectiveSettings.country}
+                  city={effectiveSettings.city}
+                  updates={orderedUpdates}
+                  updatesLoading={updatesLoading}
+                  onSelectTopic={handleSelectTopic}
+                  onSelectUpdate={handleSelectUpdate}
+                />
               </div>
             </div>
-          </footer>
+          )}
         </main>
       )}
 

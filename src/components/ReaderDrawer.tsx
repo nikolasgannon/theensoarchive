@@ -28,6 +28,7 @@ export function ReaderDrawer({
   onClose,
   onSwitchTopic,
 }: ReaderDrawerProps) {
+  const aiPromptsEnabled = Boolean(settings.aiPromptsEnabled);
   const [copiedShare, setCopiedShare] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
 
@@ -131,26 +132,28 @@ export function ReaderDrawer({
                 ))}
               </div>
 
-              <div className="bg-[#EEF4FF] rounded-[18px] p-[18px] space-y-[10px]">
-                <p className="text-[14px] leading-[1.5] text-[#1D2433]">
-                  Want help translating this guide or tailoring steps for your neighbourhood in {settings.language}?
-                </p>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    await copyTextToClipboard(
-                      buildTopicLanguagePrompt(content.topic, regionalRiskText, settings),
-                    );
-                    setCopiedPrompt(true);
-                    setTimeout(() => setCopiedPrompt(false), 2500);
-                  }}
-                  className="inline-flex items-center h-[38px] px-[16px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer transition-colors"
-                >
-                  {copiedPrompt
-                    ? `Prompt copied in ${settings.language} ✓`
-                    : `Copy AI prompt (${settings.language})`}
-                </button>
-              </div>
+              {aiPromptsEnabled && (
+                <div className="bg-[#EEF4FF] rounded-[18px] p-[18px] space-y-[10px]">
+                  <p className="text-[14px] leading-[1.5] text-[#1D2433]">
+                    Want to paste this guide into your own AI tool for translation or short-term planning in {settings.language}?
+                  </p>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await copyTextToClipboard(
+                        buildTopicLanguagePrompt(content.topic, regionalRiskText, settings),
+                      );
+                      setCopiedPrompt(true);
+                      setTimeout(() => setCopiedPrompt(false), 2500);
+                    }}
+                    className="inline-flex items-center h-[38px] px-[16px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer transition-colors"
+                  >
+                    {copiedPrompt
+                      ? `Prompt copied in ${settings.language} ✓`
+                      : `Copy AI prompt (${settings.language})`}
+                  </button>
+                </div>
+              )}
 
               <nav aria-label="Other ENSO Guide topics" className="pt-[12px] space-y-[12px]">
                 <h3 className="font-heading text-[17px] font-bold leading-[1.3] text-[#1D2433]">
@@ -207,7 +210,9 @@ export function ReaderDrawer({
 
                 <div className="bg-[#EEF4FF] rounded-[18px] p-[18px] space-y-[10px]">
                   <p className="text-[14px] leading-[1.5] text-[#1D2433]">
-                    Share this report or copy a prompt in {settings.language} to translate it and walk through next steps.
+                    {aiPromptsEnabled
+                      ? `Share this report or copy a safety-first prompt in ${settings.language} to plan your short-term next steps.`
+                      : 'Share this official weather report and link with family, neighbours, or community groups.'}
                   </p>
                   <div className="flex flex-wrap items-center gap-[10px]">
                     <button
@@ -226,19 +231,21 @@ export function ReaderDrawer({
                       <ShareIcon />
                       <span>{copiedShare ? 'Link and info copied ✓' : 'Share report'}</span>
                     </button>
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        await copyTextToClipboard(buildUpdateLanguagePrompt(content.item, settings));
-                        setCopiedPrompt(true);
-                        setTimeout(() => setCopiedPrompt(false), 2500);
-                      }}
-                      className="inline-flex items-center h-[38px] px-[16px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer transition-colors"
-                    >
-                      {copiedPrompt
-                        ? `Prompt copied in ${settings.language} ✓`
-                        : `Copy AI prompt (${settings.language})`}
-                    </button>
+                    {aiPromptsEnabled && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await copyTextToClipboard(buildUpdateLanguagePrompt(content.item, settings));
+                          setCopiedPrompt(true);
+                          setTimeout(() => setCopiedPrompt(false), 2500);
+                        }}
+                        className="inline-flex items-center h-[38px] px-[16px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer transition-colors"
+                      >
+                        {copiedPrompt
+                          ? `Prompt copied in ${settings.language} ✓`
+                          : `Copy AI prompt (${settings.language})`}
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

@@ -13,27 +13,6 @@ interface HeaderProps {
   onOpenSetup: () => void;
 }
 
-function BrandMark() {
-  return (
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" className="shrink-0">
-      <rect width="32" height="32" rx="10" fill="#E8F0FE" />
-      <circle cx="19.5" cy="11.5" r="5" fill="#F9AB00" />
-      <path
-        d="M6.5 20.5C9 18 12.2 18 14.8 20.5C17.3 23 20.5 23 25.5 19.5"
-        stroke="#1565D8"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M8.5 25C11 23.2 13.5 23.2 16 25C18.5 26.8 21.2 26.8 24.5 24.5"
-        stroke="#34A853"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 export function Header({
   settings,
   activeNav,
@@ -66,10 +45,9 @@ export function Header({
             type="button"
             onClick={() => onSelectNav('relief')}
             aria-label="The ENSO Archive"
-            className="inline-flex items-center gap-[8px] sm:gap-[10px] py-[4px] font-heading text-[18px] sm:text-[20px] font-extrabold leading-none tracking-[-0.02em] text-[#1D2433] whitespace-nowrap shrink-0 cursor-pointer hover:text-[#1565D8] transition-colors text-start"
+            className="inline-flex items-center py-[4px] font-heading text-[18px] sm:text-[20px] font-extrabold leading-none tracking-[-0.02em] text-[#1D2433] whitespace-nowrap shrink-0 cursor-pointer hover:text-[#1565D8] transition-colors text-start"
           >
-            <BrandMark />
-            <span className="sm:hidden">ENSO</span>
+            <span className="sm:hidden">ENSO Archive</span>
             <span className="hidden sm:inline">The ENSO Archive</span>
           </button>
 
@@ -150,17 +128,17 @@ export function Header({
         <div
           role="region"
           aria-label="Official emergency numbers"
-          className="w-full bg-[#EEF4FF]/95 py-[8px] sm:py-[10px]"
+          className="w-full bg-transparent pt-[2px] pb-[10px] sm:pb-[12px]"
         >
           <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="w-max sm:w-full mx-auto flex flex-nowrap sm:flex-wrap items-center justify-center gap-[8px] sm:gap-[12px]">
+            <div className="w-max sm:w-full mx-auto flex flex-nowrap sm:flex-wrap items-center justify-center gap-[8px] sm:gap-[10px]">
               {emergencyContacts.map((contact, idx) => {
                 const digitsOnly = contact.number.replace(/[^0-9+]/g, '');
                 const isDialable = digitsOnly.length >= 3;
                 const isPrimary = idx === 0;
                 const pillClasses = isPrimary
-                  ? 'inline-flex items-center gap-[8px] px-[14px] sm:px-[16px] py-[7px] sm:py-[8px] rounded-full bg-[#FFFFFF] hover:bg-[#FFF0EE] shadow-[0_1px_3px_rgba(21,101,216,0.08)] text-[13px] sm:text-[14px] leading-none whitespace-nowrap shrink-0 transition-colors'
-                  : 'inline-flex items-center gap-[8px] px-[14px] sm:px-[16px] py-[7px] sm:py-[8px] rounded-full bg-[#FFFFFF] hover:bg-[#E4EEFF] shadow-[0_1px_3px_rgba(21,101,216,0.08)] text-[13px] sm:text-[14px] leading-none whitespace-nowrap shrink-0 transition-colors';
+                  ? 'inline-flex items-center gap-[8px] px-[14px] sm:px-[16px] py-[7px] sm:py-[8px] rounded-full bg-[#FFF2F0] hover:bg-[#FFE3DF] text-[13px] sm:text-[14px] leading-none whitespace-nowrap shrink-0 transition-colors'
+                  : 'inline-flex items-center gap-[8px] px-[14px] sm:px-[16px] py-[7px] sm:py-[8px] rounded-full bg-[#F4F7FC] hover:bg-[#E8F0FE] text-[13px] sm:text-[14px] leading-none whitespace-nowrap shrink-0 transition-colors';
 
                 if (isDialable) {
                   return (

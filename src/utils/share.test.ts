@@ -3,12 +3,14 @@ import test from 'node:test';
 import { RELIEF_CATEGORIES } from '../data/categories';
 import { RELIEF_SERVICES } from '../data/services';
 import {
+  buildSavedListLanguagePrompt,
+  buildSavedListShareText,
   buildServiceLanguagePrompt,
   buildServiceShareText,
   buildUpdateLanguagePrompt,
 } from './share';
 
-test('buildServiceShareText includes full service details, phone, hours, and official URL', () => {
+test('buildServiceShareText includes full service details, phone, access, emergency numbers, and official URL', () => {
   const guayaquil = RELIEF_SERVICES.find((s) => s.id === 'ec-guayaquil-municipio');
   assert.ok(guayaquil);
 
@@ -16,6 +18,7 @@ test('buildServiceShareText includes full service details, phone, hours, and off
     country: 'Ecuador',
     city: 'Guayaquil',
     language: 'Spanish',
+    aiPromptsEnabled: true,
   });
 
   assert.ok(shareText.includes('Municipio de Guayaquil'));
@@ -23,9 +26,30 @@ test('buildServiceShareText includes full service details, phone, hours, and off
   assert.ok(shareText.includes('https://www.guayaquil.gob.ec/'));
   assert.ok(shareText.includes('Guayaquil, Ecuador'));
   assert.ok(shareText.includes(guayaquil.servicesProvidedInline));
+  assert.ok(shareText.includes(guayaquil.summary));
+  assert.ok(shareText.includes(guayaquil.eligibility[0]));
 });
 
-test('buildServiceLanguagePrompt carries info, link, directions/navigation help, and follow-up questions in user language', () => {
+test('buildSavedListShareText includes full nested info for every saved service plus local emergency numbers', () => {
+  const sydney = RELIEF_SERVICES.find((s) => s.id === 'au-local-sydney-recovery');
+  assert.ok(sydney);
+
+  const fullList = buildSavedListShareText([sydney], {
+    country: 'Australia',
+    city: 'Sydney',
+    language: 'English',
+  });
+
+  assert.ok(fullList.includes('000'));
+  assert.ok(fullList.includes('132 500'));
+  assert.ok(fullList.includes(sydney.name));
+  assert.ok(fullList.includes(sydney.servicesProvidedInline));
+  assert.ok(fullList.includes(sydney.summary));
+  assert.ok(fullList.includes(sydney.eligibility[0]));
+  assert.ok(fullList.includes(sydney.url));
+});
+
+test('buildServiceLanguagePrompt nests full details, safety check, travel plan, emergency contacts, and step-by-step contacting guide', () => {
   const guayaquil = RELIEF_SERVICES.find((s) => s.id === 'ec-guayaquil-municipio');
   const housingCategory = RELIEF_CATEGORIES.find((c) => c.id === 'housing-evacuation');
   assert.ok(guayaquil);
@@ -33,7 +57,7 @@ test('buildServiceLanguagePrompt carries info, link, directions/navigation help,
 
   const prompt = buildServiceLanguagePrompt(
     guayaquil,
-    { country: 'Ecuador', city: 'Guayaquil', language: 'Spanish' },
+    { country: 'Ecuador', city: 'Guayaquil', language: 'Spanish', aiPromptsEnabled: true },
     housingCategory,
   );
 
@@ -41,14 +65,38 @@ test('buildServiceLanguagePrompt carries info, link, directions/navigation help,
   assert.ok(prompt.includes('Guayaquil, Ecuador'));
   assert.ok(prompt.includes('https://www.guayaquil.gob.ec/'));
   assert.ok(prompt.includes('911'));
-  assert.ok(prompt.toLowerCase().includes('directions'));
-  assert.ok(prompt.toLowerCase().includes('navigate'));
-  assert.ok(prompt.toLowerCase().includes('fill in the blanks'));
+  assert.ok(prompt.toLowerCase().includes('safety check'));
+  assert.ok(prompt.toLowerCase().includes('travel'));
+  assert.ok(prompt.toLowerCase().includes('organise my emergency contacts'));
+  assert.ok(prompt.toLowerCase().includes('step-by-step'));
+  assert.ok(prompt.includes(guayaquil.summary));
+  assert.ok(prompt.includes(guayaquil.eligibility[0]));
   assert.ok(prompt.includes(housingCategory.shortTermSteps[0]));
   assert.ok(prompt.includes(housingCategory.longTermSteps[0]));
 });
 
-test('buildUpdateLanguagePrompt targets the user selected language and asks follow-up questions', () => {
+test('buildSavedListLanguagePrompt bundles multiple saved organisations and local emergency numbers into one prompt', () => {
+  const sydney = RELIEF_SERVICES.find((s) => s.id === 'au-local-sydney-recovery');
+  const lismore = RELIEF_SERVICES.find((s) => s.id === 'au-local-lismore-recovery');
+  assert.ok(sydney);
+  assert.ok(lismore);
+
+  const prompt = buildSavedListLanguagePrompt([sydney, lismore], {
+    country: 'Australia',
+    city: 'Sydney',
+    language: 'English',
+    aiPromptsEnabled: true,
+  });
+
+  assert.ok(prompt.includes('Emergency (000)'));
+  assert.ok(prompt.includes('132 500'));
+  assert.ok(prompt.includes(sydney.name));
+  assert.ok(prompt.includes(lismore.name));
+  assert.ok(prompt.includes(sydney.summary));
+  assert.ok(prompt.includes(lismore.url));
+});
+
+test('buildUpdateLanguagePrompt targets the user selected language and asks safety questions', () => {
   const prompt = buildUpdateLanguagePrompt(
     {
       id: 'test-update',
@@ -60,11 +108,11 @@ test('buildUpdateLanguagePrompt targets the user selected language and asks foll
       source: 'GDACS',
       url: 'https://www.gdacs.org/',
     },
-    { country: 'Ecuador', city: 'Guayaquil', language: 'Arabic' },
+    { country: 'Ecuador', city: 'Guayaquil', language: 'Arabic', aiPromptsEnabled: true },
   );
 
   assert.ok(prompt.includes('Please reply only in Arabic'));
   assert.ok(prompt.includes('https://www.gdacs.org/'));
   assert.ok(prompt.includes('Flood update in Ecuador'));
-  assert.ok(prompt.toLowerCase().includes('questions'));
+  assert.ok(prompt.toLowerCase().includes('safety questions'));
 });
