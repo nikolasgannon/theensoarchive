@@ -123,6 +123,7 @@ export interface UpdateItem {
   url: string;
   summary: string;
   body: string[];
+  scope?: 'local' | 'regional' | 'global';
 }
 
 export interface EmergencyContact {

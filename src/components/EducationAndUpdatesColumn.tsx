@@ -4,6 +4,7 @@ import type { EnsoTopic, EnsoTopicId, UpdateItem } from '../types';
 
 interface EducationAndUpdatesColumnProps {
   country: string;
+  city?: string;
   updates: UpdateItem[];
   updatesLoading: boolean;
   onSelectTopic: (topic: EnsoTopic) => void;
@@ -60,7 +61,9 @@ function isLiveAlert(item: UpdateItem): boolean {
   return (
     item.source === 'GDACS' ||
     item.source === 'NASA EONET' ||
-    item.source === 'UN OCHA ReliefWeb'
+    item.source === 'UN OCHA ReliefWeb' ||
+    item.formattedDate === 'Live official portal' ||
+    (item.source === 'Bureau of Meteorology' && !item.id.includes('climate-driver'))
   );
 }
 
@@ -159,6 +162,7 @@ function UpdateKindIcon({ kind }: { kind: UpdateVisualKind }) {
 
 export function EducationAndUpdatesColumn({
   country,
+  city = '',
   updates,
   updatesLoading,
   onSelectTopic,
@@ -166,6 +170,13 @@ export function EducationAndUpdatesColumn({
 }: EducationAndUpdatesColumnProps) {
   const [activeFilter, setActiveFilter] = useState<UpdateFilter>('all');
   const [showAllUpdates, setShowAllUpdates] = useState(false);
+
+  const hasSpecificCountry = Boolean(country && country !== 'Global');
+  const locationLabel = hasSpecificCountry
+    ? city.trim()
+      ? `${city.trim()}, ${country}`
+      : country
+    : '';
 
   const latestOni = NOAA_ONI_SUMMARY.latest;
   const gaugePercent = latestOni
@@ -333,10 +344,14 @@ export function EducationAndUpdatesColumn({
               id="updates-heading"
               className="font-heading text-[26px] sm:text-[30px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#1D2433] text-start"
             >
-              Weather updates
+              {hasSpecificCountry ? `Weather updates for ${locationLabel}` : 'Weather updates'}
             </h2>
             <p className="mt-[6px] text-[15px] leading-[1.55] text-[#4A5568] text-start">
-              Recent weather alerts and seasonal outlooks.
+              {updatesLoading && updates.length > 0 && hasSpecificCountry
+                ? `Updating alerts and official bulletins for ${locationLabel}…`
+                : hasSpecificCountry
+                  ? `Local alerts, national weather portals, and seasonal outlooks for ${locationLabel}.`
+                  : 'Recent global weather alerts and seasonal El Niño outlooks.'}
             </p>
           </div>
 
@@ -407,7 +422,17 @@ export function EducationAndUpdatesColumn({
                     <p className="max-w-[720px] text-[14px] sm:text-[15px] leading-[1.55] text-[#4A5568] line-clamp-2">
                       {cleanSummary}
                     </p>
-                    <div className="pt-[4px] flex flex-wrap items-center gap-x-[14px] gap-y-[4px] text-[13px] font-medium text-[#5C667A]">
+                    <div className="pt-[4px] flex flex-wrap items-center gap-x-[12px] gap-y-[6px] text-[13px] font-medium text-[#5C667A]">
+                      {item.scope === 'local' && hasSpecificCountry && (
+                        <span className="inline-flex items-center px-[10px] py-[2px] rounded-full bg-[#E6F4EA] text-[#137333] text-[12px] font-semibold">
+                          {country}
+                        </span>
+                      )}
+                      {item.scope === 'regional' && hasSpecificCountry && (
+                        <span className="inline-flex items-center px-[10px] py-[2px] rounded-full bg-[#F3EBFF] text-[#6A1B9A] text-[12px] font-semibold">
+                          Regional
+                        </span>
+                      )}
                       <span>{item.source}</span>
                       <span>{item.formattedDate}</span>
                     </div>

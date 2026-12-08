@@ -53,19 +53,26 @@ export default function EnsoWorkspace() {
     setSavedServiceIds(loadSavedServiceIds());
   }, []);
 
+  const effectiveSettings = settings ?? DEFAULT_SETTINGS;
+
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
     async function fetchUpdates() {
       setUpdatesLoading(true);
       try {
-        const res = await fetch('/api/updates');
+        const query =
+          effectiveSettings.country && effectiveSettings.country !== 'Global'
+            ? `?country=${encodeURIComponent(effectiveSettings.country)}`
+            : '';
+        const res = await fetch(`/api/updates${query}`, { signal: controller.signal });
         if (!res.ok) throw new Error('Failed to load updates');
         const data = (await res.json()) as { items?: UpdateItem[] };
         if (!cancelled && Array.isArray(data.items)) {
           setUpdates(data.items);
         }
       } catch {
-        // Keep empty state cleanly if offline
+        // Keep current updates cleanly if offline or aborted during location switch
       } finally {
         if (!cancelled) {
           setUpdatesLoading(false);
@@ -75,10 +82,9 @@ export default function EnsoWorkspace() {
     fetchUpdates();
     return () => {
       cancelled = true;
+      controller.abort();
     };
-  }, []);
-
-  const effectiveSettings = settings ?? DEFAULT_SETTINGS;
+  }, [effectiveSettings.country]);
 
   useEffect(() => {
     const { lang, dir } = getLanguageLocale(effectiveSettings.language);
@@ -141,21 +147,20 @@ export default function EnsoWorkspace() {
   }, [savedServiceIds]);
 
   const orderedUpdates = useMemo(() => {
-    const country = effectiveSettings.country;
-    if (!country || country === 'Global' || updates.length === 0) return updates;
-    const needle = country.toLowerCase();
-    const matching: UpdateItem[] = [];
+    const city = effectiveSettings.city.trim().toLowerCase();
+    if (!city || updates.length === 0) return updates;
+    const cityMatches: UpdateItem[] = [];
     const rest: UpdateItem[] = [];
     for (const item of updates) {
       const text = `${item.title} ${item.summary}`.toLowerCase();
-      if (text.includes(needle)) {
-        matching.push(item);
+      if (item.scope === 'local' && text.includes(city)) {
+        cityMatches.push(item);
       } else {
         rest.push(item);
       }
     }
-    return matching.length > 0 ? [...matching, ...rest] : updates;
-  }, [updates, effectiveSettings.country]);
+    return cityMatches.length > 0 ? [...cityMatches, ...rest] : updates;
+  }, [updates, effectiveSettings.city]);
 
   function handleSaveSettings(nextSettings: UserSettings) {
     setSettings(nextSettings);
@@ -330,6 +335,7 @@ export default function EnsoWorkspace() {
             <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px]">
               <EducationAndUpdatesColumn
                 country={effectiveSettings.country}
+                city={effectiveSettings.city}
                 updates={orderedUpdates}
                 updatesLoading={updatesLoading}
                 onSelectTopic={handleSelectTopic}
@@ -372,14 +378,6 @@ export default function EnsoWorkspace() {
                 >
                   About
                 </button>
-                <a
-                  href="https://github.com/nikolasgannon/ensoarchive-info"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#174EA6] hover:underline underline-offset-4"
-                >
-                  Open source on GitHub ↗
-                </a>
               </div>
             </div>
           </footer>

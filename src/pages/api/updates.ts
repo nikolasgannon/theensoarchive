@@ -1,6 +1,12 @@
 import type { APIRoute } from 'astro';
 import type { UpdateItem } from '../../types';
 import { parseFeedXml } from '../../utils/rssParser';
+import {
+  buildCountryAgencyUpdates,
+  getCountryMatchTerms,
+  rankUpdatesForCountry,
+  sanitizeRequestedCountry,
+} from '../../utils/updatesFilter';
 import { getLiveAlertsPayload } from './live-alerts.json';
 
 export const prerender = false;
@@ -11,10 +17,10 @@ interface FeedSource {
 }
 
 /**
- * Strict hardcoded allowlist of vetted scientific and humanitarian RSS/Atom feeds.
+ * Strict hardcoded allowlist of vetted global scientific and humanitarian RSS/Atom feeds.
  * No user-supplied URLs are ever accepted or fetched.
  */
-const VETTED_RSS_SOURCES: FeedSource[] = [
+const GLOBAL_VETTED_RSS_SOURCES: FeedSource[] = [
   {
     source: 'NOAA Climate.gov',
     url: 'https://www.climate.gov/feeds/all',
@@ -22,10 +28,6 @@ const VETTED_RSS_SOURCES: FeedSource[] = [
   {
     source: 'NASA Earth Observatory',
     url: 'https://earthobservatory.nasa.gov/feeds/earth-observatory.rss',
-  },
-  {
-    source: 'Bureau of Meteorology',
-    url: 'https://www.bom.gov.au/fwo/IDZ00059.warnings_land_nsw.xml',
   },
   {
     source: 'UN OCHA ReliefWeb',
@@ -40,6 +42,11 @@ const VETTED_RSS_SOURCES: FeedSource[] = [
     url: 'https://www.directrelief.org/feed/',
   },
 ];
+
+const AUSTRALIA_BOM_FEED: FeedSource = {
+  source: 'Bureau of Meteorology',
+  url: 'https://www.bom.gov.au/fwo/IDZ00059.warnings_land_nsw.xml',
+};
 
 const CURATED_VERIFIED_FALLBACKS: UpdateItem[] = [
   {
@@ -56,6 +63,7 @@ const CURATED_VERIFIED_FALLBACKS: UpdateItem[] = [
       'Forecasters monitor upper-ocean heat content along the equatorial thermocline alongside Southern Oscillation Index pressure differences between Tahiti and Darwin to evaluate seasonal transitions between El Niño, La Niña, and ENSO-Neutral phases.',
       'Communities in ENSO-sensitive basins are advised to follow regional national meteorological bulletins for local rainfall, tropical cyclone, and heatwave advisories.',
     ],
+    scope: 'global',
   },
   {
     id: 'fallback-bom-climate-driver',
@@ -71,6 +79,7 @@ const CURATED_VERIFIED_FALLBACKS: UpdateItem[] = [
       'Alongside ENSO, the Bureau monitors the Indian Ocean Dipole and Southern Annular Mode, which significantly shape winter-spring rainfall, severe storm potential, and summer bushfire and heatwave risk across Australian states and territories.',
       'Long-range outlooks and active severe weather warnings are published continuously on the official Bureau of Meteorology portal.',
     ],
+    scope: 'local',
   },
   {
     id: 'fallback-nasa-earth-obs',
@@ -86,6 +95,7 @@ const CURATED_VERIFIED_FALLBACKS: UpdateItem[] = [
       'Satellite precipitation and soil-moisture datasets show how rising baseline ocean heat amplifies both intense coastal downpours and rapid-onset droughts during ENSO transitions.',
       'Full satellite maps and open climate datasets are archived on NASA Earth Observatory.',
     ],
+    scope: 'global',
   },
   {
     id: 'fallback-ifrc-anticipatory',
@@ -101,6 +111,7 @@ const CURATED_VERIFIED_FALLBACKS: UpdateItem[] = [
       'Pre-positioned water purification units, evacuation centre supplies, and household cash assistance enable local volunteers to reach at-risk neighbourhoods before roads flood or harvests fail.',
       'Residents seeking verified local Red Cross or Red Crescent services can connect directly via the IFRC National Societies Directory.',
     ],
+    scope: 'global',
   },
   {
     id: 'fallback-ocha-reliefweb',
@@ -116,14 +127,17 @@ const CURATED_VERIFIED_FALLBACKS: UpdateItem[] = [
       'Reports highlight active shelter, clean water, food security, and emergency health needs across regions experiencing severe climate-related weather emergencies.',
       'View country-level disaster reports and operational contact directories directly on ReliefWeb.',
     ],
+    scope: 'global',
   },
 ];
 
 const CACHE_TTL_MS = 60 * 60 * 1000;
-let cachedItems: UpdateItem[] = [];
-let cachedAt = 0;
+let globalBaseCache: UpdateItem[] = [];
+let globalBaseCachedAt = 0;
 
-async function fetchSingleFeed(feed: FeedSource): Promise<UpdateItem[]> {
+const countryResultCache = new Map<string, { items: UpdateItem[]; fetchedAt: number }>();
+
+async function fetchSingleFeed(feed: FeedSource, maxItems = 4): Promise<UpdateItem[]> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5000);
   try {
@@ -136,7 +150,7 @@ async function fetchSingleFeed(feed: FeedSource): Promise<UpdateItem[]> {
     });
     if (!response.ok) return [];
     const xml = await response.text();
-    return parseFeedXml(xml, feed.source, 3);
+    return parseFeedXml(xml, feed.source, maxItems);
   } catch {
     return [];
   } finally {
@@ -144,14 +158,14 @@ async function fetchSingleFeed(feed: FeedSource): Promise<UpdateItem[]> {
   }
 }
 
-async function getUpdates(): Promise<UpdateItem[]> {
+async function getGlobalBaseItems(): Promise<UpdateItem[]> {
   const now = Date.now();
-  if (cachedItems.length > 0 && now - cachedAt < CACHE_TTL_MS) {
-    return cachedItems;
+  if (globalBaseCache.length > 0 && now - globalBaseCachedAt < CACHE_TTL_MS) {
+    return globalBaseCache;
   }
 
   const [settledFeeds, liveAlertsPayload] = await Promise.all([
-    Promise.allSettled(VETTED_RSS_SOURCES.map((feed) => fetchSingleFeed(feed))),
+    Promise.allSettled(GLOBAL_VETTED_RSS_SOURCES.map((feed) => fetchSingleFeed(feed, 4))),
     getLiveAlertsPayload().catch(() => null),
   ]);
 
@@ -163,7 +177,7 @@ async function getUpdates(): Promise<UpdateItem[]> {
   }
 
   if (liveAlertsPayload) {
-    for (const alert of liveAlertsPayload.alerts.slice(0, 8)) {
+    for (const alert of liveAlertsPayload.alerts) {
       liveItems.push({
         id: alert.id,
         title: alert.title,
@@ -180,29 +194,84 @@ async function getUpdates(): Promise<UpdateItem[]> {
     }
   }
 
-  const seenTitles = new Set<string>();
-  const seenIds = new Set<string>();
-  const combined: UpdateItem[] = [];
-  for (const item of [...liveItems, ...CURATED_VERIFIED_FALLBACKS]) {
-    const titleKey = item.title.trim().toLowerCase();
-    if (!titleKey || seenTitles.has(titleKey) || seenIds.has(item.id)) continue;
-    seenTitles.add(titleKey);
-    seenIds.add(item.id);
-    combined.push(item);
-  }
-
-  combined.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
-
-  cachedItems = combined.slice(0, 14);
-  cachedAt = now;
-  return cachedItems;
+  globalBaseCache = [...liveItems, ...CURATED_VERIFIED_FALLBACKS];
+  globalBaseCachedAt = now;
+  return globalBaseCache;
 }
 
-export const GET: APIRoute = async () => {
-  const items = await getUpdates();
+async function fetchCountrySpecificFeeds(country: string): Promise<UpdateItem[]> {
+  if (!country || country === 'Global') return [];
+
+  const feeds: FeedSource[] = [
+    {
+      source: 'UN OCHA ReliefWeb',
+      url: `https://reliefweb.int/updates/rss.xml?search=${encodeURIComponent(
+        `${country} AND (flood OR drought OR storm OR cyclone OR rain OR heat OR fire OR "El Nino" OR ENOS)`,
+      )}`,
+    },
+  ];
+
+  if (country === 'Australia') {
+    feeds.push(AUSTRALIA_BOM_FEED);
+  }
+
+  const settled = await Promise.allSettled(feeds.map((feed) => fetchSingleFeed(feed, 6)));
+  const { localTerms } = getCountryMatchTerms(country);
+  const items: UpdateItem[] = [];
+
+  for (const res of settled) {
+    if (res.status !== 'fulfilled') continue;
+    for (const item of res.value) {
+      const titleAndSummary = `${item.title} ${item.summary}`.toLowerCase();
+      const mentionsCountry =
+        item.source === 'Bureau of Meteorology' ||
+        localTerms.some((term) => term.length >= 3 && titleAndSummary.includes(term));
+      if (mentionsCountry) {
+        items.push({ ...item, scope: 'local' });
+      }
+    }
+  }
+
+  return items;
+}
+
+async function getUpdatesForCountry(rawCountry: string | null): Promise<{
+  country: string;
+  items: UpdateItem[];
+  fetchedAt: number;
+}> {
+  const country = sanitizeRequestedCountry(rawCountry);
+  const now = Date.now();
+  const cached = countryResultCache.get(country);
+  if (cached && now - cached.fetchedAt < CACHE_TTL_MS) {
+    return { country, items: cached.items, fetchedAt: cached.fetchedAt };
+  }
+
+  const [globalBase, countryLive] = await Promise.all([
+    getGlobalBaseItems(),
+    fetchCountrySpecificFeeds(country),
+  ]);
+
+  const agencyCards = buildCountryAgencyUpdates(country);
+  const ranked = rankUpdatesForCountry([...countryLive, ...agencyCards, ...globalBase], country, 14);
+
+  if (countryResultCache.size >= 100) {
+    const oldestKey = countryResultCache.keys().next().value;
+    if (oldestKey) countryResultCache.delete(oldestKey);
+  }
+  countryResultCache.set(country, { items: ranked, fetchedAt: now });
+
+  return { country, items: ranked, fetchedAt: now };
+}
+
+export const GET: APIRoute = async ({ url }) => {
+  const requestedCountry = url.searchParams.get('country');
+  const { country, items, fetchedAt } = await getUpdatesForCountry(requestedCountry);
+
   return new Response(
     JSON.stringify({
-      fetchedAt: new Date(cachedAt || Date.now()).toISOString(),
+      country,
+      fetchedAt: new Date(fetchedAt).toISOString(),
       items,
     }),
     {
