@@ -79,6 +79,11 @@ export function findBaselineArea(countryName: string): BaselineArea | undefined 
   return BY_NAME_LOWER.get(aliased.toLowerCase()) ?? BY_CODE_UPPER.get(countryName.toUpperCase());
 }
 
+export function getBaselineAreasBySubregion(subregion: string): BaselineArea[] {
+  if (!subregion) return [];
+  return BASELINE_AREAS.filter((area) => area.subregion === subregion);
+}
+
 export function getCountrySearchHaystack(countryName: string): string {
   const area = findBaselineArea(countryName);
   if (!area) return countryName.toLowerCase();

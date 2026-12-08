@@ -1,6 +1,7 @@
-import { findBaselineArea } from '../data/baseline';
+import { findBaselineArea, getBaselineAreasBySubregion } from '../data/baseline';
 import { ISO_COUNTRIES } from '../data/countries';
 import { HOTSPOT_RELIEF_SERVICES } from '../data/hotspotServices';
+import { RELIEF_SERVICES } from '../data/services';
 import type { UpdateItem } from '../types';
 
 const CANONICAL_COUNTRY_MAP = new Map<string, string>(
@@ -20,7 +21,21 @@ const COUNTRY_EXTRA_ALIASES: Record<string, string[]> = {
   Pakistan: ['pakistan', 'sindh', 'balochistan', 'punjab', 'karachi'],
   Bangladesh: ['bangladesh', 'dhaka', 'sylhet', 'chattogram', 'chittagong'],
   India: ['india', 'monsoon', 'kerala', 'assam', 'odisha', 'maharashtra', 'delhi'],
-  Australia: ['australia', 'australian', 'new south wales', 'queensland', 'victoria', 'sydney', 'melbourne', 'brisbane', 'bureau of meteorology'],
+  Australia: [
+    'australia',
+    'australian',
+    'new south wales',
+    'queensland',
+    'victoria',
+    'sydney',
+    'melbourne',
+    'brisbane',
+    'bureau of meteorology',
+  ],
+  'United States': ['united states', 'usa', 'california', 'florida', 'texas', 'fema', 'noaa'],
+  Canada: ['canada', 'canadian', 'british columbia', 'ontario', 'alberta', 'quebec'],
+  'United Kingdom': ['united kingdom', 'england', 'scotland', 'wales', 'northern ireland', 'met office'],
+  'New Zealand': ['new zealand', 'aotearoa', 'auckland', 'wellington', 'canterbury'],
   Fiji: ['fiji', 'suva', 'nadi', 'viti levu'],
   'Papua New Guinea': ['papua new guinea', 'port moresby', 'highlands'],
   Kenya: ['kenya', 'nairobi', 'mombasa', 'turkana', 'garissa', 'tana river'],
@@ -30,35 +45,84 @@ const COUNTRY_EXTRA_ALIASES: Record<string, string[]> = {
   Zambia: ['zambia', 'lusaka', 'southern province'],
   Zimbabwe: ['zimbabwe', 'harare', 'bulawayo', 'matabeleland'],
   Malawi: ['malawi', 'lilongwe', 'blantyre', 'shire valley'],
-  'South Africa': ['south africa', 'cape town', 'johannesburg', 'durban', 'kwazulu-natal', 'western cape', 'gauteng'],
+  'South Africa': [
+    'south africa',
+    'cape town',
+    'johannesburg',
+    'durban',
+    'kwazulu-natal',
+    'western cape',
+    'gauteng',
+  ],
 };
 
-const REGION_GROUPS: Array<{ countries: string[]; keywords: string[] }> = [
-  {
-    countries: ['Ecuador', 'Peru', 'Colombia', 'Bolivia', 'Brazil', 'Chile', 'Argentina', 'Paraguay', 'Uruguay', 'Venezuela'],
-    keywords: ['south america', 'andean', 'andes', 'latin america', 'eastern pacific', 'enos'],
-  },
-  {
-    countries: ['Kenya', 'Ethiopia', 'Somalia', 'Tanzania', 'Uganda', 'Rwanda', 'South Sudan', 'Sudan', 'Djibouti'],
-    keywords: ['east africa', 'horn of africa', 'greater horn', 'indian ocean dipole'],
-  },
-  {
-    countries: ['Mozambique', 'Zambia', 'Zimbabwe', 'Malawi', 'South Africa', 'Botswana', 'Namibia', 'Madagascar'],
-    keywords: ['southern africa', 'sadc', 'zambezi'],
-  },
-  {
-    countries: ['Philippines', 'Indonesia', 'Viet Nam', 'Thailand', 'Cambodia', 'Malaysia', 'Myanmar', 'Timor-Leste'],
-    keywords: ['southeast asia', 'maritime continent', 'western pacific', 'typhoon', 'asean'],
-  },
-  {
-    countries: ['Pakistan', 'Bangladesh', 'India', 'Nepal', 'Sri Lanka', 'Bhutan'],
-    keywords: ['south asia', 'indian monsoon', 'bay of bengal'],
-  },
-  {
-    countries: ['Australia', 'New Zealand', 'Fiji', 'Papua New Guinea', 'Samoa', 'Tonga', 'Vanuatu', 'Solomon Islands'],
-    keywords: ['pacific islands', 'oceania', 'south pacific', 'australasia', 'coral sea'],
-  },
-];
+/**
+ * Fallback subregion mapping for the 34 ISO territories not listed individually in baselineIndex.json,
+ * ensuring 100% of all 249 ISO countries resolve to an accurate geographic climate subregion.
+ */
+const TERRITORY_SUBREGION: Record<string, string> = {
+  'Åland Islands': 'Northern Europe',
+  Antarctica: 'Australia and New Zealand',
+  Aruba: 'Caribbean',
+  Bermuda: 'North America',
+  'Bonaire, Sint Eustatius and Saba': 'Caribbean',
+  'Bouvet Island': 'Southern Africa',
+  'British Indian Ocean Territory': 'Eastern Africa',
+  Curaçao: 'Caribbean',
+  'French Guiana': 'South America',
+  'French Polynesia': 'Polynesia',
+  'French Southern Territories': 'Eastern Africa',
+  Guadeloupe: 'Caribbean',
+  'Heard Island and McDonald Islands': 'Australia and New Zealand',
+  'Holy See': 'Southern Europe',
+  'Hong Kong': 'Eastern Asia',
+  Martinique: 'Caribbean',
+  Mayotte: 'Eastern Africa',
+  Nauru: 'Micronesia',
+  'New Caledonia': 'Melanesia',
+  Niue: 'Polynesia',
+  Oman: 'Western Asia',
+  Pitcairn: 'Polynesia',
+  Réunion: 'Eastern Africa',
+  'Saint Barthélemy': 'Caribbean',
+  'Saint Martin': 'Caribbean',
+  'Saint Pierre and Miquelon': 'North America',
+  'Sint Maarten': 'Caribbean',
+  'South Georgia and the South Sandwich Islands': 'South America',
+  'Svalbard and Jan Mayen': 'Northern Europe',
+  Taiwan: 'Eastern Asia',
+  Tokelau: 'Polynesia',
+  'United States Minor Outlying Islands': 'Micronesia',
+  'Wallis and Futuna': 'Polynesia',
+  'Western Sahara': 'Northern Africa',
+};
+
+const SUBREGION_CLIMATE_KEYWORDS: Record<string, string[]> = {
+  'South America': ['south america', 'andean', 'andes', 'latin america', 'eastern pacific', 'enos'],
+  'Central America': ['central america', 'mesoamerica', 'latin america', 'caribbean'],
+  Caribbean: ['caribbean', 'west indies', 'atlantic hurricane', 'tropical storm'],
+  'North America': ['north america', 'atlantic hurricane', 'pacific storm'],
+  'Eastern Africa': ['east africa', 'horn of africa', 'greater horn', 'indian ocean'],
+  'Southern Africa': ['southern africa', 'sadc', 'zambezi', 'indian ocean'],
+  'Western Africa': ['west africa', 'sahel', 'gulf of guinea'],
+  'Middle Africa': ['central africa', 'congo basin', 'equatorial africa'],
+  'Northern Africa': ['north africa', 'maghreb', 'mediterranean', 'sahel'],
+  'South-Eastern Asia': ['southeast asia', 'maritime continent', 'western pacific', 'typhoon', 'asean'],
+  'Southern Asia': ['south asia', 'indian monsoon', 'bay of bengal', 'arabian sea'],
+  'Eastern Asia': ['east asia', 'western pacific', 'typhoon', 'monsoon'],
+  'Western Asia': ['middle east', 'west asia', 'arabian peninsula', 'mediterranean'],
+  'Central Asia': ['central asia', 'steppe', 'glacier', 'snowmelt'],
+  'Australia and New Zealand': ['pacific', 'oceania', 'australasia', 'coral sea', 'tasman'],
+  Melanesia: ['pacific', 'oceania', 'south pacific', 'melanesia', 'coral sea'],
+  Micronesia: ['pacific', 'oceania', 'western pacific', 'micronesia', 'typhoon'],
+  Polynesia: ['pacific', 'oceania', 'south pacific', 'polynesia', 'cyclone'],
+  'Northern Europe': ['northern europe', 'nordic', 'north atlantic', 'europe'],
+  'Western Europe': ['western europe', 'europe', 'north atlantic'],
+  'Southern Europe': ['southern europe', 'mediterranean', 'europe'],
+  'Eastern Europe': ['eastern europe', 'black sea', 'europe'],
+  'Central Europe': ['central europe', 'danube', 'europe'],
+  'Southeast Europe': ['southeast europe', 'balkans', 'mediterranean', 'europe'],
+};
 
 /**
  * Strictly validates a requested country query param against our canonical ISO country list.
@@ -97,15 +161,17 @@ export function getCountryMatchTerms(country: string): {
     }
   }
 
+  const subregion = area?.subregion || TERRITORY_SUBREGION[country] || '';
   const regionalSet = new Set<string>();
-  const group = REGION_GROUPS.find((g) => g.countries.includes(country));
-  if (group) {
-    for (const kw of group.keywords) {
+
+  if (subregion) {
+    regionalSet.add(subregion.toLowerCase());
+    for (const kw of SUBREGION_CLIMATE_KEYWORDS[subregion] ?? []) {
       regionalSet.add(kw);
     }
-    for (const neighbour of group.countries) {
-      if (neighbour !== country) {
-        regionalSet.add(neighbour.toLowerCase());
+    for (const neighbour of getBaselineAreasBySubregion(subregion)) {
+      if (neighbour.name.toLowerCase() !== country.toLowerCase() && neighbour.name.length >= 4) {
+        regionalSet.add(neighbour.name.toLowerCase());
       }
     }
   }
@@ -122,35 +188,43 @@ function isAustralianOnlyItem(item: UpdateItem): boolean {
 }
 
 /**
- * Builds verified national weather/disaster monitoring update cards for the selected country
- * using official meteorological and disaster agency records already verified in this repo.
+ * Builds verified local weather and disaster monitoring update cards for ANY of the 249 ISO countries:
+ * 1. Curated national meteorological / disaster agencies (from hotspotServices & services)
+ * 2. Official statutory agencies in baselineIndex.json (78 verified agencies across 59 countries)
+ * 3. National Red Cross / Red Crescent society (215 countries in baselineIndex.json)
+ * 4. Official UN OCHA ReliefWeb live country monitor fallback so all 249 countries have verified local portals
  */
 export function buildCountryAgencyUpdates(country: string): UpdateItem[] {
   if (!country || country === 'Global') return [];
 
   const cards: UpdateItem[] = [];
   const seenUrls = new Set<string>();
+  const nowIso = new Date().toISOString();
 
-  const hotspotMetOrDisaster = HOTSPOT_RELIEF_SERVICES.filter(
+  const curatedMetOrDisaster = [...HOTSPOT_RELIEF_SERVICES, ...RELIEF_SERVICES].filter(
     (s) =>
       s.countries.includes(country) &&
       (s.jurisdictionLabel.toLowerCase().includes('meteorological') ||
         s.jurisdictionLabel.toLowerCase().includes('disaster') ||
         s.jurisdictionLabel.toLowerCase().includes('civil defence') ||
+        s.jurisdictionLabel.toLowerCase().includes('emergency') ||
         s.id.includes('inamhi') ||
         s.id.includes('sngr') ||
         s.id.includes('senamhi') ||
-        s.id.includes('imd')),
+        s.id.includes('imd') ||
+        s.id.includes('bom') ||
+        s.id.includes('fema') ||
+        s.id.includes('nema')),
   );
 
-  for (const svc of hotspotMetOrDisaster.slice(0, 2)) {
+  for (const svc of curatedMetOrDisaster) {
     if (seenUrls.has(svc.url)) continue;
     seenUrls.add(svc.url);
     cards.push({
       id: `local-agency-${svc.id}`,
       title: `${svc.name} (${country})`,
       source: svc.organisation,
-      publishedAt: new Date().toISOString(),
+      publishedAt: nowIso,
       formattedDate: 'Live official portal',
       url: svc.url,
       summary: svc.summary,
@@ -161,6 +235,7 @@ export function buildCountryAgencyUpdates(country: string): UpdateItem[] {
       ],
       scope: 'local',
     });
+    if (cards.length >= 2) break;
   }
 
   const area = findBaselineArea(country);
@@ -172,7 +247,7 @@ export function buildCountryAgencyUpdates(country: string): UpdateItem[] {
         id: `baseline-agency-${area.code.toLowerCase()}-${agency.type}`,
         title: `${agency.name} live weather and hazard advisories`,
         source: agency.name,
-        publishedAt: new Date().toISOString(),
+        publishedAt: nowIso,
         formattedDate: 'Live official portal',
         url: agency.url,
         summary: `Official national ${agency.type === 'meteorological' ? 'meteorological' : 'emergency management'} bulletins, river or rain warnings, and seasonal outlooks for ${country}.`,
@@ -186,6 +261,44 @@ export function buildCountryAgencyUpdates(country: string): UpdateItem[] {
     }
   }
 
+  if (area?.society?.url && cards.length < 2 && !seenUrls.has(area.society.url)) {
+    seenUrls.add(area.society.url);
+    cards.push({
+      id: `baseline-society-${area.code.toLowerCase()}`,
+      title: `${area.society.name} severe weather and community updates`,
+      source: area.society.name,
+      publishedAt: nowIso,
+      formattedDate: 'Live official portal',
+      url: area.society.url,
+      summary: `Official National Red Cross or Red Crescent preparedness alerts, local response updates, and emergency relief coordination in ${country}.`,
+      body: [
+        `${area.society.name} coordinates community disaster preparedness, emergency shelter, clean water, and severe weather relief across ${country}.`,
+        `Visit their official portal for current local branch advisories and emergency support updates.`,
+      ],
+      scope: 'local',
+    });
+  }
+
+  if (cards.length < 2) {
+    const rwUrl = `https://reliefweb.int/updates?search=${encodeURIComponent(country)}`;
+    if (!seenUrls.has(rwUrl)) {
+      cards.push({
+        id: `reliefweb-country-${country.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+        title: `UN OCHA ReliefWeb weather and crisis updates for ${country}`,
+        source: 'UN OCHA ReliefWeb',
+        publishedAt: nowIso,
+        formattedDate: 'Live official portal',
+        url: rwUrl,
+        summary: `Verified humanitarian situation reports, flood and drought bulletins, and local emergency updates filed for ${country}.`,
+        body: [
+          `UN OCHA ReliefWeb aggregates official disaster and severe weather situation reports from national authorities, Red Cross partners, and humanitarian agencies operating in ${country}.`,
+          `Open the live country monitor to read the newest verified weather and crisis bulletins for ${country}.`,
+        ],
+        scope: 'local',
+      });
+    }
+  }
+
   return cards;
 }
 
@@ -193,7 +306,7 @@ export function buildCountryAgencyUpdates(country: string): UpdateItem[] {
  * Classifies and ranks updates for a selected country:
  * 1. Live local country reports & alerts (ReliefWeb country feed, GDACS/NASA matching country)
  * 2. Official national meteorological/disaster agency portals for that country
- * 3. Regional alerts in the same climate basin
+ * 3. Regional alerts in the same climate subregion
  * 4. Global ENSO outlooks (NOAA, NASA, IFRC)
  * Filters out Australia-only BoM bulletins when another country is selected.
  */
@@ -239,7 +352,6 @@ export function rankUpdatesForCountry(
         tier = 2;
       } else {
         scope = 'global';
-        // Put NOAA / NASA / IFRC global ENSO outlooks ahead of unrelated single-country alerts
         const isGlobalOutlook =
           raw.source.includes('NOAA') ||
           raw.source.includes('NASA Earth') ||

@@ -1,11 +1,28 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { ISO_COUNTRIES } from '../data/countries';
 import type { UpdateItem } from '../types';
 import {
   buildCountryAgencyUpdates,
+  getCountryMatchTerms,
   rankUpdatesForCountry,
   sanitizeRequestedCountry,
 } from './updatesFilter';
+
+test('all 249 ISO countries resolve both local portal updates and regional matching terms', () => {
+  for (const country of ISO_COUNTRIES) {
+    const cards = buildCountryAgencyUpdates(country);
+    assert.ok(cards.length >= 1, `Missing local update portal for ${country}`);
+    assert.ok(
+      cards.every((c) => c.scope === 'local' && c.url.startsWith('https://')),
+      `Invalid local portal card for ${country}`,
+    );
+
+    const terms = getCountryMatchTerms(country);
+    assert.ok(terms.localTerms.length >= 1, `Missing local terms for ${country}`);
+    assert.ok(terms.regionalTerms.length >= 1, `Missing regional terms for ${country}`);
+  }
+});
 
 test('sanitizeRequestedCountry allows canonical ISO countries and rejects arbitrary input', () => {
   assert.equal(sanitizeRequestedCountry('Ecuador'), 'Ecuador');

@@ -86,6 +86,12 @@ function humaniseUpdateTitle(raw: string): string {
     }
     return `Storm update in ${place}`;
   }
+  const gdacsCyclone = trimmed.match(
+    /^(?:Green|Orange|Red)\s+(?:notification|alert)\s+for\s+tropical cyclone\s+([A-Z0-9-]+)\b/i,
+  );
+  if (gdacsCyclone) {
+    return `Tropical cyclone update for ${gdacsCyclone[1]}`;
+  }
   return trimmed;
 }
 
