@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { findBaselineServiceById } from '../data/baseline';
 import { ENSO_TOPICS } from '../data/ensoGuide';
 import { RELIEF_SERVICES } from '../data/services';
@@ -31,6 +31,7 @@ export default function EnsoWorkspace() {
   const [isMyListOpen, setIsMyListOpen] = useState(false);
   const [activeNav, setActiveNav] = useState<ActiveNavSection>('relief');
   const [readerContent, setReaderContent] = useState<ReaderContent>(null);
+  const navLockUntilRef = useRef(0);
 
   const [updates, setUpdates] = useState<UpdateItem[]>([]);
   const [updatesLoading, setUpdatesLoading] = useState(true);
@@ -84,6 +85,51 @@ export default function EnsoWorkspace() {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
   }, [effectiveSettings.language]);
+
+  useEffect(() => {
+    if (activeNav === 'about' || typeof window === 'undefined') return;
+
+    let rafId = 0;
+    const syncActiveNavFromScroll = () => {
+      rafId = 0;
+      if (Date.now() < navLockUntilRef.current) return;
+
+      const ensoEl = document.getElementById('enso-guide-section');
+      const updatesEl = document.getElementById('updates-section');
+      const activationLine = 160;
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+
+      let next: ActiveNavSection = 'relief';
+      if (
+        updatesEl &&
+        (nearBottom || updatesEl.getBoundingClientRect().top <= activationLine)
+      ) {
+        next = 'updates';
+      } else if (ensoEl && ensoEl.getBoundingClientRect().top <= activationLine) {
+        next = 'enso-guide';
+      }
+
+      setActiveNav((prev) => (prev === 'about' || prev === next ? prev : next));
+    };
+
+    const handleScroll = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(syncActiveNavFromScroll);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, [activeNav === 'about']);
 
   const savedServices = useMemo(() => {
     return savedServiceIds
@@ -154,6 +200,7 @@ export default function EnsoWorkspace() {
 
   function handleSelectNav(section: ActiveNavSection) {
     const wasAbout = activeNav === 'about';
+    navLockUntilRef.current = Date.now() + 700;
     setActiveNav(section);
     const scrollToTarget = () => {
       if (section === 'enso-guide') {
