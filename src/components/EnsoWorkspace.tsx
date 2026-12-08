@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { findBaselineServiceById } from '../data/baseline';
 import { RELIEF_SERVICES } from '../data/services';
-import type { EnsoTopic, LocalForecast, UpdateItem, UserSettings } from '../types';
+import type { LocalForecast, UpdateItem, UserSettings } from '../types';
 import { fetchClientForecast } from '../utils/forecast';
 import { getLanguageLocale } from '../utils/locale';
 import {
@@ -240,10 +240,6 @@ export default function EnsoWorkspace() {
     }
   }
 
-  function handleSelectTopic(topic: EnsoTopic) {
-    setReaderContent({ kind: 'enso', topic });
-  }
-
   function handleSelectUpdate(item: UpdateItem) {
     setReaderContent({ kind: 'update', item });
   }
@@ -282,10 +278,7 @@ export default function EnsoWorkspace() {
         </main>
       ) : activeNav === 'enso-guide' ? (
         <main className="flex-1 w-full bg-[#FFFFFF]">
-          <EnsoGuideView
-            country={effectiveSettings.country}
-            onSelectTopic={handleSelectTopic}
-          />
+          <EnsoGuideView country={effectiveSettings.country} />
         </main>
       ) : (
         <main className="flex-1 w-full">

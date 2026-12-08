@@ -1,39 +1,11 @@
 import { useMemo } from 'react';
-import { ENSO_TOPICS, getRegionalRisk, NOAA_ONI_SUMMARY } from '../data/ensoGuide';
-import type { EnsoTopic, EnsoTopicId } from '../types';
+import { getRegionalRisk, NOAA_ONI_SUMMARY } from '../data/ensoGuide';
 
 interface EnsoGuideViewProps {
   country: string;
-  onSelectTopic: (topic: EnsoTopic) => void;
 }
 
-const ENSO_CARD_STYLES: Record<
-  EnsoTopicId,
-  { surface: string; hoverSurface: string; heading: string }
-> = {
-  'el-nino': {
-    surface: 'bg-[#FFF1E5]',
-    hoverSurface: 'hover:bg-[#FFE5D0]',
-    heading: 'text-[#9A3C00]',
-  },
-  'la-nina': {
-    surface: 'bg-[#E8F3FF]',
-    hoverSurface: 'hover:bg-[#D9EAFF]',
-    heading: 'text-[#154A96]',
-  },
-  'enso-neutral': {
-    surface: 'bg-[#E7F6EC]',
-    hoverSurface: 'hover:bg-[#D5EFDE]',
-    heading: 'text-[#145C2E]',
-  },
-  'climate-intensification': {
-    surface: 'bg-[#FDECF4]',
-    hoverSurface: 'hover:bg-[#FBDCEB]',
-    heading: 'text-[#8C1457]',
-  },
-};
-
-export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
+export function EnsoGuideView({ country }: EnsoGuideViewProps) {
   const latestOni = NOAA_ONI_SUMMARY.latest;
   const gaugePercent = latestOni
     ? Math.max(6, Math.min(94, ((latestOni.anomaly + 3) / 6) * 100))
@@ -52,8 +24,6 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
         summary: hasSpecificCountry
           ? regionalRisk.elNino
           : 'Extreme Pacific warmth during the 2026–27 El Niño is driving severe weather around the world, bringing coastal flooding and landslides in some places, harsh drought and heat in others, and sudden flash floods when heavy rain hits baked-dry ground.',
-        topicId: 'el-nino' as EnsoTopicId,
-        buttonLabel: 'What this El Niño means',
       };
     }
     if (phase === 'La Niña') {
@@ -64,8 +34,6 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
         summary: hasSpecificCountry
           ? regionalRisk.laNina
           : 'La Niña often brings heavier rains and flood risk to western Pacific and Australasian regions while driving drier spells across parts of the Americas and East Africa.',
-        topicId: 'la-nina' as EnsoTopicId,
-        buttonLabel: 'What La Niña means',
       };
     }
     return {
@@ -75,15 +43,8 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
       summary: hasSpecificCountry
         ? regionalRisk.ensoNeutral
         : 'Ocean temperatures are close to average, so local weather patterns and regional ocean warmth are driving most conditions.',
-      topicId: 'enso-neutral' as EnsoTopicId,
-      buttonLabel: 'What neutral means',
     };
   }, [latestOni, country, regionalRisk]);
-
-  const currentPhaseTopic = useMemo(
-    () => ENSO_TOPICS.find((t) => t.id === currentPhaseCopy.topicId) ?? ENSO_TOPICS[0],
-    [currentPhaseCopy.topicId],
-  );
 
   return (
     <div className="w-full text-start">
@@ -93,7 +54,7 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
             Understand El Niño and La Niña
           </h1>
           <p className="text-[16px] leading-[1.6] text-[#4A5568]">
-            A plain guide to what ENSO is, why the 2026–27 El Niño matters so much, and how Pacific shifts shape local weather.
+            A plain guide to what ENSO is, why the 2026–27 El Niño is hitting so hard, and how Pacific shifts shape local weather.
           </p>
         </div>
       </section>
@@ -111,7 +72,7 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
               ENSO stands for the El Niño–Southern Oscillation, a natural cycle of warming and cooling across the central and eastern Pacific Ocean that shifts where rain, heat, drought, and storms land around the world.
             </p>
             <p>
-              Normally, steady winds push warm surface water west towards Australia and Asia. When those winds weaken or reverse, warm water builds in the eastern Pacific instead. The 2026–27 El Niño is one of the strongest warming events on record, landing on top of already warmer oceans and pushing floods, heatwaves, drought, and storms harder than past cycles.
+              Normally, steady winds push warm surface water west towards Australia and Asia. When those winds weaken or reverse, warm water builds in the eastern Pacific instead, redirecting storm tracks and rain belts thousands of kilometres away.
             </p>
           </div>
         </section>
@@ -124,7 +85,7 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
             >
               The 2026–27 El Niño right now
             </h2>
-            <div className="bg-[#F7FAFF] rounded-[24px] p-[28px] sm:p-[32px] space-y-[24px]">
+            <div className="bg-[#F7FAFF] rounded-[24px] p-[28px] sm:p-[32px] space-y-[22px]">
               <div className="space-y-[8px]">
                 <h3 className="font-heading text-[18px] font-bold leading-[1.3] text-[#1D2433]">
                   {currentPhaseCopy.headline}
@@ -151,63 +112,84 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
                 </div>
               </div>
 
-              <div className="pt-[4px]">
-                <button
-                  type="button"
-                  onClick={() => onSelectTopic(currentPhaseTopic)}
-                  className="inline-flex items-center justify-center gap-[8px] h-[42px] px-[18px] rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-[14px] font-semibold text-[#174EA6] whitespace-nowrap cursor-pointer transition-colors"
-                >
-                  <span>{currentPhaseCopy.buttonLabel}</span>
-                  <span aria-hidden="true" className="rtl:rotate-180">
-                    →
-                  </span>
-                </button>
-              </div>
+              <p className="text-[15px] leading-[1.65] text-[#4A5568]">
+                Even after Pacific ocean heat peaks, impacts linger for months across rivers, dry soil, crops, reservoirs, and local power supplies.
+              </p>
             </div>
           </section>
         )}
 
-        <section aria-labelledby="explore-phases-heading" className="space-y-[14px]">
-          <div className="space-y-[6px]">
-            <h2
-              id="explore-phases-heading"
-              className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
-            >
-              Explore each phase
-            </h2>
-            <p className="text-[15px] leading-[1.65] text-[#4A5568]">
-              Open any topic below to see how each phase works and how climate change makes the 2026–27 El Niño extremes stronger.
+        <section aria-labelledby="three-phases-heading" className="space-y-[16px]">
+          <h2
+            id="three-phases-heading"
+            className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
+          >
+            The three phases
+          </h2>
+
+          <div className="space-y-[16px]">
+            <article className="rounded-[24px] bg-[#FFF1E5] p-[24px] sm:p-[28px] space-y-[10px]">
+              <h3 className="font-heading text-[18px] font-bold leading-[1.3] text-[#9A3C00]">
+                El Niño
+              </h3>
+              <p className="text-[15px] leading-[1.65] text-[#4A5568]">
+                El Niño happens when Pacific winds weaken and warm surface water spreads east towards South America. The 2026–27 El Niño is one of the strongest on record, often bringing hotter, drier conditions, heatwaves, and bushfire risk to Australia and Southeast Asia while driving heavy rain and coastal flooding in Peru and Ecuador.
+              </p>
+              <p className="text-[15px] leading-[1.65] text-[#4A5568]">
+                Local geography decides how it feels on the ground. Coastal towns can flood at the same time nearby mountain basins run dry, and even in drought-hit cities, sudden downpours hitting baked-dry soil or concrete can still trigger fast flash flooding.
+              </p>
+            </article>
+
+            <article className="rounded-[24px] bg-[#E8F3FF] p-[24px] sm:p-[28px] space-y-[10px]">
+              <h3 className="font-heading text-[18px] font-bold leading-[1.3] text-[#154A96]">
+                La Niña
+              </h3>
+              <p className="text-[15px] leading-[1.65] text-[#4A5568]">
+                La Niña is the cool phase, when stronger winds pile extra warm water around Australia, Indonesia, Papua New Guinea, and the Philippines. That fuels heavier multi-day rain, swollen rivers, and more tropical cyclones across eastern Australia and the western Pacific.
+              </p>
+              <p className="text-[15px] leading-[1.65] text-[#4A5568]">
+                At the same time, parts of the Horn of Africa, southern South America, and the southern United States often see drier weather and farm stress, while back-to-back La Niña seasons leave catchments soaked so even smaller storms can flood.
+              </p>
+            </article>
+
+            <article className="rounded-[24px] bg-[#E7F6EC] p-[24px] sm:p-[28px] space-y-[10px]">
+              <h3 className="font-heading text-[18px] font-bold leading-[1.3] text-[#145C2E]">
+                ENSO-Neutral
+              </h3>
+              <p className="text-[15px] leading-[1.65] text-[#4A5568]">
+                Between El Niño and La Niña, Pacific temperatures sit close to average and local weather systems take over. Neutral periods are not risk-free, so quieter months are the best time to clear gutters, check in on neighbours, and note down accessible local shelters before the next severe season arrives.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="stronger-extremes-heading" className="space-y-[10px]">
+          <h2
+            id="stronger-extremes-heading"
+            className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
+          >
+            Why extremes are getting stronger
+          </h2>
+          <div className="space-y-[10px] text-[15px] leading-[1.65] text-[#4A5568]">
+            <p>
+              Oceans have absorbed most of the extra heat trapped by greenhouse gases, raising the starting temperature for every El Niño and La Niña. Warmer seas feed more energy into cyclones and storms, while warmer air holds more moisture and turns rain bands into heavier downpours that overwhelm local drains.
+            </p>
+            <p>
+              In drying regions, hotter air pulls moisture out of soil and bushland much faster, drying out landscapes earlier in the year and pushing heatwaves and fire danger higher.
             </p>
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
-            {ENSO_TOPICS.map((topic) => {
-              const style = ENSO_CARD_STYLES[topic.id];
-              return (
-                <button
-                  key={topic.id}
-                  type="button"
-                  onClick={() => onSelectTopic(topic)}
-                  className={`w-full text-start p-[24px] rounded-[24px] ${style.surface} ${style.hoverSurface} hover:-translate-y-[2px] hover:shadow-[0_10px_24px_rgba(29,36,51,0.08)] transition-[background-color,transform,box-shadow] duration-150 flex items-start justify-between gap-[16px] cursor-pointer`}
-                >
-                  <div className="space-y-[6px] min-w-0">
-                    <span className={`block font-heading text-[18px] font-bold leading-[1.3] ${style.heading}`}>
-                      {topic.title}
-                    </span>
-                    <p className="text-[15px] leading-[1.6] text-[#4A5568]">
-                      {topic.summary}
-                    </p>
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-[#FFFFFF] text-[16px] text-[#174EA6] shrink-0 rtl:rotate-180"
-                  >
-                    →
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+        <section aria-labelledby="everyday-life-heading" className="space-y-[10px]">
+          <h2
+            id="everyday-life-heading"
+            className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
+          >
+            How severe weather folds into everyday life
+          </h2>
+          <p className="text-[15px] leading-[1.65] text-[#4A5568]">
+            Floods, heat, and drought never stay separate from daily life. They fold straight into rent stress, lost work, higher food prices, power outages, and crowded temporary housing. During high-stress periods, domestic and family violence, homelessness, food pressure, and health strain often rise while families and neighbours lean on each other to get through. That is why shelters, women&apos;s and domestic violence support, homelessness lines, and food relief sit right alongside weather warnings here.
+          </p>
         </section>
       </div>
     </div>
