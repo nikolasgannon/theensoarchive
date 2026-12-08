@@ -97,38 +97,38 @@ export function SetupModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="setup-modal-title"
-      className="fixed inset-0 z-50 bg-[#111315]/40 flex items-center justify-center p-[16px]"
+      className="fixed inset-0 z-50 bg-[#1D2433]/35 backdrop-blur-[2px] flex items-center justify-center p-[16px]"
     >
-      <div className="w-full max-w-[540px] bg-[#FFFFFF] border border-[#DFE2E6] border-t-4 border-t-[#113619] rounded-[12px] shadow-[0_16px_40px_rgba(17,19,21,0.16)] p-[24px] sm:p-[32px] text-start">
+      <div className="w-full max-w-[540px] bg-[#FFFFFF] rounded-[28px] shadow-[0_24px_60px_rgba(29,36,51,0.2)] p-[24px] sm:p-[32px] text-start">
         <div className="flex items-start justify-between gap-[16px]">
           <h2
             id="setup-modal-title"
-            className="font-heading text-[18px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#111315]"
+            className="font-heading text-[22px] font-extrabold leading-[1.2] tracking-[-0.015em] text-[#1D2433]"
           >
-            Set your location and language
+            Choose your place and language
           </h2>
           {canClose && (
             <button
               type="button"
               onClick={onClose}
               aria-label="Close location and language setup"
-              className="w-[32px] h-[32px] rounded-[8px] flex items-center justify-center bg-transparent hover:bg-[#F4F5F7] text-[18px] leading-none text-[#4B5056] hover:text-[#111315] cursor-pointer shrink-0"
+              className="w-[38px] h-[38px] rounded-full flex items-center justify-center bg-[#F4F7FC] hover:bg-[#E8F0FE] text-[20px] leading-none text-[#4A5568] hover:text-[#1D2433] cursor-pointer shrink-0 transition-colors"
             >
               ×
             </button>
           )}
         </div>
 
-        <p className="mt-[12px] text-[14px] font-normal leading-[1.5] text-[#4B5056]">
-          Choose your country, city or town, and language independently to localise local, state, and national relief services, emergency numbers, and ENSO climate guidance.
+        <p className="mt-[8px] text-[15px] leading-[1.5] text-[#4A5568]">
+          Pick your country, city or town, and language so we can show local services, emergency numbers, and seasonal weather tips for your area.
         </p>
 
-        {/* STEP 1: Where are you? (249 countries + Global) */}
+        {/* Step 1: Country picker */}
         {step === 1 && (
-          <div className="mt-[20px] space-y-[12px]" data-testid="setup-step-1">
+          <div className="mt-[22px] space-y-[12px]" data-testid="setup-step-1">
             <label
               htmlFor="setup-country-search"
-              className="block font-heading text-[16px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#111315]"
+              className="block font-heading text-[17px] font-bold leading-[1.3] text-[#1D2433]"
             >
               Where are you?
             </label>
@@ -140,15 +140,15 @@ export function SetupModal({
                 autoComplete="off"
                 value={countrySearch}
                 onChange={(e) => setCountrySearch(e.target.value)}
-                placeholder="Type to filter countries or Global"
-                className="w-full h-[42px] ps-[12px] pe-[36px] bg-[#FFFFFF] border border-[#DFE2E6] focus:border-[#113619] rounded-[8px] text-[14px] font-normal leading-[1.5] text-[#111315] placeholder:text-[#4B5056] text-start"
+                placeholder="Type a country, capital, or Global"
+                className="w-full h-[46px] ps-[16px] pe-[40px] bg-[#F4F7FC] focus:bg-[#FFFFFF] ring-1 ring-transparent focus:ring-2 focus:ring-[#1565D8] rounded-full text-[15px] text-[#1D2433] placeholder:text-[#5C667A] text-start focus:outline-none transition-colors"
               />
               {countrySearch && (
                 <button
                   type="button"
                   aria-label="Clear country search"
                   onClick={() => setCountrySearch('')}
-                  className="absolute end-[4px] w-[30px] h-[30px] rounded-[6px] flex items-center justify-center text-[14px] leading-none text-[#4B5056] hover:text-[#111315] cursor-pointer"
+                  className="absolute end-[6px] w-[32px] h-[32px] rounded-full flex items-center justify-center text-[16px] leading-none text-[#4A5568] hover:bg-[#E8F0FE] hover:text-[#1D2433] cursor-pointer"
                 >
                   ×
                 </button>
@@ -158,30 +158,28 @@ export function SetupModal({
             <div
               role="list"
               aria-label="Countries"
-              className="max-h-[264px] fast-scroll border border-[#DFE2E6] rounded-[10px] bg-[#FFFFFF]"
+              className="max-h-[264px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px]"
             >
               {filteredCountries.length === 0 ? (
-                <div className="px-[16px] py-[12px] text-[14px] font-normal leading-[1.5] text-[#4B5056]">
+                <div className="px-[16px] py-[14px] text-[14px] text-[#4A5568]">
                   No matching countries found.
                 </div>
               ) : (
-                filteredCountries.map((country, index) => {
+                filteredCountries.map((country) => {
                   const isCurrent = country === selectedCountry;
                   return (
                     <button
                       key={country}
                       type="button"
                       onClick={() => handleSelectCountry(country)}
-                      className={`scroll-row w-full text-start px-[16px] py-[12px] flex items-center justify-between gap-[12px] text-[14px] leading-[1.5] cursor-pointer transition-colors ${
-                        index > 0 ? 'border-t border-[#DFE2E6]' : ''
-                      } ${
+                      className={`scroll-row w-full text-start px-[16px] py-[12px] rounded-[14px] flex items-center justify-between gap-[12px] text-[15px] leading-[1.4] cursor-pointer transition-colors ${
                         isCurrent
-                          ? 'bg-[#F4F5F7] text-[#113619] font-semibold'
-                          : 'bg-[#FFFFFF] text-[#111315] font-normal hover:bg-[#F4F5F7]'
+                          ? 'bg-[#E8F0FE] text-[#174EA6] font-semibold'
+                          : 'bg-transparent text-[#1D2433] font-normal hover:bg-[#FFFFFF]'
                       }`}
                     >
                       <span>{country}</span>
-                      <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[#4B5056]">›</span>
+                      <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[#1565D8]">→</span>
                     </button>
                   );
                 })
@@ -190,28 +188,28 @@ export function SetupModal({
           </div>
         )}
 
-        {/* STEP 2: City or town (optional) */}
+        {/* Step 2: City or town */}
         {step === 2 && (
-          <form onSubmit={handleCitySubmit} className="mt-[20px] space-y-[16px]" data-testid="setup-step-2">
+          <form onSubmit={handleCitySubmit} className="mt-[22px] space-y-[14px]" data-testid="setup-step-2">
             <div className="flex items-center justify-between gap-[12px]">
               <label
                 htmlFor="setup-city-input"
-                className="font-heading text-[16px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#111315]"
+                className="font-heading text-[17px] font-bold leading-[1.3] text-[#1D2433]"
               >
                 City or town (optional)
               </label>
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="inline-flex items-center gap-[6px] text-[14px] font-normal leading-[1.5] text-[#4A2545] underline underline-offset-4 cursor-pointer hover:text-[#113619]"
+                className="inline-flex items-center gap-[6px] h-[34px] px-[12px] rounded-full bg-[#F4F7FC] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] cursor-pointer transition-colors"
               >
                 <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
                 <span>Back</span>
               </button>
             </div>
 
-            <p className="text-[14px] font-normal leading-[1.5] text-[#4B5056]">
-              Enter your city or town in {selectedCountry} to localise municipal and state relief services.
+            <p className="text-[14px] leading-[1.5] text-[#4A5568]">
+              Enter your city or town in {selectedCountry} to see nearby council and state services first.
             </p>
 
             <div className="relative flex items-center">
@@ -222,14 +220,14 @@ export function SetupModal({
                 value={cityInput}
                 onChange={(e) => setCityInput(e.target.value)}
                 placeholder="Enter your city or town"
-                className="w-full h-[42px] ps-[12px] pe-[36px] bg-[#FFFFFF] border border-[#DFE2E6] focus:border-[#113619] rounded-[8px] text-[14px] font-normal leading-[1.5] text-[#111315] placeholder:text-[#4B5056] text-start"
+                className="w-full h-[46px] ps-[16px] pe-[40px] bg-[#F4F7FC] focus:bg-[#FFFFFF] ring-1 ring-transparent focus:ring-2 focus:ring-[#1565D8] rounded-full text-[15px] text-[#1D2433] placeholder:text-[#5C667A] text-start focus:outline-none transition-colors"
               />
               {cityInput && (
                 <button
                   type="button"
                   aria-label="Clear city or town"
                   onClick={() => setCityInput('')}
-                  className="absolute end-[4px] w-[30px] h-[30px] rounded-[6px] flex items-center justify-center text-[14px] leading-none text-[#4B5056] hover:text-[#111315] cursor-pointer"
+                  className="absolute end-[6px] w-[32px] h-[32px] rounded-full flex items-center justify-center text-[16px] leading-none text-[#4A5568] hover:bg-[#E8F0FE] hover:text-[#1D2433] cursor-pointer"
                 >
                   ×
                 </button>
@@ -240,9 +238,9 @@ export function SetupModal({
               <div
                 role="list"
                 aria-label="Suggested cities or towns"
-                className="max-h-[176px] fast-scroll border border-[#DFE2E6] rounded-[10px] bg-[#FFFFFF]"
+                className="max-h-[180px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px]"
               >
-                {filteredCities.map((city, index) => (
+                {filteredCities.map((city) => (
                   <button
                     key={`${city.name}-${city.state}`}
                     type="button"
@@ -250,21 +248,19 @@ export function SetupModal({
                       setCityInput(city.name);
                       setStep(3);
                     }}
-                    className={`w-full text-start px-[16px] py-[10px] flex items-center justify-between gap-[12px] text-[14px] font-normal leading-[1.5] bg-[#FFFFFF] hover:bg-[#F4F5F7] cursor-pointer transition-colors ${
-                      index > 0 ? 'border-t border-[#DFE2E6]' : ''
-                    }`}
+                    className="scroll-row w-full text-start px-[16px] py-[11px] rounded-[14px] flex items-center justify-between gap-[12px] text-[14px] leading-[1.4] bg-transparent hover:bg-[#FFFFFF] cursor-pointer transition-colors"
                   >
-                    <span className="text-[#111315]">{city.name}</span>
-                    <span className="text-[#4B5056]">{city.state}</span>
+                    <span className="font-medium text-[#1D2433]">{city.name}</span>
+                    <span className="text-[#4A5568]">{city.state}</span>
                   </button>
                 ))}
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-[16px] pt-[4px]">
+            <div className="flex items-center justify-between gap-[16px] pt-[6px]">
               <button
                 type="submit"
-                className="h-[42px] px-[24px] bg-[#113619] text-[#FFFFFF] rounded-[8px] text-[14px] font-semibold leading-[1.5] cursor-pointer hover:bg-[#1B4D25] transition-colors"
+                className="h-[44px] px-[26px] bg-[#1565D8] text-[#FFFFFF] rounded-full text-[15px] font-semibold cursor-pointer hover:bg-[#1152B3] transition-colors"
               >
                 Continue
               </button>
@@ -274,7 +270,7 @@ export function SetupModal({
                   setCityInput('');
                   setStep(3);
                 }}
-                className="text-[14px] font-normal leading-[1.5] text-[#4A2545] underline underline-offset-4 cursor-pointer hover:text-[#113619]"
+                className="h-[44px] px-[18px] rounded-full bg-[#F4F7FC] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] cursor-pointer transition-colors"
               >
                 Skip
               </button>
@@ -282,20 +278,20 @@ export function SetupModal({
           </form>
         )}
 
-        {/* STEP 3: Language (all 50 languages, independent of country) */}
+        {/* Step 3: Language picker */}
         {step === 3 && (
-          <div className="mt-[20px] space-y-[12px]" data-testid="setup-step-3">
+          <div className="mt-[22px] space-y-[12px]" data-testid="setup-step-3">
             <div className="flex items-center justify-between gap-[12px]">
               <label
                 htmlFor="setup-language-search"
-                className="font-heading text-[16px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#111315]"
+                className="font-heading text-[17px] font-bold leading-[1.3] text-[#1D2433]"
               >
                 Language
               </label>
               <button
                 type="button"
                 onClick={() => setStep(selectedCountry === 'Global' ? 1 : 2)}
-                className="inline-flex items-center gap-[6px] text-[14px] font-normal leading-[1.5] text-[#4A2545] underline underline-offset-4 cursor-pointer hover:text-[#113619]"
+                className="inline-flex items-center gap-[6px] h-[34px] px-[12px] rounded-full bg-[#F4F7FC] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] cursor-pointer transition-colors"
               >
                 <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
                 <span>Back</span>
@@ -310,14 +306,14 @@ export function SetupModal({
                 value={languageSearch}
                 onChange={(e) => setLanguageSearch(e.target.value)}
                 placeholder="Type to filter languages"
-                className="w-full h-[42px] ps-[12px] pe-[36px] bg-[#FFFFFF] border border-[#DFE2E6] focus:border-[#113619] rounded-[8px] text-[14px] font-normal leading-[1.5] text-[#111315] placeholder:text-[#4B5056] text-start"
+                className="w-full h-[46px] ps-[16px] pe-[40px] bg-[#F4F7FC] focus:bg-[#FFFFFF] ring-1 ring-transparent focus:ring-2 focus:ring-[#1565D8] rounded-full text-[15px] text-[#1D2433] placeholder:text-[#5C667A] text-start focus:outline-none transition-colors"
               />
               {languageSearch && (
                 <button
                   type="button"
                   aria-label="Clear language search"
                   onClick={() => setLanguageSearch('')}
-                  className="absolute end-[4px] w-[30px] h-[30px] rounded-[6px] flex items-center justify-center text-[14px] leading-none text-[#4B5056] hover:text-[#111315] cursor-pointer"
+                  className="absolute end-[6px] w-[32px] h-[32px] rounded-full flex items-center justify-center text-[16px] leading-none text-[#4A5568] hover:bg-[#E8F0FE] hover:text-[#1D2433] cursor-pointer"
                 >
                   ×
                 </button>
@@ -327,30 +323,28 @@ export function SetupModal({
             <div
               role="list"
               aria-label="Languages"
-              className="max-h-[264px] fast-scroll border border-[#DFE2E6] rounded-[10px] bg-[#FFFFFF]"
+              className="max-h-[264px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px]"
             >
               {filteredLanguages.length === 0 ? (
-                <div className="px-[16px] py-[12px] text-[14px] font-normal leading-[1.5] text-[#4B5056]">
+                <div className="px-[16px] py-[14px] text-[14px] text-[#4A5568]">
                   No matching languages found.
                 </div>
               ) : (
-                filteredLanguages.map((language, index) => {
+                filteredLanguages.map((language) => {
                   const isCurrent = language === initialSettings?.language;
                   return (
                     <button
                       key={language}
                       type="button"
                       onClick={() => handleSelectLanguage(language)}
-                      className={`scroll-row w-full text-start px-[16px] py-[12px] flex items-center justify-between gap-[12px] text-[14px] leading-[1.5] cursor-pointer transition-colors ${
-                        index > 0 ? 'border-t border-[#DFE2E6]' : ''
-                      } ${
+                      className={`scroll-row w-full text-start px-[16px] py-[12px] rounded-[14px] flex items-center justify-between gap-[12px] text-[15px] leading-[1.4] cursor-pointer transition-colors ${
                         isCurrent
-                          ? 'bg-[#F4F5F7] text-[#113619] font-semibold'
-                          : 'bg-[#FFFFFF] text-[#111315] font-normal hover:bg-[#F4F5F7]'
+                          ? 'bg-[#E8F0FE] text-[#174EA6] font-semibold'
+                          : 'bg-transparent text-[#1D2433] font-normal hover:bg-[#FFFFFF]'
                       }`}
                     >
                       <span>{language}</span>
-                      <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[#4B5056]">›</span>
+                      <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[#1565D8]">→</span>
                     </button>
                   );
                 })

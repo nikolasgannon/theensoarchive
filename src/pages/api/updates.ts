@@ -180,12 +180,14 @@ async function getUpdates(): Promise<UpdateItem[]> {
     }
   }
 
-  const seen = new Set<string>();
+  const seenTitles = new Set<string>();
+  const seenIds = new Set<string>();
   const combined: UpdateItem[] = [];
   for (const item of [...liveItems, ...CURATED_VERIFIED_FALLBACKS]) {
-    const key = item.title.trim().toLowerCase();
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
+    const titleKey = item.title.trim().toLowerCase();
+    if (!titleKey || seenTitles.has(titleKey) || seenIds.has(item.id)) continue;
+    seenTitles.add(titleKey);
+    seenIds.add(item.id);
     combined.push(item);
   }
 

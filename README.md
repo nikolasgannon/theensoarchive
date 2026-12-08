@@ -6,7 +6,8 @@ Global severe weather relief directory, official emergency contacts, and practic
 
 - **Framework** Astro 7 (`output: 'static'` with `@astrojs/vercel` adapter so pages serve statically from the edge while API routes run serverless on demand)
 - **Interactive island** `src/pages/index.astro` mounts `src/components/EnsoWorkspace.tsx` (`client:load`) inside `src/layouts/BaseLayout.astro`
-- **Typography** Self-hosted variable fonts via `@fontsource-variable/sora` (headings) and `@fontsource-variable/public-sans` (body and UI), with native system multilingual fallbacks and dynamic `lang` and `dir` RTL support
+- **Typography** Self-hosted variable fonts via `@fontsource-variable/nunito` (friendly rounded headings) and `@fontsource-variable/lexend` (accessible body and UI), with native system multilingual fallbacks and dynamic `lang` and `dir` RTL support
+- **Design system** Warm, approachable Google Material Design 3 tonal surfaces, rounded tiles, expressive two-tone icons, and open full-width layout with zero divider lines or dark alert banners
 - **Trackers** `src/components/Analytics.astro` supports optional GA4, Clarity, Umami, and Bing site verification via `PUBLIC_*` env vars, strictly gated to production builds served on `ensoarchive.info`
 - **Live hourly API routes**
   - `src/pages/api/updates.ts` (`/api/updates`) merges vetted RSS feeds and live weather alerts with 1-hour edge caching (`s-maxage=3600`)

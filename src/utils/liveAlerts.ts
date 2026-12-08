@@ -82,13 +82,23 @@ function extractTag(block: string, tagName: string): string {
   return match ? match[1].trim() : '';
 }
 
-function slugId(prefix: string, raw: string): string {
+function shortHash(input: string): string {
+  let hash = 2166136261;
+  for (let i = 0; i < input.length; i += 1) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
+function slugId(prefix: string, raw: string, uniqueSeed?: string): string {
   const clean = raw
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '')
-    .slice(0, 56);
-  return `${prefix}-${clean || 'item'}`;
+    .slice(0, 48);
+  const suffix = uniqueSeed ? `-${shortHash(uniqueSeed)}` : '';
+  return `${prefix}-${clean || 'item'}${suffix}`;
 }
 
 export function parseGdacsXml(xml: string, maxItems = 40): LiveAlert[] {
@@ -111,7 +121,7 @@ export function parseGdacsXml(xml: string, maxItems = 40): LiveAlert[] {
     const { iso, formatted } = formatDate(pubDate);
 
     alerts.push({
-      id: slugId('gdacs', `${title}-${iso}`),
+      id: slugId('gdacs', title, `${link}|${iso}|${title}`),
       source: 'GDACS',
       title,
       category,
@@ -148,7 +158,7 @@ export function normalizeGdacsSnapshot(
     if (!title || !/^https?:\/\//i.test(url)) continue;
     const { iso, formatted } = formatDate(row.pubDate);
     alerts.push({
-      id: slugId('gdacs', `${title}-${iso}`),
+      id: slugId('gdacs', title, `${url}|${iso}|${title}`),
       source: 'GDACS',
       title,
       category: (row.type ?? 'Weather Alert').trim(),
@@ -211,7 +221,7 @@ export function normalizeNasaEonetEvents(
 
     const { iso, formatted } = formatDate(rawDate);
     alerts.push({
-      id: slugId('nasa-eonet', event.id ?? `${title}-${iso}`),
+      id: slugId('nasa-eonet', event.id ?? title, `${event.id ?? ''}|${url}|${iso}`),
       source: 'NASA EONET',
       title,
       category: categoryList[0] ?? 'Natural Event',
@@ -244,7 +254,7 @@ export function parseReliefWebDisastersXml(xml: string, maxItems = 25): LiveAler
     const { iso, formatted } = formatDate(pubDate);
 
     alerts.push({
-      id: slugId('reliefweb', `${title}-${iso}`),
+      id: slugId('reliefweb', title, `${link}|${iso}|${title}`),
       source: 'UN OCHA ReliefWeb',
       title,
       category: 'Humanitarian Disaster',
@@ -273,7 +283,7 @@ export function normalizeReliefWebSnapshot(
     const { iso, formatted } = formatDate(row.date);
     const cleanSummary = stripHtml(row.summary ?? '').slice(0, 320);
     alerts.push({
-      id: slugId('reliefweb', `${title}-${iso}`),
+      id: slugId('reliefweb', title, `${url}|${iso}|${title}`),
       source: 'UN OCHA ReliefWeb',
       title,
       category: 'Humanitarian Disaster',

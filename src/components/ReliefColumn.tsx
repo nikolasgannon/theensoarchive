@@ -29,45 +29,58 @@ interface ReliefColumnProps {
 type DrillStage = 'categories' | 'sub-options' | 'results';
 type GeoStatus = 'idle' | 'requesting' | 'active' | 'denied';
 
+/**
+ * Cheerful Material Design 3 pastel surface tints for the 9 relief categories.
+ * Zero harsh grey wireframe borders, high WCAG AAA text contrast (#1D2433).
+ */
 const CATEGORY_TILE_STYLES: Record<
   CategoryId,
-  { iconBg: string; hoverBorder: string }
+  { surface: string; hoverSurface: string; badgeBg: string }
 > = {
   'food-water': {
-    iconBg: 'bg-[#E4F1FA]',
-    hoverBorder: 'hover:border-[#A9D2EE]',
+    surface: 'bg-[#E8F3FF]',
+    hoverSurface: 'hover:bg-[#DCEBFF]',
+    badgeBg: 'bg-[#FFFFFF]',
   },
   'housing-evacuation': {
-    iconBg: 'bg-[#FBECE6]',
-    hoverBorder: 'hover:border-[#EBC0AE]',
+    surface: 'bg-[#FFF1E5]',
+    hoverSurface: 'hover:bg-[#FFE6D1]',
+    badgeBg: 'bg-[#FFFFFF]',
   },
   'money-help': {
-    iconBg: 'bg-[#FBF3DF]',
-    hoverBorder: 'hover:border-[#E5CFA0]',
+    surface: 'bg-[#FFF7DC]',
+    hoverSurface: 'hover:bg-[#FFEFBF]',
+    badgeBg: 'bg-[#FFFFFF]',
   },
   'support-counselling': {
-    iconBg: 'bg-[#F3EBF6]',
-    hoverBorder: 'hover:border-[#D5BEDE]',
+    surface: 'bg-[#F3EBFF]',
+    hoverSurface: 'hover:bg-[#E9DCFF]',
+    badgeBg: 'bg-[#FFFFFF]',
   },
   'domestic-violence': {
-    iconBg: 'bg-[#FCEBEF]',
-    hoverBorder: 'hover:border-[#EABAC6]',
+    surface: 'bg-[#FDECF4]',
+    hoverSurface: 'hover:bg-[#FBDCEB]',
+    badgeBg: 'bg-[#FFFFFF]',
   },
   'everyday-needs': {
-    iconBg: 'bg-[#E4F4F1]',
-    hoverBorder: 'hover:border-[#A8D8CE]',
+    surface: 'bg-[#E4F7F4]',
+    hoverSurface: 'hover:bg-[#D2F2ED]',
+    badgeBg: 'bg-[#FFFFFF]',
   },
   'health-wellbeing': {
-    iconBg: 'bg-[#FDECEB]',
-    hoverBorder: 'hover:border-[#ECB8B5]',
+    surface: 'bg-[#FDECEB]',
+    hoverSurface: 'hover:bg-[#FCDCD9]',
+    badgeBg: 'bg-[#FFFFFF]',
   },
   'advice-advocacy': {
-    iconBg: 'bg-[#E8F0F8]',
-    hoverBorder: 'hover:border-[#B3CBE3]',
+    surface: 'bg-[#EAF0FF]',
+    hoverSurface: 'hover:bg-[#DCE6FF]',
+    badgeBg: 'bg-[#FFFFFF]',
   },
   'work-learning': {
-    iconBg: 'bg-[#E9F3EC]',
-    hoverBorder: 'hover:border-[#B4D3BD]',
+    surface: 'bg-[#E7F6EC]',
+    hoverSurface: 'hover:bg-[#D5EFDE]',
+    badgeBg: 'bg-[#FFFFFF]',
   },
 };
 
@@ -205,7 +218,7 @@ export function ReliefColumn({
       if (navigator.share) {
         await navigator.share({
           title: service.name,
-          text: `${service.organisation}: ${service.locationText}`,
+          text: `${service.organisation} (${service.locationText})`,
           url: service.url,
         });
       } else {
@@ -223,16 +236,11 @@ export function ReliefColumn({
   }
 
   return (
-    <section
-      aria-labelledby="relief-heading"
-      className={`w-full flex-1 min-h-0 lg:h-full bg-[#FFFFFF] ${
-        stage === 'categories' ? 'lg:overflow-hidden' : 'lg:fast-scroll'
-      }`}
-    >
-      {/* STAGE 1: Lively 3x3 Ask Izzy-style tactile tiles with 16px gaps and pastel 44px icon squares */}
+    <section aria-labelledby="relief-heading" className="w-full">
+      {/* Stage 1: Cheerful 3x3 Material Design 3 pastel tiles (zero wireframe borders) */}
       {stage === 'categories' && (
         <div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-3 lg:h-full gap-[16px] p-[16px] lg:p-[18px] xl:p-[20px] bg-[#FFFFFF]"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]"
           data-testid="category-list"
         >
           {RELIEF_CATEGORIES.map((category) => {
@@ -242,17 +250,17 @@ export function ReliefColumn({
                 key={category.id}
                 type="button"
                 onClick={() => handleSelectCategory(category.id)}
-                className={`px-[18px] py-[16px] bg-[#F7F8FA] hover:bg-[#FFFFFF] border border-transparent ${tileStyle.hoverBorder} rounded-[12px] hover:-translate-y-[2px] hover:shadow-[0_8px_20px_rgba(17,19,21,0.08)] transition-[background-color,border-color,transform,box-shadow] duration-150 flex flex-col items-start justify-start text-start cursor-pointer`}
+                className={`p-[24px] ${tileStyle.surface} ${tileStyle.hoverSurface} rounded-[24px] hover:-translate-y-[3px] hover:shadow-[0_12px_28px_rgba(29,36,51,0.09)] transition-[background-color,transform,box-shadow] duration-150 flex flex-col items-start justify-start text-start cursor-pointer`}
               >
                 <div
-                  className={`w-[44px] h-[44px] rounded-[10px] ${tileStyle.iconBg} flex items-center justify-center mb-[10px] shrink-0`}
+                  className={`w-[54px] h-[54px] rounded-[16px] ${tileStyle.badgeBg} shadow-[0_2px_8px_rgba(29,36,51,0.06)] flex items-center justify-center mb-[16px] shrink-0`}
                 >
-                  <CategorySpotIcon categoryId={category.id} size={26} />
+                  <CategorySpotIcon categoryId={category.id} size={34} />
                 </div>
-                <div className="font-heading text-[16px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#111315]">
+                <div className="font-heading text-[18px] font-bold leading-[1.25] tracking-[-0.01em] text-[#1D2433]">
                   {category.title}
                 </div>
-                <p className="mt-[4px] text-[14px] font-normal leading-[1.45] text-[#4B5056]">
+                <p className="mt-[6px] text-[14px] font-normal leading-[1.5] text-[#4A5568]">
                   {category.sublabel}
                 </p>
               </button>
@@ -261,45 +269,46 @@ export function ReliefColumn({
         </div>
       )}
 
-      {/* STAGE 2: In-Place Sub-Options Drill-Down */}
+      {/* Stage 2: Friendly pill-style sub-options drill-down (zero divider lines) */}
       {stage === 'sub-options' && selectedCategory && (
-        <div
-          className="px-[16px] lg:px-[32px] py-[24px] lg:py-[32px] space-y-[16px]"
-          data-testid="sub-options-panel"
-        >
-          {/* Stripped-back neutral context bar: ONLY category icon + category name on start, All categories on end */}
-          <div className="bg-[#F4F5F7] rounded-[10px] py-[12px] px-[16px] flex flex-wrap items-center justify-between gap-[12px]">
-            <div className="flex items-center gap-[12px] min-w-0">
-              <div
-                className={`w-[34px] h-[34px] rounded-[8px] ${CATEGORY_TILE_STYLES[selectedCategory.id].iconBg} flex items-center justify-center shrink-0`}
-              >
-                <CategorySpotIcon categoryId={selectedCategory.id} size={22} />
+        <div className="max-w-[780px] mx-auto space-y-[18px]" data-testid="sub-options-panel">
+          <div
+            className={`${CATEGORY_TILE_STYLES[selectedCategory.id].surface} rounded-[22px] py-[16px] px-[20px] flex flex-wrap items-center justify-between gap-[12px]`}
+          >
+            <div className="flex items-center gap-[14px] min-w-0">
+              <div className="w-[44px] h-[44px] rounded-[14px] bg-[#FFFFFF] shadow-[0_2px_6px_rgba(29,36,51,0.06)] flex items-center justify-center shrink-0">
+                <CategorySpotIcon categoryId={selectedCategory.id} size={28} />
               </div>
-              <span className="font-heading text-[14px] font-semibold leading-[1.5] text-[#111315]">
+              <span className="font-heading text-[20px] font-bold leading-[1.25] text-[#1D2433]">
                 {selectedCategory.title}
               </span>
             </div>
             <button
               type="button"
               onClick={handleResetToCategories}
-              className="inline-flex items-center gap-[6px] text-[14px] font-normal leading-[1.5] text-[#4A2545] underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer hover:text-[#113619]"
+              className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
               <span>All categories</span>
             </button>
           </div>
 
-          <div className="space-y-[6px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px]">
             {selectedCategory.subOptions.map((sub) => (
               <button
                 key={sub.id}
                 type="button"
                 onClick={() => handleSelectSubOption(sub.id)}
-                className="w-full text-start px-[14px] py-[14px] bg-[#F7F8FA] hover:bg-[#FFFFFF] border border-transparent hover:border-[#DFE2E6] hover:shadow-[0_2px_8px_rgba(17,19,21,0.06)] rounded-[10px] transition-colors flex items-center justify-between gap-[16px] cursor-pointer"
+                className="w-full text-start px-[20px] py-[18px] bg-[#F4F7FC] hover:bg-[#E8F0FE] rounded-[18px] transition-colors flex items-center justify-between gap-[16px] cursor-pointer"
               >
-                <span className="text-[14px] font-normal leading-[1.5] text-[#111315]">{sub.label}</span>
-                <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[16px] leading-none text-[#4A2545] shrink-0">
-                  ›
+                <span className="text-[15px] font-medium leading-[1.4] text-[#1D2433]">
+                  {sub.label}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block rtl:rotate-180 text-[18px] leading-none text-[#1565D8] shrink-0"
+                >
+                  →
                 </span>
               </button>
             ))}
@@ -309,36 +318,34 @@ export function ReliefColumn({
             <button
               type="button"
               onClick={handleSkipToAll}
-              className="text-[14px] font-normal leading-[1.5] text-[#4A2545] underline underline-offset-4 cursor-pointer hover:text-[#113619]"
+              className="h-[42px] px-[22px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer transition-colors"
             >
-              Skip to all results
+              Show all results
             </button>
           </div>
         </div>
       )}
 
-      {/* STAGE 3: Verified Service Results */}
+      {/* Stage 3: Clean tonal service cards (zero grey divider lines) */}
       {stage === 'results' && (
-        <div
-          className="px-[16px] lg:px-[32px] py-[24px] lg:py-[32px] space-y-[16px]"
-          data-testid="results-panel"
-        >
-          {/* Stripped-back neutral context bar */}
-          <div className="bg-[#F4F5F7] rounded-[10px] py-[12px] px-[16px] flex flex-wrap items-center justify-between gap-[12px]">
-            <div className="flex items-center gap-[12px] min-w-0">
+        <div className="max-w-[840px] mx-auto space-y-[18px]" data-testid="results-panel">
+          <div
+            className={`${
+              selectedCategory ? CATEGORY_TILE_STYLES[selectedCategory.id].surface : 'bg-[#EEF4FF]'
+            } rounded-[22px] py-[16px] px-[20px] flex flex-wrap items-center justify-between gap-[12px]`}
+          >
+            <div className="flex items-center gap-[14px] min-w-0">
               {selectedCategory ? (
                 <>
-                  <div
-                    className={`w-[34px] h-[34px] rounded-[8px] ${CATEGORY_TILE_STYLES[selectedCategory.id].iconBg} flex items-center justify-center shrink-0`}
-                  >
-                    <CategorySpotIcon categoryId={selectedCategory.id} size={22} />
+                  <div className="w-[44px] h-[44px] rounded-[14px] bg-[#FFFFFF] shadow-[0_2px_6px_rgba(29,36,51,0.06)] flex items-center justify-center shrink-0">
+                    <CategorySpotIcon categoryId={selectedCategory.id} size={28} />
                   </div>
-                  <span className="font-heading text-[14px] font-semibold leading-[1.5] text-[#111315]">
+                  <span className="font-heading text-[20px] font-bold leading-[1.25] text-[#1D2433]">
                     {selectedCategory.title}
                   </span>
                 </>
               ) : (
-                <span className="font-heading text-[14px] font-semibold leading-[1.5] text-[#111315]">
+                <span className="font-heading text-[20px] font-bold leading-[1.25] text-[#1D2433]">
                   {submittedSearch}
                 </span>
               )}
@@ -346,17 +353,16 @@ export function ReliefColumn({
             <button
               type="button"
               onClick={handleResetToCategories}
-              className="inline-flex items-center gap-[6px] text-[14px] font-normal leading-[1.5] text-[#4A2545] underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer hover:text-[#113619]"
+              className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
               <span>All categories</span>
             </button>
           </div>
 
-          {/* Slim opt-in travel time strip */}
-          <div className="bg-[#F4F5F7] rounded-[10px] py-[12px] px-[16px] flex flex-wrap items-center justify-between gap-[12px]">
-            <div className="flex items-center gap-[10px] text-[14px] font-normal leading-[1.5] text-[#111315]">
-              <span className="inline-flex items-center gap-[6px] text-[#4B5056]" aria-hidden="true">
+          <div className="bg-[#F4F7FC] rounded-[20px] py-[14px] px-[20px] flex flex-wrap items-center justify-between gap-[12px]">
+            <div className="flex items-center gap-[10px] text-[14px] leading-[1.5] text-[#1D2433]">
+              <span className="inline-flex items-center gap-[6px] text-[#1565D8]" aria-hidden="true">
                 <WalkIcon />
                 <TransitIcon />
                 <CarIcon />
@@ -373,7 +379,7 @@ export function ReliefColumn({
               type="button"
               onClick={handleRequestLocation}
               disabled={geoStatus === 'requesting'}
-              className="text-[14px] font-normal leading-[1.5] text-[#4A2545] underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer hover:text-[#113619] disabled:text-[#4B5056]"
+              className="h-[36px] px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors disabled:opacity-60"
             >
               {geoStatus === 'requesting'
                 ? 'Locating…'
@@ -383,23 +389,22 @@ export function ReliefColumn({
             </button>
           </div>
 
-          {/* Service result entries on pure white (#FFFFFF) */}
           {results.length === 0 ? (
-            <div className="bg-[#FFFFFF] border-b border-[#DFE2E6] py-[24px] space-y-[16px]">
-              <p className="text-[14px] font-normal leading-[1.5] text-[#111315]">
+            <div className="bg-[#F8FAFD] rounded-[24px] p-[28px] space-y-[16px] text-start">
+              <p className="text-[15px] leading-[1.55] text-[#1D2433]">
                 No verified services matched that search for your saved location.
               </p>
               <button
                 type="button"
                 onClick={handleResetToCategories}
-                className="inline-flex items-center gap-[6px] text-[14px] font-normal leading-[1.5] text-[#4A2545] underline underline-offset-4 cursor-pointer hover:text-[#113619]"
+                className="inline-flex items-center gap-[6px] h-[40px] px-[18px] rounded-full bg-[#1565D8] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer hover:bg-[#1152B3] transition-colors"
               >
                 <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
-                <span>All categories</span>
+                <span>Back to all categories</span>
               </button>
             </div>
           ) : (
-            <div className="flex flex-col" data-testid="service-results-list">
+            <div className="flex flex-col gap-[16px]" data-testid="service-results-list">
               {results.map((service) => {
                 const isSaved = savedIdSet.has(service.id);
                 const travel = userCoords ? estimateTravelTimes(userCoords, service.coords) : null;
@@ -408,27 +413,26 @@ export function ReliefColumn({
                   <article
                     key={service.id}
                     data-jurisdiction={service.jurisdiction}
-                    className="scroll-item bg-[#FFFFFF] border-b border-[#DFE2E6] py-[24px] space-y-[16px] text-start"
+                    className="scroll-item bg-[#F8FAFD] rounded-[24px] p-[24px] space-y-[16px] text-start"
                   >
-                    {/* Top row: Underlined 16px civic plum title link + borderless Share and Save (+ / ✓) icon controls */}
                     <div className="flex items-start justify-between gap-[16px]">
                       <div className="min-w-0">
                         <a
                           href={service.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-heading text-[16px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#4A2545] underline underline-offset-4 hover:text-[#113619]"
+                          className="font-heading text-[19px] font-bold leading-[1.3] text-[#174EA6] underline underline-offset-4 hover:text-[#1565D8]"
                         >
                           {service.name}
                         </a>
-                        <p className="mt-[4px] text-[14px] font-normal leading-[1.5] text-[#4B5056]">
+                        <p className="mt-[4px] text-[14px] font-medium leading-[1.5] text-[#4A5568]">
                           {service.organisation}
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-[4px] shrink-0">
+                      <div className="flex items-center gap-[6px] shrink-0">
                         {copiedId === service.id && (
-                          <span className="text-[14px] font-normal leading-[1.5] text-[#113619] me-[4px]" role="status">
+                          <span className="text-[13px] font-semibold text-[#137333] me-[4px]" role="status">
                             Copied
                           </span>
                         )}
@@ -437,7 +441,7 @@ export function ReliefColumn({
                           onClick={() => handleShareService(service)}
                           aria-label={`Share ${service.name}`}
                           title="Share service link"
-                          className="w-[34px] h-[34px] flex items-center justify-center bg-transparent hover:bg-[#F4F5F7] rounded-[8px] text-[#4B5056] hover:text-[#4A2545] cursor-pointer transition-colors"
+                          className="w-[38px] h-[38px] flex items-center justify-center bg-[#FFFFFF] hover:bg-[#E8F0FE] rounded-full text-[#4A5568] hover:text-[#174EA6] cursor-pointer transition-colors"
                         >
                           <ShareIcon />
                         </button>
@@ -451,85 +455,84 @@ export function ReliefColumn({
                           }
                           aria-pressed={isSaved}
                           title={isSaved ? 'Saved in My List' : 'Save to My List'}
-                          className={`w-[34px] h-[34px] flex items-center justify-center bg-transparent hover:bg-[#F4F5F7] rounded-[8px] text-[18px] font-semibold leading-none cursor-pointer transition-colors ${
-                            isSaved ? 'text-[#4A2545]' : 'text-[#4B5056] hover:text-[#113619]'
+                          className={`h-[38px] px-[14px] rounded-full text-[14px] font-semibold leading-none cursor-pointer transition-colors ${
+                            isSaved
+                              ? 'bg-[#1565D8] text-[#FFFFFF]'
+                              : 'bg-[#FFFFFF] text-[#174EA6] hover:bg-[#E8F0FE]'
                           }`}
                         >
-                          {isSaved ? '✓' : '+'}
+                          {isSaved ? 'Saved ✓' : 'Save +'}
                         </button>
                       </div>
                     </div>
 
-                    {/* Inline location pin & operating hours */}
-                    <div className="space-y-[6px] text-[14px] font-normal leading-[1.5] text-[#111315]">
+                    <div className="flex flex-wrap gap-x-[24px] gap-y-[8px] text-[14px] leading-[1.5] text-[#1D2433]">
                       <div className="flex items-start gap-[8px]">
-                        <span className="mt-[3px] text-[#4B5056]"><PinIcon /></span>
+                        <span className="mt-[3px] text-[#1565D8]"><PinIcon /></span>
                         <span>{service.locationText}</span>
                       </div>
                       <div className="flex items-start gap-[8px]">
-                        <span className="mt-[3px] text-[#4B5056]"><ClockIcon /></span>
+                        <span className="mt-[3px] text-[#1565D8]"><ClockIcon /></span>
                         <span>{service.hours}</span>
                       </div>
                     </div>
 
-                    {/* Plain pure white service descriptions */}
-                    <div className="space-y-[14px] text-[14px] font-normal leading-[1.5] text-[#111315] bg-[#FFFFFF]">
+                    <div className="space-y-[10px] text-[15px] leading-[1.55] text-[#1D2433]">
                       <p>{service.servicesProvidedInline}</p>
-                      <p className="text-[#4B5056]">{service.summary}</p>
+                      <p className="text-[#4A5568]">{service.summary}</p>
                     </div>
 
-                    {/* Eligibility section */}
-                    <div>
-                      <h3 className="font-sans text-[14px] font-semibold leading-[1.5] text-[#111315]">
-                        Eligibility
+                    <div className="bg-[#FFFFFF] rounded-[16px] p-[16px]">
+                      <h3 className="font-heading text-[15px] font-bold leading-[1.3] text-[#1D2433]">
+                        Who can use this service
                       </h3>
-                      <ul className="mt-[6px] list-disc ps-[20px] space-y-[4px] text-[14px] font-normal leading-[1.5] text-[#111315]">
+                      <ul className="mt-[8px] list-disc ps-[20px] space-y-[4px] text-[14px] leading-[1.5] text-[#4A5568]">
                         {service.eligibility.map((line) => (
                           <li key={line}>{line}</li>
                         ))}
                       </ul>
                     </div>
 
-                    {/* Dedicated accessibility & practical access footer line (+ travel times when active) */}
-                    <div className="pt-[16px] border-t border-[#DFE2E6] space-y-[8px]">
-                      <div className="flex flex-wrap items-center gap-x-[20px] gap-y-[8px] text-[14px] font-normal leading-[1.5] text-[#111315]">
-                        {service.accessFeatures.map((feature) => (
-                          <span key={feature.label} className="inline-flex items-center gap-[6px]">
-                            <span className="text-[#4B5056]">
-                              <AccessFeatureIcon type={feature.type} />
-                            </span>
-                            <span>
-                              {feature.type === 'multilingual' && settings.language !== 'English'
-                                ? `${feature.label} (${settings.language} interpreter access)`
-                                : feature.label}
-                            </span>
+                    <div className="flex flex-wrap items-center gap-[8px]">
+                      {service.accessFeatures.map((feature) => (
+                        <span
+                          key={feature.label}
+                          className="inline-flex items-center gap-[6px] px-[12px] py-[6px] rounded-full bg-[#FFFFFF] text-[13px] font-medium text-[#1D2433]"
+                        >
+                          <span className="text-[#1E8E3E]">
+                            <AccessFeatureIcon type={feature.type} />
                           </span>
-                        ))}
-                      </div>
-
-                      {travel && (
-                        <div className="flex flex-wrap items-center gap-x-[20px] gap-y-[6px] text-[14px] font-normal leading-[1.5] text-[#4B5056] tabular-nums">
-                          {travel.isRemote ? (
-                            <span>Available by phone, online, or via regional centres nationwide</span>
-                          ) : (
-                            <>
-                              <span className="inline-flex items-center gap-[6px]">
-                                <WalkIcon />
-                                <span>{formatDuration(travel.walkMinutes)} walk</span>
-                              </span>
-                              <span className="inline-flex items-center gap-[6px]">
-                                <TransitIcon />
-                                <span>{formatDuration(travel.transitMinutes)} public transport</span>
-                              </span>
-                              <span className="inline-flex items-center gap-[6px]">
-                                <CarIcon />
-                                <span>{formatDuration(travel.driveMinutes)} drive</span>
-                              </span>
-                            </>
-                          )}
-                        </div>
-                      )}
+                          <span>
+                            {feature.type === 'multilingual' && settings.language !== 'English'
+                              ? `${feature.label} (${settings.language} interpreter access)`
+                              : feature.label}
+                          </span>
+                        </span>
+                      ))}
                     </div>
+
+                    {travel && (
+                      <div className="flex flex-wrap items-center gap-x-[20px] gap-y-[6px] text-[14px] font-medium text-[#4A5568] tabular-nums">
+                        {travel.isRemote ? (
+                          <span>Available by phone, online, or via regional centres nationwide</span>
+                        ) : (
+                          <>
+                            <span className="inline-flex items-center gap-[6px]">
+                              <WalkIcon />
+                              <span>{formatDuration(travel.walkMinutes)} walk</span>
+                            </span>
+                            <span className="inline-flex items-center gap-[6px]">
+                              <TransitIcon />
+                              <span>{formatDuration(travel.transitMinutes)} public transport</span>
+                            </span>
+                            <span className="inline-flex items-center gap-[6px]">
+                              <CarIcon />
+                              <span>{formatDuration(travel.driveMinutes)} drive</span>
+                            </span>
+                          </>
+                        )}
+                      </div>
+                    )}
                   </article>
                 );
               })}
@@ -539,32 +542,35 @@ export function ReliefColumn({
           {localDirectories.length > 0 && (
             <section
               aria-labelledby="more-local-services-heading"
-              className="mt-[24px] bg-[#F4F5F7] rounded-[12px] p-[24px] space-y-[14px] text-start"
+              className="bg-[#EEF4FF] rounded-[24px] p-[24px] sm:p-[28px] space-y-[16px] text-start"
             >
-              <h2
-                id="more-local-services-heading"
-                className="font-heading text-[18px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#111315]"
-              >
-                Looking for more local services in {locationDisplay}?
-              </h2>
-              <p className="text-[14px] font-normal leading-[1.5] text-[#4B5056]">
-                We list verified national and regional relief above. For day-to-day local shelters, food vans, and community hubs updated daily, check these official directories.
-              </p>
-              <div className="divide-y divide-[#DFE2E6]">
+              <div>
+                <h2
+                  id="more-local-services-heading"
+                  className="font-heading text-[20px] font-bold leading-[1.25] text-[#1D2433]"
+                >
+                  Looking for more local services in {locationDisplay}?
+                </h2>
+                <p className="mt-[6px] text-[14px] leading-[1.55] text-[#4A5568]">
+                  We list verified national and regional relief above. For day-to-day local shelters, food vans, and community hubs updated daily, try these official directories.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px]">
                 {localDirectories.map((directory) => (
-                  <div key={directory.url} className="py-[12px] first:pt-[4px] last:pb-0 space-y-[4px]">
-                    <a
-                      href={directory.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-heading text-[16px] font-semibold leading-[1.3] text-[#4A2545] underline underline-offset-4 hover:text-[#113619]"
-                    >
+                  <a
+                    key={directory.url}
+                    href={directory.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block bg-[#FFFFFF] hover:bg-[#F7FAFF] rounded-[18px] p-[18px] transition-colors space-y-[6px]"
+                  >
+                    <div className="font-heading text-[16px] font-bold leading-[1.3] text-[#174EA6] underline underline-offset-4">
                       {directory.name}
-                    </a>
-                    <p className="text-[14px] font-normal leading-[1.5] text-[#4B5056]">
+                    </div>
+                    <p className="text-[14px] leading-[1.5] text-[#4A5568]">
                       {directory.description}
                     </p>
-                  </div>
+                  </a>
                 ))}
               </div>
             </section>

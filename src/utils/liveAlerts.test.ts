@@ -85,3 +85,27 @@ test('parseReliefWebDisastersXml filters weather disasters and mergeAndSortAlert
   const merged = mergeAndSortAlerts([parsed, parsed]);
   assert.equal(merged.length, 1);
 });
+
+test('parseGdacsXml produces unique IDs for long titles sharing the same prefix', () => {
+  const xml = `
+    <rss xmlns:gdacs="http://www.gdacs.org">
+      <channel>
+        <item>
+          <title>Green forest fire notification in Central African Republic region north</title>
+          <link>https://www.gdacs.org/report.aspx?eventid=101</link>
+          <pubDate>Tue, 08 Dec 2026 02:00:00 GMT</pubDate>
+          <gdacs:eventtype>WF</gdacs:eventtype>
+        </item>
+        <item>
+          <title>Green forest fire notification in Central African Republic region south</title>
+          <link>https://www.gdacs.org/report.aspx?eventid=102</link>
+          <pubDate>Tue, 08 Dec 2026 03:00:00 GMT</pubDate>
+          <gdacs:eventtype>WF</gdacs:eventtype>
+        </item>
+      </channel>
+    </rss>
+  `;
+  const alerts = parseGdacsXml(xml);
+  assert.equal(alerts.length, 2);
+  assert.notEqual(alerts[0].id, alerts[1].id);
+});

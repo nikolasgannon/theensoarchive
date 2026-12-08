@@ -25,20 +25,9 @@ const DEFAULT_SETTINGS: UserSettings = {
 };
 
 export default function EnsoWorkspace() {
-  const [settings, setSettings] = useState<UserSettings | null>(() => {
-    const existing = loadUserSettings();
-    if (existing) return existing;
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('autostart') === '1') {
-        return { country: 'Australia', city: 'Sydney', language: 'English' };
-      }
-    }
-    return null;
-  });
-
-  const [isSetupOpen, setIsSetupOpen] = useState<boolean>(() => settings === null);
-  const [savedServiceIds, setSavedServiceIds] = useState<string[]>(() => loadSavedServiceIds());
+  const [settings, setSettings] = useState<UserSettings | null>(null);
+  const [isSetupOpen, setIsSetupOpen] = useState<boolean>(false);
+  const [savedServiceIds, setSavedServiceIds] = useState<string[]>([]);
   const [isMyListOpen, setIsMyListOpen] = useState(false);
   const [activeNav, setActiveNav] = useState<ActiveNavSection>('relief');
   const [readerContent, setReaderContent] = useState<ReaderContent>(null);
@@ -48,6 +37,20 @@ export default function EnsoWorkspace() {
   const [searchInput, setSearchInput] = useState('');
   const [submittedSearch, setSubmittedSearch] = useState('');
   const [searchTriggerCount, setSearchTriggerCount] = useState(0);
+
+  useEffect(() => {
+    const existing = loadUserSettings();
+    let resolved: UserSettings | null = existing;
+    if (!resolved && typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('autostart') === '1') {
+        resolved = { country: 'Australia', city: 'Sydney', language: 'English' };
+      }
+    }
+    setSettings(resolved);
+    setIsSetupOpen(resolved === null);
+    setSavedServiceIds(loadSavedServiceIds());
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -188,39 +191,41 @@ export default function EnsoWorkspace() {
   }
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden w-full bg-[#FFFFFF] text-[#111315] flex flex-col">
-      <div className="shrink-0">
-        <Header
-          settings={settings}
-          activeNav={activeNav}
-          savedCount={savedServices.length}
-          onSelectNav={handleSelectNav}
-          onOpenMyList={() => setIsMyListOpen(true)}
-          onOpenSetup={() => setIsSetupOpen(true)}
-        />
-      </div>
+    <div className="min-h-screen w-full bg-[#FFFFFF] text-[#1D2433] flex flex-col">
+      <Header
+        settings={settings}
+        activeNav={activeNav}
+        savedCount={savedServices.length}
+        onSelectNav={handleSelectNav}
+        onOpenMyList={() => setIsMyListOpen(true)}
+        onOpenSetup={() => setIsSetupOpen(true)}
+      />
 
       {activeNav === 'about' ? (
-        <div className="flex-1 min-h-0 fast-scroll">
+        <main className="flex-1 w-full bg-[#F8FAFD]">
           <AboutView onReturnToRelief={() => setActiveNav('relief')} />
-        </div>
+        </main>
       ) : (
-        <>
+        <main className="flex-1 w-full">
+          {/* Bright, welcoming Google-style search hero (zero scary dark green banner) */}
           <section
             aria-labelledby="relief-heading"
-            className="shrink-0 w-full bg-[#113619] py-[20px] xl:py-[24px] px-[16px] lg:px-[32px]"
+            className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[36px] sm:pt-[48px] pb-[28px] px-[16px] sm:px-[24px]"
           >
-            <div className="max-w-[780px]">
+            <div className="max-w-[760px] mx-auto text-center">
               <h1
                 id="relief-heading"
-                className="font-heading text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#FFFFFF] text-start"
+                className="font-heading text-[32px] sm:text-[42px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]"
               >
                 What do you need help with?
               </h1>
+              <p className="mt-[10px] text-[16px] leading-[1.5] text-[#4A5568]">
+                Find local weather support, practical relief, and simple guides for El Niño and La Niña.
+              </p>
 
               <form
                 onSubmit={handleHeroSearchSubmit}
-                className="mt-[14px] bg-[#FFFFFF] rounded-[10px] p-[5px] flex items-center gap-[6px] shadow-[0_2px_10px_rgba(0,0,0,0.16)]"
+                className="mt-[24px] bg-[#FFFFFF] rounded-full p-[6px] ps-[20px] flex items-center gap-[8px] shadow-[0_8px_28px_rgba(21,101,216,0.12)] ring-1 ring-[#D7E3F8] focus-within:ring-2 focus-within:ring-[#1565D8] transition-shadow"
                 role="search"
               >
                 <label htmlFor="relief-search-input" className="sr-only">
@@ -232,8 +237,8 @@ export default function EnsoWorkspace() {
                     type="text"
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
-                    placeholder="Search evacuation centres, grants, water, or counselling"
-                    className="w-full h-[42px] ps-[14px] pe-[38px] bg-transparent border-0 rounded-[7px] text-[14px] leading-[1.5] text-[#111315] placeholder:text-[#5F666E] text-start focus:outline-none"
+                    placeholder="Search food, shelter, grants, water, or support"
+                    className="w-full h-[46px] pe-[38px] bg-transparent border-0 text-[15px] leading-[1.5] text-[#1D2433] placeholder:text-[#5C667A] text-start focus:outline-none"
                   />
                   {searchInput && (
                     <button
@@ -245,7 +250,7 @@ export default function EnsoWorkspace() {
                           setSearchTriggerCount((c) => c + 1);
                         }
                       }}
-                      className="absolute end-[4px] w-[30px] h-[30px] rounded-[6px] flex items-center justify-center text-[14px] leading-none text-[#4B5056] hover:bg-[#F4F5F7] hover:text-[#111315] cursor-pointer"
+                      className="absolute end-[2px] w-[34px] h-[34px] rounded-full flex items-center justify-center text-[18px] leading-none text-[#4A5568] hover:bg-[#F1F5FB] hover:text-[#1D2433] cursor-pointer"
                     >
                       ×
                     </button>
@@ -253,7 +258,7 @@ export default function EnsoWorkspace() {
                 </div>
                 <button
                   type="submit"
-                  className="h-[42px] px-[24px] bg-[#D95D39] text-[#FFFFFF] rounded-[7px] text-[14px] font-semibold leading-[1.5] whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#C24F2E] transition-colors"
+                  className="h-[46px] px-[26px] bg-[#1565D8] text-[#FFFFFF] rounded-full text-[15px] font-semibold leading-none whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#1152B3] transition-colors"
                 >
                   Search
                 </button>
@@ -261,19 +266,21 @@ export default function EnsoWorkspace() {
             </div>
           </section>
 
-          <main className="w-full flex-1 min-h-0 lg:overflow-hidden grid grid-cols-1 lg:grid-cols-[62%_38%] items-stretch">
-            <div className="min-w-0 min-h-0 lg:h-full bg-[#FFFFFF] lg:border-e lg:border-[#DFE2E6] flex flex-col">
-              <ReliefColumn
-                settings={effectiveSettings}
-                savedServiceIds={savedServiceIds}
-                submittedSearch={submittedSearch}
-                searchTriggerCount={searchTriggerCount}
-                onClearSearch={handleClearSearch}
-                onToggleSave={handleToggleSaveService}
-              />
-            </div>
+          {/* Open full-width Relief Finder (zero locked split-pane) */}
+          <div className="max-w-[1120px] mx-auto px-[16px] sm:px-[24px] pb-[48px]">
+            <ReliefColumn
+              settings={effectiveSettings}
+              savedServiceIds={savedServiceIds}
+              submittedSearch={submittedSearch}
+              searchTriggerCount={searchTriggerCount}
+              onClearSearch={handleClearSearch}
+              onToggleSave={handleToggleSaveService}
+            />
+          </div>
 
-            <div className="min-w-0 min-h-0 lg:h-full bg-[#F4F5F7] border-t border-[#DFE2E6] lg:border-t-0 flex flex-col">
+          {/* Open, sunny ENSO Guide and Latest Updates below (zero Shadcn right sidebar) */}
+          <div className="w-full bg-[#F7FAFF] py-[48px] sm:py-[56px] px-[16px] sm:px-[24px]">
+            <div className="max-w-[1120px] mx-auto">
               <EducationAndUpdatesColumn
                 updates={orderedUpdates}
                 updatesLoading={updatesLoading}
@@ -281,8 +288,8 @@ export default function EnsoWorkspace() {
                 onSelectUpdate={handleSelectUpdate}
               />
             </div>
-          </main>
-        </>
+          </div>
+        </main>
       )}
 
       <SetupModal

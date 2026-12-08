@@ -51,26 +51,26 @@ export function ReaderDrawer({
       role="dialog"
       aria-modal="true"
       aria-labelledby="reader-drawer-title"
-      className="fixed inset-0 z-50 bg-[#111315]/40 flex justify-end"
+      className="fixed inset-0 z-50 bg-[#1D2433]/35 backdrop-blur-[2px] flex justify-end"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-[680px] h-full bg-[#FFFFFF] border-s border-[#DFE2E6] flex flex-col text-start">
-        <div className="bg-[#FFFFFF] border-b border-[#DFE2E6] px-[24px] py-[16px] flex items-center justify-between gap-[16px]">
+      <div className="w-full max-w-[680px] h-full bg-[#FFFFFF] sm:rounded-s-[28px] shadow-[-12px_0_40px_rgba(29,36,51,0.16)] flex flex-col text-start overflow-hidden">
+        <div className="bg-[#F7FAFF] px-[24px] py-[16px] flex items-center justify-between gap-[16px]">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-[6px] text-[14px] font-normal leading-[1.5] text-[#4A2545] underline underline-offset-4 cursor-pointer hover:text-[#113619]"
+            className="inline-flex items-center gap-[6px] h-[38px] px-[14px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] cursor-pointer transition-colors"
           >
             <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
-            <span>Back to archive</span>
+            <span>Back</span>
           </button>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close reader"
-            className="w-[36px] h-[36px] rounded-[8px] flex items-center justify-center bg-transparent hover:bg-[#F4F5F7] text-[18px] leading-none text-[#4B5056] hover:text-[#111315] cursor-pointer"
+            className="w-[38px] h-[38px] rounded-full flex items-center justify-center bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[20px] leading-none text-[#4A5568] hover:text-[#1D2433] cursor-pointer transition-colors"
           >
             ×
           </button>
@@ -79,35 +79,35 @@ export function ReaderDrawer({
         <article className="flex-1 fast-scroll p-[24px] sm:p-[32px] space-y-[24px]">
           {content.kind === 'enso' ? (
             <>
-              <header className="space-y-[12px] pb-[16px] border-b border-[#DFE2E6]">
+              <header className="space-y-[10px]">
                 <h2
                   id="reader-drawer-title"
-                  className="font-heading text-[18px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#111315]"
+                  className="font-heading text-[26px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#1D2433]"
                 >
                   {content.topic.title}
                 </h2>
-                <p className="text-[14px] font-normal leading-[1.5] text-[#4B5056]">
+                <p className="text-[16px] leading-[1.55] text-[#4A5568]">
                   {content.topic.summary}
                 </p>
               </header>
 
-              <section className="bg-[#F4F5F7] rounded-[12px] p-[20px] space-y-[8px]">
-                <h3 className="font-heading text-[16px] font-semibold leading-[1.3] text-[#113619]">
-                  Seasonal risks for {settings.city ? `${settings.city}, ${regionalRisk.regionLabel}` : regionalRisk.regionLabel}
+              <section className="bg-[#EEF4FF] rounded-[22px] p-[22px] space-y-[8px]">
+                <h3 className="font-heading text-[17px] font-bold leading-[1.3] text-[#174EA6]">
+                  What this usually means for {settings.city ? `${settings.city}, ${regionalRisk.regionLabel}` : regionalRisk.regionLabel}
                 </h3>
-                <p className="text-[14px] font-normal leading-[1.5] text-[#111315]">
+                <p className="text-[15px] leading-[1.55] text-[#1D2433]">
                   {regionalRiskText}
                 </p>
               </section>
 
               <div className="space-y-[24px]">
                 {content.topic.sections.map((section) => (
-                  <section key={section.heading} className="space-y-[14px]">
-                    <h3 className="font-heading text-[16px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#111315]">
+                  <section key={section.heading} className="space-y-[12px]">
+                    <h3 className="font-heading text-[19px] font-bold leading-[1.3] text-[#1D2433]">
                       {section.heading}
                     </h3>
                     {section.paragraphs.map((paragraph) => (
-                      <p key={paragraph} className="text-[14px] font-normal leading-[1.5] text-[#111315]">
+                      <p key={paragraph} className="text-[15px] leading-[1.6] text-[#1D2433]">
                         {paragraph}
                       </p>
                     ))}
@@ -115,26 +115,22 @@ export function ReaderDrawer({
                 ))}
               </div>
 
-              {/* Clean switcher across the 4 ENSO Guide topics */}
-              <nav
-                aria-label="Other ENSO Guide topics"
-                className="pt-[24px] border-t border-[#DFE2E6] space-y-[10px]"
-              >
-                <h3 className="font-heading text-[16px] font-semibold leading-[1.3] text-[#111315]">
+              <nav aria-label="Other ENSO Guide topics" className="pt-[12px] space-y-[12px]">
+                <h3 className="font-heading text-[17px] font-bold leading-[1.3] text-[#1D2433]">
                   Other ENSO Guide topics
                 </h3>
-                <div className="space-y-[6px]">
+                <div className="space-y-[8px]">
                   {ENSO_TOPICS.filter((t) => t.id !== content.topic.id).map((topic) => (
                     <button
                       key={topic.id}
                       type="button"
                       onClick={() => onSwitchTopic(topic)}
-                      className="w-full text-start px-[14px] py-[12px] rounded-[10px] bg-[#F7F8FA] hover:bg-[#FFFFFF] border border-transparent hover:border-[#DFE2E6] hover:shadow-[0_2px_8px_rgba(17,19,21,0.06)] transition-colors flex items-center justify-between gap-[12px] cursor-pointer"
+                      className="w-full text-start px-[18px] py-[14px] rounded-[16px] bg-[#F4F7FC] hover:bg-[#E8F0FE] transition-colors flex items-center justify-between gap-[12px] cursor-pointer"
                     >
-                      <span className="text-[14px] font-normal leading-[1.5] text-[#4A2545] underline underline-offset-4">
+                      <span className="text-[15px] font-semibold text-[#174EA6]">
                         {topic.title}
                       </span>
-                      <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[14px] text-[#4A2545]">→</span>
+                      <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[16px] text-[#1565D8]">→</span>
                     </button>
                   ))}
                 </div>
@@ -142,32 +138,32 @@ export function ReaderDrawer({
             </>
           ) : (
             <>
-              <header className="space-y-[12px] pb-[16px] border-b border-[#DFE2E6]">
+              <header className="space-y-[10px]">
                 <h2
                   id="reader-drawer-title"
-                  className="font-heading text-[18px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#111315]"
+                  className="font-heading text-[24px] font-extrabold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
                 >
                   {content.item.title}
                 </h2>
-                <p className="text-[14px] font-normal leading-[1.5] text-[#4B5056]">
+                <p className="text-[14px] font-medium leading-[1.5] text-[#4A5568]">
                   Published by {content.item.source} on {content.item.formattedDate}.
                 </p>
               </header>
 
               <div className="space-y-[16px]">
                 {content.item.body.map((paragraph) => (
-                  <p key={paragraph} className="text-[14px] font-normal leading-[1.5] text-[#111315]">
+                  <p key={paragraph} className="text-[15px] leading-[1.6] text-[#1D2433]">
                     {paragraph}
                   </p>
                 ))}
               </div>
 
-              <div className="pt-[16px] border-t border-[#DFE2E6]">
+              <div className="pt-[8px]">
                 <a
                   href={content.item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block px-[18px] py-[10px] bg-[#113619] text-[#FFFFFF] rounded-[8px] text-[14px] font-semibold leading-[1.5] hover:bg-[#1B4D25] transition-colors"
+                  className="inline-flex items-center h-[44px] px-[22px] bg-[#1565D8] text-[#FFFFFF] rounded-full text-[15px] font-semibold hover:bg-[#1152B3] transition-colors"
                 >
                   Open original report on {content.item.source} ↗
                 </a>
