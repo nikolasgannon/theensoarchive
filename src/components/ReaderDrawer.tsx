@@ -1,6 +1,14 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ENSO_TOPICS, getRegionalRisk } from '../data/ensoGuide';
 import type { EnsoTopic, UpdateItem, UserSettings } from '../types';
+import {
+  buildTopicLanguagePrompt,
+  buildUpdateLanguagePrompt,
+  buildUpdateShareText,
+  copyTextToClipboard,
+  shareOrCopyLink,
+} from '../utils/share';
+import { ShareIcon } from './CategoryIcons';
 
 export type ReaderContent =
   | { kind: 'enso'; topic: EnsoTopic }
@@ -20,6 +28,14 @@ export function ReaderDrawer({
   onClose,
   onSwitchTopic,
 }: ReaderDrawerProps) {
+  const [copiedShare, setCopiedShare] = useState(false);
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
+
+  useEffect(() => {
+    setCopiedShare(false);
+    setCopiedPrompt(false);
+  }, [content]);
+
   useEffect(() => {
     if (!content) return;
     function handleKeyDown(event: KeyboardEvent) {
@@ -115,6 +131,27 @@ export function ReaderDrawer({
                 ))}
               </div>
 
+              <div className="bg-[#EEF4FF] rounded-[18px] p-[18px] space-y-[10px]">
+                <p className="text-[14px] leading-[1.5] text-[#1D2433]">
+                  Want help translating this guide or tailoring steps for your neighbourhood in {settings.language}?
+                </p>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await copyTextToClipboard(
+                      buildTopicLanguagePrompt(content.topic, regionalRiskText, settings),
+                    );
+                    setCopiedPrompt(true);
+                    setTimeout(() => setCopiedPrompt(false), 2500);
+                  }}
+                  className="inline-flex items-center h-[38px] px-[16px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer transition-colors"
+                >
+                  {copiedPrompt
+                    ? `Prompt copied in ${settings.language} ✓`
+                    : `Copy AI prompt (${settings.language})`}
+                </button>
+              </div>
+
               <nav aria-label="Other ENSO Guide topics" className="pt-[12px] space-y-[12px]">
                 <h3 className="font-heading text-[17px] font-bold leading-[1.3] text-[#1D2433]">
                   Other ENSO Guide topics
@@ -158,15 +195,52 @@ export function ReaderDrawer({
                 ))}
               </div>
 
-              <div className="pt-[8px]">
+              <div className="pt-[8px] space-y-[14px]">
                 <a
                   href={content.item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center h-[44px] px-[22px] bg-[#1565D8] text-[#FFFFFF] rounded-full text-[15px] font-semibold hover:bg-[#1152B3] transition-colors"
+                  className="inline-flex items-center h-[44px] px-[22px] bg-[#1565D8] text-[#FFFFFF] rounded-full text-[15px] font-semibold no-underline hover:bg-[#1152B3] transition-colors"
                 >
                   Open original report on {content.item.source} ↗
                 </a>
+
+                <div className="bg-[#EEF4FF] rounded-[18px] p-[18px] space-y-[10px]">
+                  <p className="text-[14px] leading-[1.5] text-[#1D2433]">
+                    Share this report or copy a prompt in {settings.language} to translate it and walk through next steps.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-[10px]">
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await shareOrCopyLink({
+                          title: content.item.title,
+                          text: buildUpdateShareText(content.item),
+                          url: content.item.url,
+                        });
+                        setCopiedShare(true);
+                        setTimeout(() => setCopiedShare(false), 2500);
+                      }}
+                      className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] cursor-pointer transition-colors"
+                    >
+                      <ShareIcon />
+                      <span>{copiedShare ? 'Link and info copied ✓' : 'Share report'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await copyTextToClipboard(buildUpdateLanguagePrompt(content.item, settings));
+                        setCopiedPrompt(true);
+                        setTimeout(() => setCopiedPrompt(false), 2500);
+                      }}
+                      className="inline-flex items-center h-[38px] px-[16px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer transition-colors"
+                    >
+                      {copiedPrompt
+                        ? `Prompt copied in ${settings.language} ✓`
+                        : `Copy AI prompt (${settings.language})`}
+                    </button>
+                  </div>
+                </div>
               </div>
             </>
           )}

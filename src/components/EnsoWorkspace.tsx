@@ -282,6 +282,7 @@ export default function EnsoWorkspace() {
           <div className="w-full bg-[#F7FAFF] py-[48px] sm:py-[56px]">
             <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px]">
               <EducationAndUpdatesColumn
+                country={effectiveSettings.country}
                 updates={orderedUpdates}
                 updatesLoading={updatesLoading}
                 onSelectTopic={handleSelectTopic}
@@ -303,6 +304,7 @@ export default function EnsoWorkspace() {
       <MyListDrawer
         isOpen={isMyListOpen}
         savedServices={savedServices}
+        settings={effectiveSettings}
         onClose={() => setIsMyListOpen(false)}
         onRemoveService={handleRemoveSavedService}
         onClearAll={handleClearSavedServices}

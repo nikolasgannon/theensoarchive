@@ -18,6 +18,8 @@ test('baseline lookup resolves native names, capitals, ISO codes, and aliases', 
   assert.ok(filterCountryOptions('Nairobi').includes('Kenya'));
   assert.ok(getCountrySearchHaystack('Czechia').includes('czech'));
   assert.equal(findBaselineArea('Korea (South)')?.code, 'KR');
+  assert.equal(findBaselineArea('Congo (Democratic Republic)')?.code, 'CD');
+  assert.equal(findBaselineArea('Vietnam')?.code, 'VN');
 });
 
 test('emergency contacts cover curated countries and 180+ baseline countries cleanly without hyphens', () => {

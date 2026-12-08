@@ -3,14 +3,27 @@ import { getLocalDirectoriesForCountry } from '../data/baseline';
 import { RELIEF_CATEGORIES } from '../data/categories';
 import { findCitySuggestion } from '../data/countries';
 import { RELIEF_SERVICES } from '../data/services';
-import type { CategoryId, GeoCoords, ReliefService, UserSettings } from '../types';
+import type {
+  CategoryId,
+  GeoCoords,
+  JurisdictionLevel,
+  ReliefService,
+  UserSettings,
+} from '../types';
 import { filterAndSortServices } from '../utils/routing';
+import {
+  buildServiceLanguagePrompt,
+  buildServiceShareText,
+  copyTextToClipboard,
+  shareOrCopyLink,
+} from '../utils/share';
 import { estimateTravelTimes, formatDuration } from '../utils/travel';
 import {
   AccessFeatureIcon,
   CarIcon,
   CategorySpotIcon,
   ClockIcon,
+  PhoneIcon,
   PinIcon,
   ShareIcon,
   TransitIcon,
@@ -28,6 +41,19 @@ interface ReliefColumnProps {
 
 type DrillStage = 'categories' | 'sub-options' | 'results';
 type GeoStatus = 'idle' | 'requesting' | 'active' | 'denied';
+type ActionHorizonFilter = 'all' | 'immediate' | 'recovery';
+
+const SCOPE_BADGE: Record<JurisdictionLevel, { label: string; className: string }> = {
+  local: { label: 'Local', className: 'bg-[#E6F4EA] text-[#137333]' },
+  state: { label: 'Regional', className: 'bg-[#F3EBFF] text-[#6A1B9A]' },
+  national: { label: 'National', className: 'bg-[#E8F0FE] text-[#174EA6]' },
+  international: { label: 'International', className: 'bg-[#EDF2F7] text-[#4A5568]' },
+};
+
+function formatTelHref(phone: string): string {
+  const cleaned = phone.replace(/[^\d+]/g, '');
+  return `tel:${cleaned || phone}`;
+}
 
 /**
  * Cheerful Material Design 3 pastel surface tints for the 9 relief categories.
@@ -95,7 +121,11 @@ export function ReliefColumn({
   const [stage, setStage] = useState<DrillStage>('categories');
   const [selectedCategoryId, setSelectedCategoryId] = useState<CategoryId | null>(null);
   const [selectedSubOptionId, setSelectedSubOptionId] = useState<string | null>(null);
+  const [actionHorizonFilter, setActionHorizonFilter] = useState<ActionHorizonFilter>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
+  const [expandedShareId, setExpandedShareId] = useState<string | null>(null);
+  const [openedServiceIds, setOpenedServiceIds] = useState<Record<string, boolean>>({});
 
   const [geoStatus, setGeoStatus] = useState<GeoStatus>('idle');
   const [userCoords, setUserCoords] = useState<GeoCoords | null>(null);
@@ -106,10 +136,12 @@ export function ReliefColumn({
     if (submittedSearch.trim()) {
       setSelectedCategoryId(null);
       setSelectedSubOptionId(null);
+      setActionHorizonFilter('all');
       setStage('results');
     } else {
       setSelectedCategoryId(null);
       setSelectedSubOptionId(null);
+      setActionHorizonFilter('all');
       setStage('categories');
     }
   }, [submittedSearch, searchTriggerCount]);
@@ -138,8 +170,9 @@ export function ReliefColumn({
       categoryId: submittedSearch ? null : selectedCategoryId,
       subOptionId: submittedSearch ? null : selectedSubOptionId,
       searchQuery: submittedSearch,
+      actionHorizonFilter,
     });
-  }, [stage, settings, selectedCategoryId, selectedSubOptionId, submittedSearch]);
+  }, [stage, settings, selectedCategoryId, selectedSubOptionId, submittedSearch, actionHorizonFilter]);
 
   function handleSelectCategory(categoryId: CategoryId) {
     if (submittedSearch) {
@@ -147,22 +180,26 @@ export function ReliefColumn({
     }
     setSelectedCategoryId(categoryId);
     setSelectedSubOptionId(null);
+    setActionHorizonFilter('all');
     setStage('sub-options');
   }
 
   function handleSelectSubOption(subOptionId: string) {
     setSelectedSubOptionId(subOptionId);
+    setActionHorizonFilter('all');
     setStage('results');
   }
 
   function handleSkipToAll() {
     setSelectedSubOptionId(null);
+    setActionHorizonFilter('all');
     setStage('results');
   }
 
   function handleResetToCategories() {
     setSelectedCategoryId(null);
     setSelectedSubOptionId(null);
+    setActionHorizonFilter('all');
     onClearSearch();
     setStage('categories');
   }
@@ -213,26 +250,26 @@ export function ReliefColumn({
   }
 
   async function handleShareService(service: ReliefService) {
-    const shareText = `${service.name} (${service.organisation})\n${service.url}`;
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title: service.name,
-          text: `${service.organisation} (${service.locationText})`,
-          url: service.url,
-        });
-      } else {
-        await navigator.clipboard.writeText(shareText);
-      }
-    } catch {
-      try {
-        await navigator.clipboard.writeText(shareText);
-      } catch {
-        // Ignore clipboard errors cleanly
-      }
-    }
+    const shareText = buildServiceShareText(service, settings);
+    await shareOrCopyLink({
+      title: service.name,
+      text: shareText,
+      url: service.url,
+    });
     setCopiedId(service.id);
-    setTimeout(() => setCopiedId((prev) => (prev === service.id ? null : prev)), 2000);
+    setTimeout(() => setCopiedId((prev) => (prev === service.id ? null : prev)), 2500);
+  }
+
+  async function handleCopyServicePrompt(service: ReliefService) {
+    const promptText = buildServiceLanguagePrompt(service, settings, selectedCategory);
+    await copyTextToClipboard(promptText);
+    setCopiedPromptId(service.id);
+    setTimeout(() => setCopiedPromptId((prev) => (prev === service.id ? null : prev)), 2500);
+  }
+
+  function handleLinkTapped(serviceId: string) {
+    setOpenedServiceIds((prev) => ({ ...prev, [serviceId]: true }));
+    setExpandedShareId(serviceId);
   }
 
   return (
@@ -360,6 +397,69 @@ export function ReliefColumn({
             </button>
           </div>
 
+          {selectedCategory && (
+            <div
+              className="grid grid-cols-1 md:grid-cols-2 gap-[14px] text-start"
+              data-testid="category-action-guide"
+            >
+              <div className="bg-[#EEF4FF] rounded-[20px] p-[20px] space-y-[10px]">
+                <h3 className="font-heading text-[16px] font-bold leading-[1.3] text-[#174EA6]">
+                  Right now
+                </h3>
+                <ul className="list-disc ps-[18px] space-y-[6px] text-[14px] leading-[1.55] text-[#1D2433]">
+                  {selectedCategory.shortTermSteps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="bg-[#ECF7F0] rounded-[20px] p-[20px] space-y-[10px]">
+                <h3 className="font-heading text-[16px] font-bold leading-[1.3] text-[#137333]">
+                  Over the next weeks and months
+                </h3>
+                <ul className="list-disc ps-[18px] space-y-[6px] text-[14px] leading-[1.55] text-[#1D2433]">
+                  {selectedCategory.longTermSteps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+
+          <div
+            className="flex flex-wrap items-center justify-between gap-[12px]"
+            data-testid="action-horizon-filters"
+          >
+            <div className="flex flex-wrap items-center gap-[8px]" role="group" aria-label="Filter support by timeframe">
+              {(
+                [
+                  { id: 'all', label: 'All support' },
+                  { id: 'immediate', label: 'Right now' },
+                  { id: 'recovery', label: 'Longer-term recovery' },
+                ] as const
+              ).map((option) => {
+                const isActive = actionHorizonFilter === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => setActionHorizonFilter(option.id)}
+                    aria-pressed={isActive}
+                    className={`h-[38px] px-[16px] rounded-full text-[14px] font-semibold cursor-pointer transition-colors ${
+                      isActive
+                        ? 'bg-[#1565D8] text-[#FFFFFF]'
+                        : 'bg-[#F1F5FB] text-[#1D2433] hover:bg-[#E8F0FE] hover:text-[#174EA6]'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+            <span className="text-[14px] font-medium text-[#4A5568] tabular-nums">
+              {results.length} {results.length === 1 ? 'service' : 'services'} for {locationDisplay}
+            </span>
+          </div>
+
           <div className="bg-[#F4F7FC] rounded-[20px] py-[14px] px-[20px] flex flex-wrap items-center justify-between gap-[12px]">
             <div className="flex items-center gap-[10px] text-[14px] leading-[1.5] text-[#1D2433]">
               <span className="inline-flex items-center gap-[6px] text-[#1565D8]" aria-hidden="true">
@@ -392,22 +492,36 @@ export function ReliefColumn({
           {results.length === 0 ? (
             <div className="bg-[#F8FAFD] rounded-[24px] p-[28px] space-y-[16px] text-start">
               <p className="text-[15px] leading-[1.55] text-[#1D2433]">
-                No verified services matched that search for your saved location.
+                {actionHorizonFilter !== 'all'
+                  ? 'No verified services matched that timeframe filter for your saved location.'
+                  : 'No verified services matched that search for your saved location.'}
               </p>
-              <button
-                type="button"
-                onClick={handleResetToCategories}
-                className="inline-flex items-center gap-[6px] h-[40px] px-[18px] rounded-full bg-[#1565D8] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer hover:bg-[#1152B3] transition-colors"
-              >
-                <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
-                <span>Back to all categories</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-[10px]">
+                {actionHorizonFilter !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => setActionHorizonFilter('all')}
+                    className="inline-flex items-center gap-[6px] h-[40px] px-[18px] rounded-full bg-[#1565D8] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer hover:bg-[#1152B3] transition-colors"
+                  >
+                    Show all support
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={handleResetToCategories}
+                  className="inline-flex items-center gap-[6px] h-[40px] px-[18px] rounded-full bg-[#FFFFFF] text-[#174EA6] text-[14px] font-semibold cursor-pointer hover:bg-[#E8F0FE] transition-colors"
+                >
+                  <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
+                  <span>Back to all categories</span>
+                </button>
+              </div>
             </div>
           ) : (
             <div className="flex flex-col gap-[16px]" data-testid="service-results-list">
               {results.map((service) => {
                 const isSaved = savedIdSet.has(service.id);
                 const travel = userCoords ? estimateTravelTimes(userCoords, service.coords) : null;
+                const isShareOpen = expandedShareId === service.id || Boolean(openedServiceIds[service.id]);
 
                 return (
                   <article
@@ -421,6 +535,7 @@ export function ReliefColumn({
                           href={service.url}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => handleLinkTapped(service.id)}
                           className="font-heading text-[19px] font-bold leading-[1.3] text-[#174EA6] underline underline-offset-4 hover:text-[#1565D8]"
                         >
                           {service.name}
@@ -431,19 +546,21 @@ export function ReliefColumn({
                       </div>
 
                       <div className="flex items-center gap-[6px] shrink-0">
-                        {copiedId === service.id && (
-                          <span className="text-[13px] font-semibold text-[#137333] me-[4px]" role="status">
-                            Copied
-                          </span>
-                        )}
                         <button
                           type="button"
-                          onClick={() => handleShareService(service)}
-                          aria-label={`Share ${service.name}`}
-                          title="Share service link"
-                          className="w-[38px] h-[38px] flex items-center justify-center bg-[#FFFFFF] hover:bg-[#E8F0FE] rounded-full text-[#4A5568] hover:text-[#174EA6] cursor-pointer transition-colors"
+                          onClick={() =>
+                            setExpandedShareId((prev) => (prev === service.id ? null : service.id))
+                          }
+                          aria-expanded={isShareOpen}
+                          aria-label={`Share or copy AI prompt for ${service.name}`}
+                          className={`inline-flex items-center gap-[6px] h-[38px] px-[14px] rounded-full text-[14px] font-semibold leading-none cursor-pointer transition-colors ${
+                            isShareOpen
+                              ? 'bg-[#E8F0FE] text-[#174EA6]'
+                              : 'bg-[#FFFFFF] text-[#4A5568] hover:bg-[#E8F0FE] hover:text-[#174EA6]'
+                          }`}
                         >
                           <ShareIcon />
+                          <span>Share</span>
                         </button>
                         <button
                           type="button"
@@ -466,7 +583,7 @@ export function ReliefColumn({
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-x-[24px] gap-y-[8px] text-[14px] leading-[1.5] text-[#1D2433]">
+                    <div className="flex flex-wrap items-center gap-x-[24px] gap-y-[10px] text-[14px] leading-[1.5] text-[#1D2433]">
                       <div className="flex items-start gap-[8px]">
                         <span className="mt-[3px] text-[#1565D8]"><PinIcon /></span>
                         <span>{service.locationText}</span>
@@ -475,6 +592,15 @@ export function ReliefColumn({
                         <span className="mt-[3px] text-[#1565D8]"><ClockIcon /></span>
                         <span>{service.hours}</span>
                       </div>
+                      {service.phone && (
+                        <a
+                          href={formatTelHref(service.phone)}
+                          className="inline-flex items-center gap-[6px] h-[34px] px-[14px] rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-[14px] font-bold text-[#174EA6] no-underline whitespace-nowrap transition-colors"
+                        >
+                          <PhoneIcon />
+                          <span>Call {service.phone}</span>
+                        </a>
+                      )}
                     </div>
 
                     <div className="space-y-[10px] text-[15px] leading-[1.55] text-[#1D2433]">
@@ -494,6 +620,11 @@ export function ReliefColumn({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-[8px]">
+                      <span
+                        className={`inline-flex items-center px-[12px] py-[6px] rounded-full text-[13px] font-semibold ${SCOPE_BADGE[service.jurisdiction].className}`}
+                      >
+                        {SCOPE_BADGE[service.jurisdiction].label}
+                      </span>
                       {service.accessFeatures.map((feature) => (
                         <span
                           key={feature.label}
@@ -510,6 +641,45 @@ export function ReliefColumn({
                         </span>
                       ))}
                     </div>
+
+                    {isShareOpen && (
+                      <div
+                        className="bg-[#EEF4FF] rounded-[18px] p-[18px] space-y-[12px]"
+                        data-testid="post-tap-share-bar"
+                      >
+                        <div className="space-y-[4px]">
+                          <p className="font-heading text-[15px] font-bold leading-[1.3] text-[#174EA6]">
+                            {openedServiceIds[service.id]
+                              ? 'Opened in a new tab. Share this service or get guided AI help'
+                              : 'Share this service or copy a guided AI prompt'}
+                          </p>
+                          <p className="text-[13px] leading-[1.5] text-[#4A5568]">
+                            Copies all service details and the link into a prompt in {settings.language} so your AI tool can give directions, help you navigate the service, and ask short questions to tailor help to your exact experience.
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-[10px]">
+                          <button
+                            type="button"
+                            onClick={() => handleShareService(service)}
+                            className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] cursor-pointer transition-colors"
+                          >
+                            <ShareIcon />
+                            <span>{copiedId === service.id ? 'Link and info copied ✓' : 'Share link and info'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyServicePrompt(service)}
+                            className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[14px] font-semibold text-[#FFFFFF] cursor-pointer transition-colors"
+                          >
+                            <span>
+                              {copiedPromptId === service.id
+                                ? `Prompt copied in ${settings.language} ✓`
+                                : `Copy AI prompt (${settings.language})`}
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+                    )}
 
                     {travel && (
                       <div className="flex flex-wrap items-center gap-x-[20px] gap-y-[6px] text-[14px] font-medium text-[#4A5568] tabular-nums">

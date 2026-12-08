@@ -181,6 +181,19 @@ export function ShareIcon() {
   );
 }
 
+export function PhoneIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0">
+      <path
+        d="M3.4 2.5H5.8L7 5.7L5.4 6.8C6.2 8.4 7.6 9.8 9.2 10.6L10.3 9L13.5 10.2V12.6C13.5 13.3 12.9 13.8 12.2 13.7C7 13.2 2.8 9 2.3 3.8C2.2 3.1 2.7 2.5 3.4 2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function AccessFeatureIcon({ type }: { type: AccessFeatureType }) {
   switch (type) {
     case 'wheelchair':

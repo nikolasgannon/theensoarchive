@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { ENSO_TOPICS, NOAA_ONI_SUMMARY } from '../data/ensoGuide';
+import { ENSO_TOPICS, getRegionalRisk, NOAA_ONI_SUMMARY } from '../data/ensoGuide';
 import type { EnsoTopic, EnsoTopicId, UpdateItem } from '../types';
 
 interface EducationAndUpdatesColumnProps {
+  country: string;
   updates: UpdateItem[];
   updatesLoading: boolean;
   onSelectTopic: (topic: EnsoTopic) => void;
@@ -157,6 +158,7 @@ function UpdateKindIcon({ kind }: { kind: UpdateVisualKind }) {
 }
 
 export function EducationAndUpdatesColumn({
+  country,
   updates,
   updatesLoading,
   onSelectTopic,
@@ -170,34 +172,46 @@ export function EducationAndUpdatesColumn({
     ? Math.max(6, Math.min(94, ((latestOni.anomaly + 3) / 6) * 100))
     : 50;
 
+  const regionalRisk = useMemo(() => getRegionalRisk(country), [country]);
+
   const currentPhaseCopy = useMemo(() => {
     const phase = latestOni?.phase ?? 'ENSO-Neutral';
+    const hasSpecificCountry = Boolean(country && country !== 'Global');
     if (phase === 'El Niño') {
       return {
-        headline: 'The Pacific Ocean is in an El Niño phase',
-        summary:
-          'Warmer ocean water tends to bring hotter, drier spells in some regions and heavier rain or storms in others.',
+        headline: hasSpecificCountry
+          ? `The Pacific is in El Niño, and what that means in ${country}`
+          : 'The Pacific Ocean is in an El Niño phase',
+        summary: hasSpecificCountry
+          ? regionalRisk.elNino
+          : 'El Niño hits every locality differently, bringing coastal flooding and landslides in some regions, drought and heat in others, and sudden flash floods when rain hits baked-dry ground.',
         topicId: 'el-nino' as EnsoTopicId,
         buttonLabel: 'What El Niño means',
       };
     }
     if (phase === 'La Niña') {
       return {
-        headline: 'The Pacific Ocean is in a La Niña phase',
-        summary:
-          'Cooler ocean water tends to bring heavier rain, wetter seasons, and a higher risk of flooding in many regions.',
+        headline: hasSpecificCountry
+          ? `The Pacific is in La Niña, and what that means in ${country}`
+          : 'The Pacific Ocean is in a La Niña phase',
+        summary: hasSpecificCountry
+          ? regionalRisk.laNina
+          : 'La Niña often brings heavier rains and flood risk to western Pacific and Australasian regions while driving drier spells across parts of the Americas and East Africa.',
         topicId: 'la-nina' as EnsoTopicId,
         buttonLabel: 'What La Niña means',
       };
     }
     return {
-      headline: 'The Pacific Ocean is near normal right now',
-      summary:
-        'Ocean temperatures are close to average, so everyday local weather systems are driving most conditions.',
+      headline: hasSpecificCountry
+        ? `The Pacific is near normal, and what to watch in ${country}`
+        : 'The Pacific Ocean is near normal right now',
+      summary: hasSpecificCountry
+        ? regionalRisk.ensoNeutral
+        : 'Ocean temperatures are close to average, so local weather patterns and regional ocean warmth are driving most conditions.',
       topicId: 'enso-neutral' as EnsoTopicId,
       buttonLabel: 'What neutral means',
     };
-  }, [latestOni]);
+  }, [latestOni, country, regionalRisk]);
 
   const currentPhaseTopic = useMemo(
     () => ENSO_TOPICS.find((t) => t.id === currentPhaseCopy.topicId) ?? ENSO_TOPICS[0],

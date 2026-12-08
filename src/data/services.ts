@@ -1,4 +1,5 @@
 import type { ReliefService } from '../types';
+import { HOTSPOT_RELIEF_SERVICES } from './hotspotServices';
 
 /**
  * Verified relief listings from government emergency agencies, state or provincial
@@ -6,7 +7,7 @@ import type { ReliefService } from '../types';
  * societies, and established international humanitarian agencies (IFRC, UN OCHA, WFP,
  * Direct Relief, WHO, UNHCR).
  */
-export const RELIEF_SERVICES: ReliefService[] = [
+export const BASE_RELIEF_SERVICES: ReliefService[] = [
   // =========================================================================
   // AUSTRALIA: LOCAL / MUNICIPAL
   // =========================================================================
@@ -1344,4 +1345,9 @@ export const RELIEF_SERVICES: ReliefService[] = [
       { type: 'phone-online', label: 'Online public health guidance' },
     ],
   },
+];
+
+export const RELIEF_SERVICES: ReliefService[] = [
+  ...BASE_RELIEF_SERVICES,
+  ...HOTSPOT_RELIEF_SERVICES,
 ];

@@ -26,7 +26,11 @@ export interface ReliefCategory {
   title: string;
   sublabel: string;
   subOptions: SubOption[];
+  shortTermSteps: string[];
+  longTermSteps: string[];
 }
+
+export type ActionHorizon = 'immediate' | 'recovery' | 'both';
 
 export type JurisdictionLevel =
   | 'local'
@@ -72,6 +76,7 @@ export interface ReliefService {
   accessFeatures: AccessFeature[];
   coords?: GeoCoords;
   phone?: string;
+  actionHorizon?: ActionHorizon;
 }
 
 export interface TravelEstimate {

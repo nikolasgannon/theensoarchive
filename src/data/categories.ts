@@ -27,6 +27,14 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
         keywords: ['sanitation', 'toilet', 'wash', 'hygiene'],
       },
     ],
+    shortTermSteps: [
+      'Boil tap water for at least 1 minute or use sealed bottled water if local floodwaters or mains outages affect supply.',
+      'Check municipal or Red Cross distribution points for same-day food parcels, drinking water tankers, and infant supplies.',
+    ],
+    longTermSteps: [
+      'Apply for ongoing government household food stipends or social protection cards if crops, wages, or markets are disrupted.',
+      'Restock a 72-hour home water and dry-food reserve and inspect water tanks or wells for contamination after floods recede.',
+    ],
   },
   {
     id: 'housing-evacuation',
@@ -53,6 +61,14 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
         label: 'Help if your rental home is uninhabitable',
         keywords: ['rental', 'tenancy', 'landlord', 'uninhabitable', 'eviction'],
       },
+    ],
+    shortTermSteps: [
+      'Follow local civil defence or municipal evacuation orders early and register your household at the nearest official shelter.',
+      'Take clear photos and videos of storm or flood damage before moving furniture or starting clean-up.',
+    ],
+    longTermSteps: [
+      'Check government home-repair grants, temporary rent relief, and tenancy rights before signing repair or lease agreements.',
+      'Ask local authorities about flood-resilient repairs, drainage clearing, or relocation assistance for high-risk areas.',
     ],
   },
   {
@@ -81,6 +97,14 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
         keywords: ['farm', 'drought', 'business', 'agricultural', 'livelihood'],
       },
     ],
+    shortTermSteps: [
+      'Check emergency government disaster payments or municipal cash relief designed to cover food, fuel, and immediate essentials.',
+      'Contact utility providers and banks right away to request emergency hardship pauses on power, water, or loan bills.',
+    ],
+    longTermSteps: [
+      'Apply for agricultural drought or flood recovery loans, seed and livestock replacement programmes, or small-business grants.',
+      'Speak with a free financial counsellor or social welfare office to map out multi-month recovery budgets and debt relief.',
+    ],
   },
   {
     id: 'support-counselling',
@@ -108,6 +132,14 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
         keywords: ['recovery hub', 'community', 'peer', 'outreach'],
       },
     ],
+    shortTermSteps: [
+      'Call a free 24/7 crisis or psychosocial support helpline if shock, panic, or exhaustion feels overwhelming.',
+      'Check in on older neighbours, children, and people living alone during prolonged heatwaves, blackouts, or evacuations.',
+    ],
+    longTermSteps: [
+      'Connect with community health clinics or trauma-informed counselling in the weeks after a disaster when delayed stress surfaces.',
+      'Join local neighbourhood recovery groups to share practical updates and steady support through rebuilding.',
+    ],
   },
   {
     id: 'domestic-violence',
@@ -129,6 +161,14 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
         label: 'Protection orders and confidential family law advice',
         keywords: ['protection', 'legal', 'court', 'order', 'advocate'],
       },
+    ],
+    shortTermSteps: [
+      'If you are in immediate danger, call your local emergency number or a confidential family violence hotline for rapid safety planning.',
+      'Ask emergency shelter coordinators or women and family services about safe, separate crisis refuge options.',
+    ],
+    longTermSteps: [
+      'Connect with free public legal defence or family advocacy services for protection orders, safe housing transfers, and financial independence.',
+      'Ask a specialist caseworker for ongoing trauma counselling and safe long-term accommodation pathways.',
     ],
   },
   {
@@ -157,6 +197,14 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
         keywords: ['id', 'passport', 'documents', 'records', 'birth certificate'],
       },
     ],
+    shortTermSteps: [
+      'Pick up dry clothing, blankets, nappies, and family hygiene kits from Red Cross or municipal relief centres.',
+      'Locate community charging points, public showers, and safe storage for essential medications and papers.',
+    ],
+    longTermSteps: [
+      'Request fee-waived replacements for lost national IDs, birth certificates, property deeds, or school records through civil registry offices.',
+      'Store digital photos of vital IDs and insurance papers securely so future emergencies are easier to navigate.',
+    ],
   },
   {
     id: 'health-wellbeing',
@@ -184,6 +232,14 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
         keywords: ['disability', 'oxygen', 'power', 'medical equipment', 'accessible'],
       },
     ],
+    shortTermSteps: [
+      'Seek urgent care or mobile Red Cross clinics for injuries, heat exhaustion, smoke inhalation, or floodwater skin infections.',
+      'Ask a local pharmacy or public health line for emergency refills of insulin, inhalers, or daily prescriptions.',
+    ],
+    longTermSteps: [
+      'Watch for post-flood waterborne illnesses, mosquito-borne fevers, and damp mould respiratory symptoms over the following weeks.',
+      'Register medical-equipment power needs with your local clinic or electricity distributor ahead of future severe weather.',
+    ],
   },
   {
     id: 'advice-advocacy',
@@ -206,6 +262,14 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
         keywords: ['tenancy', 'rent', 'lease', 'housing rights'],
       },
     ],
+    shortTermSteps: [
+      'Save receipts, official evacuation notices, and dated photos of any damage to support future aid or insurance claims.',
+      'Contact free public legal defence or ombudsman services before signing waivers or urgent repair contracts.',
+    ],
+    longTermSteps: [
+      'Challenge denied insurance claims, unfair evictions, or delayed disaster assistance through national human rights or legal aid offices.',
+      'Seek legal support for lost land titles, business lease disputes, or cross-border documentation issues.',
+    ],
   },
   {
     id: 'work-learning',
@@ -227,6 +291,14 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
         label: 'Local recovery committees and community resilience groups',
         keywords: ['community', 'volunteer', 'resilience', 'recovery', 'neighbourhood'],
       },
+    ],
+    shortTermSteps: [
+      'Tell your employer, school, or university as soon as severe weather disrupts travel, power, or workplace safety.',
+      'Check municipal and Red Cross channels for verified local volunteer clean-up shifts and safe community hubs.',
+    ],
+    longTermSteps: [
+      'Explore government income-support payments, agricultural retraining, or livelihood recovery grants if your sector was hit by drought or floods.',
+      'Join local community resilience committees to strengthen early warnings and neighbourhood preparedness before the next season.',
     ],
   },
 ];

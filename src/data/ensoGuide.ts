@@ -33,10 +33,11 @@ export const ENSO_TOPICS: EnsoTopic[] = [
         ],
       },
       {
-        heading: 'Why severe weather intensifies during El Niño',
+        heading: 'Why severe weather hits differently in every locality',
         paragraphs: [
-          'Because tropical thunderstorms follow the warmest ocean water, deep atmospheric convection migrates from the western Pacific into the central and eastern Pacific. This rearranges jet streams across both hemispheres, redirecting storm tracks thousands of kilometres away.',
-          'Regions in the western Pacific and parts of southern Africa and South Asia frequently face prolonged drought, extreme daytime heat, lowered reservoir levels, and severe bushfire weather. Conversely, the Pacific coast of South America and parts of East Africa and the southern United States often experience intense rainfall, mudslides, and coastal river flooding.',
+          'Because tropical thunderstorms follow the warmest ocean water, deep atmospheric convection shifts from the western Pacific into the central and eastern Pacific. This rearranges jet streams across both hemispheres, redirecting storm tracks thousands of kilometres away.',
+          'Local geography decides how El Niño actually feels on the ground. In a country like Ecuador, warm coastal water can drive torrential rain, river flooding, and landslides along the Pacific coast at the exact same time Andean highlands and eastern basins suffer drought, falling hydroelectric reservoirs, and power cuts.',
+          'Even in drought-affected regions and major cities across Australia, Southern Africa, and Asia, dry seasons do not remove flood risk. When heavy downpours hit sun-baked, compacted soil or urban concrete after months of dry weather, water cannot soak in and rapidly turns into flash flooding.',
         ],
       },
       {
@@ -129,13 +130,25 @@ export const REGIONAL_RISK_PROFILES: RegionalRiskProfile[] = [
     regionName: 'Australia',
     countries: ['Australia'],
     elNino:
-      'In Australia, El Niño typically brings below-average winter and spring rainfall across eastern and northern regions, hotter daytime temperatures, increased heatwave severity, and an earlier, more intense bushfire season across New South Wales, Victoria, Queensland, South Australia, and Tasmania.',
+      'In Australia, El Niño often brings hotter, drier winter and spring seasons, severe heatwaves, and elevated bushfire risk across eastern and northern states. Local impacts still vary sharply, and when sudden intense storms hit baked-dry soil or urban concrete in cities and regional towns, flash flooding can still happen rapidly.',
     laNina:
       'In Australia, La Niña brings above-average rainfall across eastern, central, and northern regions, heightened risk of major river flooding in New South Wales, Queensland, and Victoria, more frequent East Coast Lows, and elevated tropical cyclone activity along northern coastlines.',
     ensoNeutral:
       'During ENSO-Neutral periods, Australian seasonal weather is heavily influenced by the Indian Ocean Dipole, the Southern Annular Mode, and local Tasman and Coral Sea warmth. Flash flooding, severe thunderstorms, and summer heatwaves can still occur rapidly.',
     climateIntensification:
-      'Across Australia, long-term warming of roughly 1.5°C since 1910 means El Niño heatwaves reach higher peaks and La Niña rain events deliver heavier short-duration downpours onto already saturated catchments.',
+      'Across Australia, long-term warming of roughly 1.5°C since 1910 means El Niño heatwaves reach higher peaks, soils dry out faster, and sudden downpours deliver heavier short-duration rain onto both dry ground and saturated catchments.',
+  },
+  {
+    regionName: 'Ecuador',
+    countries: ['Ecuador'],
+    elNino:
+      'Because Ecuador sits directly across the eastern equatorial Pacific and the Andes, El Niño hits different regions in opposite ways at the same time. Coastal provinces (Guayas, Manabí, Esmeraldas, El Oro, and Los Ríos) face intense rain, overflowing rivers, and landslides, while Andean highlands and eastern watersheds can suffer severe drought, crop stress, low hydroelectric reservoirs, and rolling power cuts.',
+    laNina:
+      'During La Niña, cooler coastal waters often bring drier spells along parts of coastal Ecuador while shifting heavy rainfall into Andean valleys and Amazon foothills, where steep terrain still carries high landslide and flash-flood risk.',
+    ensoNeutral:
+      'In ENSO-Neutral phases, localised eastern Pacific warmth (sometimes called a coastal El Niño) and Andean convective storms can still trigger sudden coastal floods, mudslides, or dry-season water shortages across Ecuador.',
+    climateIntensification:
+      'Rising ocean and mountain temperatures intensify coastal downpours during warm Pacific phases while accelerating Andean glacier loss and drying upland catchments during dry spells.',
   },
   {
     regionName: 'New Zealand & Southwest Pacific',
@@ -215,9 +228,9 @@ export const REGIONAL_RISK_PROFILES: RegionalRiskProfile[] = [
   },
   {
     regionName: 'Western & Northern South America',
-    countries: ['Peru', 'Ecuador', 'Chile', 'Colombia', 'Bolivia', 'Venezuela', 'Brazil', 'Argentina', 'Uruguay', 'Paraguay', 'Guyana', 'Suriname', 'French Guiana'],
+    countries: ['Peru', 'Chile', 'Colombia', 'Bolivia', 'Venezuela', 'Brazil', 'Argentina', 'Uruguay', 'Paraguay', 'Guyana', 'Suriname', 'French Guiana'],
     elNino:
-      'Along the Pacific coast of Peru and Ecuador, El Niño warming can trigger extreme coastal rainfall, river flooding, and landslides, alongside wet conditions in southern Brazil, Uruguay, and northern Argentina, while driving severe drought and wildfire risk across the Amazon basin and Colombia.',
+      'Across South America, El Niño creates sharp local contrasts. Coastal Peru, southern Brazil, Uruguay, and northern Argentina often face heavy rainfall, river flooding, and landslides, while Colombia, parts of the Amazon, and the Bolivian and Peruvian Altiplano can experience severe drought, water rationing, wildfires, and sudden flash floods when rain hits baked-dry ground.',
     laNina:
       'La Niña typically brings drier conditions to coastal Peru, central Chile, southern Brazil, and Argentina, while driving heavy rainfall and flood risk across Colombia, Venezuela, and northern Amazonia.',
     ensoNeutral:

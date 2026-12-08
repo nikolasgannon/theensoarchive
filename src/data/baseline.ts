@@ -42,7 +42,9 @@ const ISO_TO_BASELINE_NAME: Record<string, string> = {
   'Virgin Islands (British)': 'British Virgin Islands',
   Czechia: 'Czech Republic',
   'Korea (North)': "Democratic People's Republic of Korea",
+  'Congo (Democratic Republic)': 'Democratic Republic of Congo',
   'Congo (Democratic Republic of the)': 'Democratic Republic of Congo',
+  Vietnam: 'Viet Nam',
   Eswatini: 'Eswatini, Kingdom of',
   'Falkland Islands': 'Falkland Islands (Malvinas)',
   Gambia: 'Gambia, Republic of The',
@@ -317,6 +319,85 @@ const COUNTRY_LOCAL_DIRECTORIES: Record<string, LocalDirectoryLink[]> = {
       name: 'Healthpoint New Zealand',
       url: 'https://www.healthpoint.co.nz/',
       description: 'Up-to-date directory of nearby urgent care clinics, pharmacies, and community health services.',
+    },
+  ],
+  Ecuador: [
+    {
+      name: 'Secretaría Nacional de Gestión de Riesgos (SNGR)',
+      url: 'https://www.gestionderiesgos.gob.ec/',
+      description: 'Official cantonal emergency updates, active shelter lists, and flood or drought advisories across Ecuador.',
+    },
+    {
+      name: 'Portal Ciudadano GOB.EC (MIES)',
+      url: 'https://www.gob.ec/mies',
+      description: 'Official citizen directory for emergency family relief, disaster cash support, and local social services.',
+    },
+  ],
+  Peru: [
+    {
+      name: 'INDECI (GOB.PE)',
+      url: 'https://www.gob.pe/indeci',
+      description: 'Official Peruvian civil defence portal for municipal flood shelters, mudslide alerts, and relief kits.',
+    },
+    {
+      name: 'MIDIS Social Assistance (GOB.PE)',
+      url: 'https://www.gob.pe/midis',
+      description: 'Directory of national family support programmes and community food assistance across Peru.',
+    },
+  ],
+  Colombia: [
+    {
+      name: 'GOV.CO Citizen Services',
+      url: 'https://www.gov.co/',
+      description: 'Official Colombian government portal linking municipal disaster aid, health, and recovery programmes.',
+    },
+    {
+      name: 'Defensa Civil Colombiana',
+      url: 'https://www.defensacivil.gov.co/',
+      description: 'Local civil defence branches supporting flood rescue, wildfire response, and community preparedness.',
+    },
+  ],
+  Brazil: [
+    {
+      name: 'Defesa Civil Nacional (GOV.BR)',
+      url: 'https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil',
+      description: 'Official federal civil defence hub coordinating state and municipal flood and drought response.',
+    },
+    {
+      name: 'MDS Social Assistance and CRAS (GOV.BR)',
+      url: 'https://www.gov.br/mds/pt-br',
+      description: 'Find local CRAS family assistance centres, emergency housing aid, and food support.',
+    },
+  ],
+  Philippines: [
+    {
+      name: 'DSWD Disaster Response',
+      url: 'https://www.dswd.gov.ph/',
+      description: 'Official directory for family food packs, emergency cash grants, and regional field office relief.',
+    },
+    {
+      name: 'Department of Agriculture',
+      url: 'https://www.da.gov.ph/',
+      description: 'El Niño drought recovery, seed replacement, and irrigation support for local farming households.',
+    },
+  ],
+  Indonesia: [
+    {
+      name: 'Kemensos Social Disaster Relief',
+      url: 'https://kemensos.go.id/',
+      description: 'Official Indonesian social ministry portal for Tagana local field teams, kitchens, and disaster grants.',
+    },
+  ],
+  'South Africa': [
+    {
+      name: 'GOV.ZA Social Benefits and Disaster Relief',
+      url: 'https://www.gov.za/services/social-benefits',
+      description: 'Official South African government portal for social relief of distress grants and municipal support.',
+    },
+    {
+      name: 'SADAG Support Groups and Helplines',
+      url: 'https://www.sadag.org/',
+      description: 'Directory of free local counselling lines and community mental health support across South Africa.',
     },
   ],
 };

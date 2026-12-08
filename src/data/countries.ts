@@ -400,13 +400,25 @@ export const CITIES_BY_COUNTRY: Record<string, CitySuggestion[]> = {
     { name: 'Lae', state: 'Morobe', coords: { lat: -6.7155, lng: 146.9847 } },
   ],
   Ecuador: [
-    { name: 'Quito', state: 'Pichincha', coords: { lat: -0.1807, lng: -78.4678 } },
     { name: 'Guayaquil', state: 'Guayas', coords: { lat: -2.171, lng: -79.9224 } },
+    { name: 'Quito', state: 'Pichincha', coords: { lat: -0.1807, lng: -78.4678 } },
+    { name: 'Cuenca', state: 'Azuay', coords: { lat: -2.9001, lng: -79.0059 } },
+    { name: 'Manta', state: 'Manabí', coords: { lat: -0.9677, lng: -80.7089 } },
+    { name: 'Portoviejo', state: 'Manabí', coords: { lat: -1.0546, lng: -80.4544 } },
+    { name: 'Esmeraldas', state: 'Esmeraldas', coords: { lat: 0.9682, lng: -79.6517 } },
+    { name: 'Machala', state: 'El Oro', coords: { lat: -3.2581, lng: -79.9554 } },
+  ],
+  Bolivia: [
+    { name: 'La Paz', state: 'La Paz', coords: { lat: -16.4897, lng: -68.1193 } },
+    { name: 'Santa Cruz de la Sierra', state: 'Santa Cruz', coords: { lat: -17.7833, lng: -63.1821 } },
+    { name: 'Cochabamba', state: 'Cochabamba', coords: { lat: -17.3895, lng: -66.1568 } },
   ],
   Brazil: [
     { name: 'Porto Alegre', state: 'Rio Grande do Sul', coords: { lat: -30.0346, lng: -51.2177 } },
     { name: 'São Paulo', state: 'São Paulo', coords: { lat: -23.5505, lng: -46.6333 } },
+    { name: 'Rio de Janeiro', state: 'Rio de Janeiro', coords: { lat: -22.9068, lng: -43.1729 } },
     { name: 'Manaus', state: 'Amazonas', coords: { lat: -3.119, lng: -60.0217 } },
+    { name: 'Recife', state: 'Pernambuco', coords: { lat: -8.0476, lng: -34.877 } },
   ],
   Mexico: [
     { name: 'Mexico City', state: 'CDMX', coords: { lat: 19.4326, lng: -99.1332 } },
@@ -415,6 +427,44 @@ export const CITIES_BY_COUNTRY: Record<string, CitySuggestion[]> = {
   Colombia: [
     { name: 'Bogotá', state: 'Cundinamarca', coords: { lat: 4.711, lng: -74.0721 } },
     { name: 'Medellín', state: 'Antioquia', coords: { lat: 6.2442, lng: -75.5812 } },
+    { name: 'Cali', state: 'Valle del Cauca', coords: { lat: 3.4516, lng: -76.532 } },
+    { name: 'Barranquilla', state: 'Atlántico', coords: { lat: 10.9685, lng: -74.7813 } },
+  ],
+  Pakistan: [
+    { name: 'Karachi', state: 'Sindh', coords: { lat: 24.8607, lng: 67.0011 } },
+    { name: 'Lahore', state: 'Punjab', coords: { lat: 31.5204, lng: 74.3587 } },
+    { name: 'Islamabad', state: 'Islamabad', coords: { lat: 33.6844, lng: 73.0479 } },
+    { name: 'Peshawar', state: 'Khyber Pakhtunkhwa', coords: { lat: 34.0151, lng: 71.5249 } },
+  ],
+  'Viet Nam': [
+    { name: 'Ho Chi Minh City', state: 'Ho Chi Minh City', coords: { lat: 10.8231, lng: 106.6297 } },
+    { name: 'Hanoi', state: 'Hanoi', coords: { lat: 21.0278, lng: 105.8342 } },
+    { name: 'Da Nang', state: 'Da Nang', coords: { lat: 16.0544, lng: 108.2022 } },
+    { name: 'Can Tho', state: 'Mekong Delta', coords: { lat: 10.0452, lng: 105.7469 } },
+  ],
+  Ethiopia: [
+    { name: 'Addis Ababa', state: 'Addis Ababa', coords: { lat: 9.032, lng: 38.7469 } },
+    { name: 'Dire Dawa', state: 'Dire Dawa', coords: { lat: 9.6009, lng: 41.8501 } },
+  ],
+  Somalia: [
+    { name: 'Mogadishu', state: 'Banaadir', coords: { lat: 2.0469, lng: 45.3182 } },
+    { name: 'Beledweyne', state: 'Hiiraan', coords: { lat: 4.7358, lng: 45.2036 } },
+  ],
+  Mozambique: [
+    { name: 'Maputo', state: 'Maputo', coords: { lat: -25.9692, lng: 32.5732 } },
+    { name: 'Beira', state: 'Sofala', coords: { lat: -19.8436, lng: 34.8389 } },
+  ],
+  Zambia: [
+    { name: 'Lusaka', state: 'Lusaka', coords: { lat: -15.3875, lng: 28.3228 } },
+    { name: 'Livingstone', state: 'Southern Province', coords: { lat: -17.8419, lng: 25.8543 } },
+  ],
+  Zimbabwe: [
+    { name: 'Harare', state: 'Harare', coords: { lat: -17.8252, lng: 31.0335 } },
+    { name: 'Bulawayo', state: 'Bulawayo', coords: { lat: -20.1325, lng: 28.6265 } },
+  ],
+  Malawi: [
+    { name: 'Lilongwe', state: 'Central Region', coords: { lat: -13.9626, lng: 33.7741 } },
+    { name: 'Blantyre', state: 'Southern Region', coords: { lat: -15.7861, lng: 35.0058 } },
   ],
 };
 
@@ -453,11 +503,13 @@ export const EMERGENCY_NUMBERS_BY_COUNTRY: Record<string, EmergencyContact[]> = 
     { label: 'National Emergency', number: '911' },
     { label: 'Philippine Red Cross', number: '143' },
     { label: 'NDRRMC Operations', number: '02 8911 5061' },
+    { label: 'Mental Health Crisis', number: '1553' },
   ],
   Indonesia: [
     { label: 'National Emergency', number: '112' },
     { label: 'Search & Rescue (BASARNAS)', number: '115' },
     { label: 'BNPB Disaster Call Centre', number: '117' },
+    { label: 'SAPA Protection', number: '129' },
   ],
   Japan: [
     { label: 'Fire & Ambulance', number: '119' },
@@ -467,17 +519,20 @@ export const EMERGENCY_NUMBERS_BY_COUNTRY: Record<string, EmergencyContact[]> = 
   India: [
     { label: 'National Emergency', number: '112' },
     { label: 'NDMA Disaster Management', number: '1078' },
-    { label: 'Ambulance', number: '108' },
+    { label: 'Tele-MANAS Mental Health', number: '14416' },
+    { label: 'Women Helpline', number: '181' },
   ],
   Bangladesh: [
     { label: 'National Emergency', number: '999' },
     { label: 'Disaster Early Warning', number: '1090' },
     { label: 'Health Call Centre', number: '16263' },
+    { label: 'Protection Helpline', number: '109' },
   ],
   Fiji: [
     { label: 'Police & Emergency', number: '917' },
     { label: 'Fire & Ambulance', number: '910' },
-    { label: 'National Disaster Management', number: '331 9250' },
+    { label: 'Disaster Management (NDMO)', number: '915' },
+    { label: 'Lifeline Fiji', number: '1543' },
   ],
   'Papua New Guinea': [
     { label: 'Police', number: '112' },
@@ -502,27 +557,37 @@ export const EMERGENCY_NUMBERS_BY_COUNTRY: Record<string, EmergencyContact[]> = 
     { label: 'Fire', number: '988' },
   ],
   Peru: [
-    { label: 'Police', number: '105' },
-    { label: 'Fire & Rescue', number: '116' },
     { label: 'Civil Defence (INDECI)', number: '115' },
+    { label: 'Fire & Rescue', number: '116' },
+    { label: 'Family Violence (Línea 100)', number: '100' },
+    { label: 'Health & Crisis', number: '113' },
   ],
   Chile: [
     { label: 'Ambulance (SAMU)', number: '131' },
     { label: 'Firefighters', number: '132' },
-    { label: 'Police (Carabineros)', number: '133' },
+    { label: 'SENAPRED', number: '600 586 7700' },
+    { label: 'Family Violence', number: '1455' },
   ],
   Ecuador: [
     { label: 'Integrated Emergency (ECU 911)', number: '911' },
+    { label: 'Health & Mental Health (Opt. 6)', number: '171' },
+  ],
+  Bolivia: [
+    { label: 'Police', number: '110' },
+    { label: 'Fire & Civil Defence', number: '119' },
+    { label: 'Public Health Line', number: '168' },
   ],
   Colombia: [
     { label: 'National Emergency', number: '123' },
     { label: 'Colombian Red Cross', number: '132' },
     { label: 'Civil Defence', number: '144' },
+    { label: 'Family Violence', number: '155' },
   ],
   Brazil: [
     { label: 'Civil Defence', number: '199' },
     { label: 'Ambulance (SAMU)', number: '192' },
-    { label: 'Fire & Rescue', number: '193' },
+    { label: 'Emotional Support (CVV)', number: '188' },
+    { label: 'Women Helpline', number: '180' },
   ],
   Mexico: [
     { label: 'National Emergency', number: '911' },
@@ -531,11 +596,13 @@ export const EMERGENCY_NUMBERS_BY_COUNTRY: Record<string, EmergencyContact[]> = 
   'South Africa': [
     { label: 'Mobile Emergency', number: '112' },
     { label: 'Ambulance & Fire', number: '10177' },
-    { label: 'Police', number: '10111' },
+    { label: 'SADAG Mental Health', number: '0800 567 567' },
+    { label: 'GBV Command Centre', number: '0800 428 428' },
   ],
   Kenya: [
     { label: 'National Emergency', number: '999 / 112' },
     { label: 'Kenya Red Cross', number: '1199' },
+    { label: 'GBV Helpline', number: '1195' },
   ],
   Ethiopia: [
     { label: 'Ambulance', number: '907' },
@@ -548,7 +615,8 @@ export const EMERGENCY_NUMBERS_BY_COUNTRY: Record<string, EmergencyContact[]> = 
     { label: 'Fire', number: '198' },
   ],
   Pakistan: [
-    { label: 'Rescue Emergency', number: '1122' },
+    { label: 'Rescue 1122', number: '1122' },
+    { label: 'Edhi Emergency', number: '115' },
     { label: 'Police', number: '15' },
   ],
   'Sri Lanka': [

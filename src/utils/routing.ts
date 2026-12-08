@@ -1,6 +1,32 @@
 import { mergeWithBaselineServices } from '../data/baseline';
 import { findCitySuggestion } from '../data/countries';
-import type { CategoryId, JurisdictionLevel, ReliefService, UserSettings } from '../types';
+import type {
+  ActionHorizon,
+  CategoryId,
+  JurisdictionLevel,
+  ReliefService,
+  UserSettings,
+} from '../types';
+
+const RECOVERY_ONLY_CATEGORIES: CategoryId[] = ['advice-advocacy', 'work-learning'];
+
+export function getServiceActionHorizon(service: ReliefService): ActionHorizon {
+  if (service.actionHorizon) return service.actionHorizon;
+  const hasRecoveryOnly = service.categories.every((c) => RECOVERY_ONLY_CATEGORIES.includes(c));
+  if (hasRecoveryOnly) return 'recovery';
+  const hasImmediateSignal =
+    service.categories.includes('housing-evacuation') ||
+    service.categories.includes('domestic-violence') ||
+    service.categories.includes('food-water') ||
+    service.categories.includes('health-wellbeing');
+  const hasRecoverySignal =
+    service.categories.includes('money-help') ||
+    service.categories.includes('advice-advocacy') ||
+    service.categories.includes('work-learning') ||
+    service.categories.includes('support-counselling');
+  if (hasImmediateSignal && hasRecoverySignal) return 'both';
+  return hasImmediateSignal ? 'immediate' : 'both';
+}
 
 const JURISDICTION_RANK: Record<JurisdictionLevel, number> = {
   local: 0,
@@ -15,6 +41,7 @@ export interface FilterServicesParams {
   categoryId?: CategoryId | null;
   subOptionId?: string | null;
   searchQuery?: string;
+  actionHorizonFilter?: 'all' | 'immediate' | 'recovery';
 }
 
 /**
@@ -27,6 +54,7 @@ export function filterAndSortServices({
   categoryId,
   subOptionId,
   searchQuery = '',
+  actionHorizonFilter = 'all',
 }: FilterServicesParams): ReliefService[] {
   const country = settings.country || 'Global';
   const normalizedCity = settings.city.trim().toLowerCase();
@@ -78,6 +106,14 @@ export function filterAndSortServices({
     // 3. Category filter
     if (categoryId && !service.categories.includes(categoryId)) {
       return false;
+    }
+
+    // 3b. Action horizon filter (Right now vs Longer-term recovery)
+    if (actionHorizonFilter !== 'all') {
+      const horizon = getServiceActionHorizon(service);
+      if (horizon !== 'both' && horizon !== actionHorizonFilter) {
+        return false;
+      }
     }
 
     // 4. Search query filter

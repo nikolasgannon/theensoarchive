@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react';
-import type { ReliefService } from '../types';
+import type { ReliefService, UserSettings } from '../types';
+import {
+  buildServiceLanguagePrompt,
+  buildServiceShareText,
+  copyTextToClipboard,
+  shareOrCopyLink,
+} from '../utils/share';
 import { ClockIcon, PinIcon, ShareIcon } from './CategoryIcons';
 
 interface MyListDrawerProps {
   isOpen: boolean;
   savedServices: ReliefService[];
+  settings: UserSettings;
   onClose: () => void;
   onRemoveService: (serviceId: string) => void;
   onClearAll: () => void;
@@ -13,11 +20,13 @@ interface MyListDrawerProps {
 export function MyListDrawer({
   isOpen,
   savedServices,
+  settings,
   onClose,
   onRemoveService,
   onClearAll,
 }: MyListDrawerProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
 
   useEffect(() => {
@@ -34,14 +43,21 @@ export function MyListDrawer({
   if (!isOpen) return null;
 
   async function handleCopySingle(service: ReliefService) {
-    const shareText = `${service.name} (${service.organisation})\n${service.url}`;
-    try {
-      await navigator.clipboard.writeText(shareText);
-    } catch {
-      // Fallback if clipboard API unavailable
-    }
+    const shareText = buildServiceShareText(service, settings);
+    await shareOrCopyLink({
+      title: service.name,
+      text: shareText,
+      url: service.url,
+    });
     setCopiedId(service.id);
-    setTimeout(() => setCopiedId((prev) => (prev === service.id ? null : prev)), 2000);
+    setTimeout(() => setCopiedId((prev) => (prev === service.id ? null : prev)), 2500);
+  }
+
+  async function handleCopyPrompt(service: ReliefService) {
+    const promptText = buildServiceLanguagePrompt(service, settings);
+    await copyTextToClipboard(promptText);
+    setCopiedPromptId(service.id);
+    setTimeout(() => setCopiedPromptId((prev) => (prev === service.id ? null : prev)), 2500);
   }
 
   async function handleCopyAll() {
@@ -148,15 +164,26 @@ export function MyListDrawer({
                       </div>
                     </div>
 
-                    <div className="pt-[6px] flex items-center justify-between gap-[12px]">
-                      <button
-                        type="button"
-                        onClick={() => handleCopySingle(service)}
-                        className="inline-flex items-center gap-[6px] h-[36px] px-[14px] rounded-full bg-[#F4F7FC] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] cursor-pointer transition-colors"
-                      >
-                        <ShareIcon />
-                        <span>{copiedId === service.id ? 'Link copied' : 'Copy link'}</span>
-                      </button>
+                    <div className="pt-[6px] flex flex-wrap items-center justify-between gap-[8px]">
+                      <div className="flex flex-wrap items-center gap-[8px]">
+                        <button
+                          type="button"
+                          onClick={() => handleCopySingle(service)}
+                          className="inline-flex items-center gap-[6px] h-[36px] px-[14px] rounded-full bg-[#F4F7FC] hover:bg-[#E8F0FE] text-[13px] font-semibold text-[#174EA6] cursor-pointer transition-colors"
+                        >
+                          <ShareIcon />
+                          <span>{copiedId === service.id ? 'Copied ✓' : 'Share'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyPrompt(service)}
+                          className="inline-flex items-center h-[36px] px-[14px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[13px] font-semibold text-[#FFFFFF] cursor-pointer transition-colors"
+                        >
+                          {copiedPromptId === service.id
+                            ? 'Prompt copied ✓'
+                            : `Copy AI prompt (${settings.language})`}
+                        </button>
+                      </div>
 
                       <button
                         type="button"

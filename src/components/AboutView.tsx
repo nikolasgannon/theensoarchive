@@ -40,6 +40,45 @@ export function AboutView({ onReturnToRelief }: AboutViewProps) {
           </div>
         </div>
 
+        <section
+          aria-labelledby="open-source-heading"
+          className="bg-[#ECF7F0] rounded-[22px] p-[24px] space-y-[12px]"
+          data-testid="about-open-source-section"
+        >
+          <h2
+            id="open-source-heading"
+            className="font-heading text-[19px] font-bold leading-[1.3] text-[#145C2E]"
+          >
+            Free, open source, and community built
+          </h2>
+          <p className="text-[15px] leading-[1.6] text-[#1D2433]">
+            The ENSO Archive is a free, open-source tool made to genuinely help people search for local support during severe weather. No paywalls, no ads, and no commercial listings.
+          </p>
+          <p className="text-[15px] leading-[1.6] text-[#4A5568]">
+            Improvements are always welcome. If you know a verified council or community service we should add, spot an outdated number, or want to build new features, accessibility improvements, or language tools for review, you are invited to contribute.
+          </p>
+          <div className="pt-[4px] flex flex-wrap items-center gap-[10px]">
+            <a
+              href="https://github.com/nikolasgannon/ensoarchive-info"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-[6px] h-[40px] px-[18px] rounded-full bg-[#137333] hover:bg-[#0F5C29] text-[#FFFFFF] text-[14px] font-semibold no-underline transition-colors"
+            >
+              <span>Contribute on GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://github.com/nikolasgannon/ensoarchive-info/issues/new"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-[6px] h-[40px] px-[18px] rounded-full bg-[#FFFFFF] hover:bg-[#E6F4EA] text-[#137333] text-[14px] font-semibold no-underline transition-colors"
+            >
+              <span>Suggest a service or feature</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+
         <div className="pt-[4px]">
           <button
             type="button"
