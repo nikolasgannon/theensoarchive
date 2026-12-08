@@ -90,7 +90,7 @@ export function AboutView({ onReturnToRelief }: AboutViewProps) {
               <span aria-hidden="true">↗</span>
             </a>
             <a
-              href="https://github.com/nikolasgannon/ensoarchive-info/issues/new"
+              href="https://github.com/nikolasgannon/ensoarchive-info/issues/new/choose"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-[6px] h-[40px] px-[18px] rounded-full bg-[#FFFFFF] hover:bg-[#E6F4EA] text-[#137333] text-[14px] font-semibold no-underline transition-colors"

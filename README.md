@@ -1,35 +1,102 @@
-# The ENSO Archive (`ensoarchive.info`)
+<div align="center">
 
-Global severe weather relief directory, official emergency contacts, and practical ENSO climate guidance built in Astro 7 with React 19 islands, Tailwind CSS 4, and Vercel serverless API routes.
+# The ENSO Archive
 
-## Architecture
+**Free, open-source local relief directory and climate guide built in response to one of the strongest El Niño events on record leading into next year.**
 
-- **Framework** Astro 7 (`output: 'static'` with `@astrojs/vercel` adapter so pages serve statically from the edge while API routes run serverless on demand)
-- **Interactive island** `src/pages/index.astro` mounts `src/components/EnsoWorkspace.tsx` (`client:load`) inside `src/layouts/BaseLayout.astro`
-- **Typography** Self-hosted variable fonts via `@fontsource-variable/nunito` (friendly rounded headings) and `@fontsource-variable/lexend` (accessible body and UI), with native system multilingual fallbacks and dynamic `lang` and `dir` RTL support
-- **Design system** Warm, approachable Google Material Design 3 tonal surfaces, rounded tiles, expressive two-tone icons, and open full-width layout with zero divider lines or dark alert banners
-- **Trackers** `src/components/Analytics.astro` supports optional GA4, Clarity, Umami, and Bing site verification via `PUBLIC_*` env vars, strictly gated to production builds served on `ensoarchive.info`
-- **Live hourly API routes**
-  - `src/pages/api/updates.ts` (`/api/updates`) merges vetted RSS feeds and live weather alerts with 1-hour edge caching (`s-maxage=3600`)
-  - `src/pages/api/live-alerts.json.ts` (`/api/live-alerts.json`) pulls GDACS RSS, NASA EONET v3, and ReliefWeb Disasters RSS in parallel with automatic fallback to bundled snapshots in `src/data/sources/`
+[![Live Site](https://img.shields.io/badge/Live%20Site-ensoarchive.info-1565D8?style=for-the-badge)](https://ensoarchive.info)
+[![License: MIT](https://img.shields.io/badge/License-MIT-137333?style=for-the-badge)](./LICENSE)
+[![Astro 7](https://img.shields.io/badge/Astro-7-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
+[![Contributions Welcome](https://img.shields.io/badge/PRs%20%26%20Issues-Welcome-174EA6?style=for-the-badge)](./CONTRIBUTING.md)
 
-## Folder layout
+[Live Website](https://ensoarchive.info) | [Suggest a Local Service](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=add-local-service.yml) | [Request a Feature](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=feature-request.yml) | [Contributing Guide](./CONTRIBUTING.md)
 
-- `src/layouts/BaseLayout.astro` Document shell, SEO metadata, self-hosted fonts, global styles, and analytics
-- `src/pages/` Astro pages and serverless API routes
-- `src/components/` Astro and React UI components
-- `src/data/` Typed country, service, category, language, and ENSO guide data modules
-- `src/data/sources/` Canonical external JSON snapshots (see `src/data/sources/README.md`)
-- `src/styles/global.css` Tailwind CSS 4 theme tokens and fast-scroll utilities
-- `src/utils/` Pure utility modules and `node:test` unit test suites
-- `scripts/refresh-sources.py` Local script to re-fetch and live-verify all external data snapshots
+<br />
 
-## Commands
+<img src="./docs/assets/preview-relief.png" alt="The ENSO Archive showing Guayaquil, Ecuador Housing and Evacuation short-term and longer-term actions, filters, and local municipal relief" width="900" />
+
+</div>
+
+## Why this exists
+
+The ENSO Archive was built in response to one of the strongest El Niño events on record, expected to hit communities across the globe hard leading into next year.
+
+Started by [Nikolas Gannon](https://www.nikolasgannon.com.au/) in collaboration with National Geographic Young Explorer [Erfan Firouzi](https://thewildlifefocus.com/), this project grew out of months of discussing the real-world impacts of El Niño while planning a film project together.
+
+Floods, landslides, prolonged drought, bushfires, heatwaves, and power or food disruptions hit different communities in completely different ways at the exact same time. People need fast access to verified local support without ads, accounts, paywalls, or broken directories.
+
+## What it does
+
+- **Local-first relief routing across 9 categories** Ranks support in order from `Local` municipal councils and hubs to `Regional`, `National`, and `International` humanitarian agencies across Food & Water, Housing & Evacuation, Money Help, Support & Counselling, Domestic & Family Violence Help, Everyday Needs, Health & Wellbeing, Advice & Advocacy, and Work, Learning & Volunteering.
+- **Global El Niño hotspot coverage plus 180+ countries** Ships with 52 live-verified municipal, regional, and national services across 20 high-impact El Niño countries (starting with Ecuador, Peru, Colombia, Bolivia, Brazil, Chile, Philippines, Indonesia, Viet Nam, Pakistan, Bangladesh, India, Fiji, Papua New Guinea, Kenya, Ethiopia, Somalia, Mozambique, Zambia, Zimbabwe, Malawi, and South Africa), backed by a global baseline of National Red Cross and Red Crescent societies, meteorological agencies, and official emergency numbers.
+- **Short-term and longer-term actions** Every category displays practical `Right now` and `Over the next weeks and months` steps alongside timeframe filter pills (`All support`, `Right now`, `Longer-term recovery`) and tap-to-call phone buttons.
+- **Real local ENSO nuance** Highlights within-country contrasts (such as Ecuador facing coastal flooding and landslides at the exact same time Andean highlands suffer drought and hydroelectric power cuts) and dry-ground flash flooding across drought-hit regions and cities including Australia.
+- **Post-tap Share and interactive AI helper prompt** After tapping a service link or clicking `Share`, visitors can share the full service details and link or copy a guided prompt in any of 50 supported languages (including full right-to-left script support). Pasting that prompt into any AI assistant translates the official page, helps with directions and navigating the service, and asks short questions to tailor help to the person's exact situation.
+- **Private by default** No accounts, no logins, and no commercial listings. Location, language, and My List bookmarks stay strictly in the visitor's browser.
+
+## Verified data sources
+
+Every service, alert, and climate reading comes strictly from official public-interest institutions.
+
+| Source | Purpose | Update path |
+| --- | --- | --- |
+| NOAA Climate Prediction Center | Official Oceanic Niño Index (ONI) phase and reading | `src/data/sources/noaa_oni.json` |
+| GDACS (UN / European Commission) | Live global flood, cyclone, fire, and drought alerts | `/api/live-alerts.json` (1h cache) + bundled snapshot |
+| NASA EONET v3 | Live Earth observation natural hazard events | `/api/live-alerts.json` (1h cache) + bundled snapshot |
+| UN OCHA ReliefWeb | Verified humanitarian disaster reports and updates | `/api/live-alerts.json` + `/api/updates` |
+| IFRC & National Red Cross / Red Crescent | National society directories across 180+ countries | `src/data/baselineIndex.json` |
+| Municipal & national government portals | Live-verified council, civil defence, health, and social relief | `src/data/hotspotServices.ts`, `src/data/services.ts` |
+
+## Quick start
+
+Requires **Node.js `>=22.23.4`** (Node 24 or 26 recommended).
 
 ```bash
-npm run dev              # Local Astro dev server on http://localhost:4321
-npm run check            # astro check + TypeScript check
-npm test                 # Unit tests across src/utils/*.test.ts
-npm run build            # Production Astro + Vercel build
-npm run refresh-sources  # Re-fetch and live-verify src/data/sources/*.json
+git clone https://github.com/nikolasgannon/ensoarchive-info.git
+cd ensoarchive-info
+npm install
+npm run dev
 ```
+
+Open `http://localhost:4321` in your browser.
+
+### Useful commands
+
+```bash
+npm run dev              # Start local Astro dev server
+npm run check            # Run astro check and TypeScript compiler check
+npm test                 # Run unit tests across src/utils/*.test.ts
+npm run build            # Run full Astro + Vercel production build
+npm run refresh-sources  # Re-fetch and live-verify official source snapshots
+```
+
+## Project structure
+
+```text
+.
+├── .github/                  # Issue forms, PR template, CODEOWNERS, and CI workflow
+├── docs/assets/              # Repository documentation visuals
+├── public/                   # Static icons and robots.txt
+├── scripts/                  # Source refresh and verification script
+└── src/
+    ├── components/           # React 19 UI islands and Astro Analytics component
+    ├── data/                 # Verified categories, countries, hotspot services, ENSO guides
+    │   └── sources/          # Canonical external JSON snapshots
+    ├── layouts/              # Astro BaseLayout shell, SEO metadata, self-hosted fonts
+    ├── pages/                # Main page and serverless /api/updates & /api/live-alerts.json
+    ├── styles/               # Tailwind CSS 4 theme tokens and fast-scroll utilities
+    └── utils/                # Routing, travel estimates, RTL, RSS parsing, AI prompt share helpers, tests
+```
+
+## Contributing
+
+Contributions are genuinely welcome, whether you are a local resident sharing a verified community helpline or a developer proposing a new feature.
+
+- **No coding needed** Use our [Suggest or Update a Local Service](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=add-local-service.yml), [Feature Request](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=feature-request.yml), or [Bug / Broken Link Report](https://github.com/nikolasgannon/ensoarchive-info/issues/new?template=bug-report.yml) forms.
+- **Code and data PRs** Fork this repository, create a branch in your fork, run `npm run check`, `npm test`, and `npm run build`, and open a Pull Request for maintainer review. Direct pushes to `main` are disabled so nothing impacts the live site without review.
+
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) for the full guide.
+
+## License
+
+Released under the [MIT License](./LICENSE).

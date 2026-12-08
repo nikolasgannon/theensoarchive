@@ -1,0 +1,84 @@
+name: Add or update a local relief service
+description: Submit a verified council, shelter, helpline, health, or recovery service for a city, region, or country.
+title: "[Service] "
+labels: ["local-service", "needs-verification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping expand local coverage on The ENSO Archive.
+        We only list official municipal, regional, national, Red Cross / Red Crescent, or recognised humanitarian and crisis services.
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: e.g. Ecuador, Kenya, Philippines, Australia
+    validations:
+      required: true
+  - type: input
+    id: city_region
+    attributes:
+      label: City, municipality, or province (optional)
+      placeholder: e.g. Guayaquil, Guayas (leave blank if nationwide)
+    validations:
+      required: false
+  - type: input
+    id: organisation
+    attributes:
+      label: Service and organisation name
+      placeholder: e.g. Municipio de Guayaquil, Gestión de Riesgos
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official website URL (HTTPS)
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Official phone number or hotline (optional)
+      placeholder: e.g. 911, 171, 132 500
+    validations:
+      required: false
+  - type: checkboxes
+    id: categories
+    attributes:
+      label: Which categories does this service help with?
+      options:
+        - label: Food & Water
+        - label: Housing & Evacuation
+        - label: Money Help
+        - label: Support & Counselling
+        - label: Domestic & Family Violence Help
+        - label: Everyday Needs
+        - label: Health & Wellbeing
+        - label: Advice & Advocacy
+        - label: Work, Learning & Volunteering
+  - type: dropdown
+    id: horizon
+    attributes:
+      label: When is this service most useful?
+      options:
+        - Right now (immediate crisis / emergency)
+        - Longer-term recovery (weeks and months after)
+        - Both right now and longer-term recovery
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What help do they provide and who can use it?
+      description: Include hours, languages spoken, and any local El Niño flood/drought context that helps people understand when to contact them.
+      placeholder: Free municipal flood shelters, clean water tankers, and emergency food kits...
+    validations:
+      required: true
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Quick verification
+      options:
+        - label: I opened the official URL and confirmed it works and belongs to the named organisation.
+          required: true

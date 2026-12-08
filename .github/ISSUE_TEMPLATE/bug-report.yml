@@ -1,0 +1,36 @@
+name: Report a bug or broken link
+description: Report a broken service URL, wrong emergency number, layout issue, or accessibility bug.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What went wrong?
+      placeholder: Describe the broken link, wrong number, or bug clearly.
+    validations:
+      required: true
+  - type: input
+    id: location_context
+    attributes:
+      label: Country, city, and language selected (if relevant)
+      placeholder: e.g. Guayaquil, Ecuador (Spanish)
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Select country/city...
+        2. Click category...
+        3. See issue...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. iPhone Safari, Chrome on Windows
+    validations:
+      required: false
