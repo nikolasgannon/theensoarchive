@@ -354,10 +354,10 @@ export function EducationAndUpdatesColumn({
             </h2>
             <p className="mt-[6px] text-[15px] leading-[1.55] text-[#4A5568] text-start">
               {updatesLoading && updates.length > 0 && hasSpecificCountry
-                ? `Updating alerts and official bulletins for ${locationLabel}…`
+                ? `Updating alerts and articles for ${locationLabel}…`
                 : hasSpecificCountry
-                  ? `Local alerts, weather forecasts, and official updates for ${locationLabel}.`
-                  : 'Recent global weather alerts and El Niño forecasts.'}
+                  ? `Local alerts, articles, and official updates for ${locationLabel}.`
+                  : 'Recent global weather alerts and El Niño articles.'}
             </p>
           </div>
 
@@ -365,7 +365,7 @@ export function EducationAndUpdatesColumn({
             {(
               [
                 { id: 'all', label: 'All' },
-                { id: 'outlooks', label: 'Forecasts' },
+                { id: 'outlooks', label: 'Articles' },
                 { id: 'alerts', label: 'Active alerts' },
               ] as const
             ).map((tab) => {
