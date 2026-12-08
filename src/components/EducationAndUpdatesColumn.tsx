@@ -178,15 +178,20 @@ export function EducationAndUpdatesColumn({
     const phase = latestOni?.phase ?? 'ENSO-Neutral';
     const hasSpecificCountry = Boolean(country && country !== 'Global');
     if (phase === 'El Niño') {
+      const isHistoric = (latestOni?.anomaly ?? 0) >= 2.0;
       return {
         headline: hasSpecificCountry
-          ? `The Pacific is in El Niño, and what that means in ${country}`
-          : 'The Pacific Ocean is in an El Niño phase',
+          ? isHistoric
+            ? `One of the strongest El Niño events on record is building into next year, and what that means in ${country}`
+            : `The Pacific is in El Niño, and what that means in ${country}`
+          : isHistoric
+            ? 'One of the strongest El Niño events on record is building into next year'
+            : 'The Pacific Ocean is in an El Niño phase',
         summary: hasSpecificCountry
           ? regionalRisk.elNino
-          : 'El Niño hits every locality differently, bringing coastal flooding and landslides in some regions, drought and heat in others, and sudden flash floods when rain hits baked-dry ground.',
+          : 'Extreme Pacific warmth is expected to drive severe, compounding weather across the globe leading into next year, bringing coastal flooding and landslides in some regions, harsh drought and heat in others, and sudden flash floods when rain hits baked-dry ground.',
         topicId: 'el-nino' as EnsoTopicId,
-        buttonLabel: 'What El Niño means',
+        buttonLabel: 'What this El Niño means',
       };
     }
     if (phase === 'La Niña') {
@@ -243,7 +248,7 @@ export function EducationAndUpdatesColumn({
             Understand El Niño and La Niña
           </h2>
           <p className="mt-[6px] text-[15px] leading-[1.55] text-[#4A5568] text-start">
-            How Pacific ocean temperatures shape rainfall, storms, heat, and drought.
+            Why this El Niño is expected to hit communities hard leading into next year, and how Pacific shifts shape local floods, drought, heat, and storms.
           </p>
         </div>
 

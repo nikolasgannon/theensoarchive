@@ -219,8 +219,8 @@ export default function EnsoWorkspace() {
               >
                 What do you need help with?
               </h1>
-              <p className="mt-[10px] text-[16px] leading-[1.5] text-[#4A5568]">
-                Find local weather support, practical relief, and guides to El Niño and La Niña.
+              <p className="mt-[10px] max-w-[680px] mx-auto text-[16px] leading-[1.55] text-[#4A5568]">
+                Built in response to one of the strongest El Niño events on record heading into next year. Find local relief for floods, drought, heat, and storms.
               </p>
 
               <form
@@ -290,6 +290,52 @@ export default function EnsoWorkspace() {
               />
             </div>
           </div>
+
+          <footer className="w-full bg-[#FFFFFF] py-[28px]">
+            <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-[12px] text-[14px] leading-[1.55] text-[#4A5568] text-start">
+              <p>
+                Started by{' '}
+                <a
+                  href="https://www.nikolasgannon.com.au/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#174EA6] hover:underline underline-offset-4"
+                >
+                  Nikolas Gannon
+                </a>{' '}
+                in collaboration with National Geographic Young Explorer{' '}
+                <a
+                  href="https://thewildlifefocus.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#174EA6] hover:underline underline-offset-4"
+                >
+                  Erfan Firouzi
+                </a>{' '}
+                while planning an El Niño film project.
+              </p>
+              <div className="flex flex-wrap items-center gap-[12px] shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveNav('about');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="font-semibold text-[#174EA6] hover:underline underline-offset-4 cursor-pointer"
+                >
+                  About
+                </button>
+                <a
+                  href="https://github.com/nikolasgannon/ensoarchive-info"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#174EA6] hover:underline underline-offset-4"
+                >
+                  Open source on GitHub ↗
+                </a>
+              </div>
+            </div>
+          </footer>
         </main>
       )}
 

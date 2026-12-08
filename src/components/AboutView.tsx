@@ -12,11 +12,33 @@ export function AboutView({ onReturnToRelief }: AboutViewProps) {
           </h1>
 
           <p className="text-[15px] leading-[1.6] text-[#1D2433]">
-            The ENSO Archive is a public-interest relief directory and climate guide built for people and communities navigating severe weather linked to the El Niño and La Niña cycle.
+            The ENSO Archive was built in response to one of the strongest El Niño events on record, expected to hit communities across the globe hard leading into next year.
           </p>
 
           <p className="text-[15px] leading-[1.6] text-[#4A5568]">
-            Floods, cyclones, droughts, bushfires, and heatwaves are stressful enough without having to dig through clunky websites. We point people to local council and state recovery services first, followed by national agencies, Red Cross and Red Crescent societies, and established international humanitarian organisations.
+            Started by{' '}
+            <a
+              href="https://www.nikolasgannon.com.au/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#174EA6] underline underline-offset-4 hover:text-[#1565D8]"
+            >
+              Nikolas Gannon
+            </a>{' '}
+            in collaboration with National Geographic Young Explorer{' '}
+            <a
+              href="https://thewildlifefocus.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#174EA6] underline underline-offset-4 hover:text-[#1565D8]"
+            >
+              Erfan Firouzi
+            </a>
+            , this project grew out of months of discussing the real-world impacts of El Niño while planning a film project together.
+          </p>
+
+          <p className="text-[15px] leading-[1.6] text-[#4A5568]">
+            As extreme ocean warmth drives severe floods, landslides, prolonged drought, bushfires, heatwaves, and power or food disruptions on different continents at the same time, people need fast access to real local support without digging through clunky websites. We point people to local council and municipal services first, followed by regional and national agencies, Red Cross and Red Crescent societies, and established international humanitarian organisations.
           </p>
         </div>
 

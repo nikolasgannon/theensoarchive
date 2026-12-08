@@ -23,8 +23,15 @@ export const ENSO_TOPICS: EnsoTopic[] = [
   {
     id: 'el-nino',
     title: 'El Niño',
-    summary: 'Warming of the central and eastern tropical Pacific that shifts global rainfall and heat.',
+    summary: 'Extreme warming of the tropical Pacific driving severe global floods, drought, heat, and storm stress into next year.',
     sections: [
+      {
+        heading: 'Why this El Niño is expected to hit hard into next year',
+        paragraphs: [
+          'Official NOAA Oceanic Niño Index tracking places the current El Niño among the strongest events on record. Major El Niño peaks do not end when ocean temperatures crest. Because heat stored in the Pacific cascades through river basins, soil moisture, hydroelectric reservoirs, crops, and regional weather systems for months afterwards, the heaviest human and economic disruption often rolls straight into the following year.',
+          'Preparing both for immediate emergencies today and for longer-term recovery over the coming months gives households and local communities a far stronger chance to stay safe and rebuild.',
+        ],
+      },
       {
         heading: 'How El Niño develops in the Pacific',
         paragraphs: [
