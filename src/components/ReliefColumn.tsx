@@ -334,7 +334,7 @@ export function ReliefColumn({
       {/* Stage 1: Cheerful 3x3 Material Design 3 pastel tiles (zero wireframe borders) */}
       {stage === 'categories' && (
         <div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[12px] sm:gap-[18px]"
           data-testid="category-list"
         >
           {RELIEF_CATEGORIES.map((category) => {
@@ -383,7 +383,7 @@ export function ReliefColumn({
                   type="button"
                   onClick={handleQuickExit}
                   data-testid="quick-exit-button"
-                  className="inline-flex items-center h-[38px] px-[16px] rounded-full bg-[#B3261E] hover:bg-[#931E18] text-[#FFFFFF] text-[14px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                  className="inline-flex items-center h-[34px] sm:h-[38px] px-[13px] sm:px-[16px] rounded-full bg-[#B3261E] hover:bg-[#931E18] text-[#FFFFFF] text-[13px] sm:text-[14px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
                 >
                   Quick Exit
                 </button>
@@ -391,7 +391,7 @@ export function ReliefColumn({
               <button
                 type="button"
                 onClick={handleResetToCategories}
-                className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                className="inline-flex items-center gap-[6px] h-[34px] sm:h-[38px] px-[13px] sm:px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[13px] sm:text-[14px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
                 <span>All categories</span>
@@ -462,7 +462,7 @@ export function ReliefColumn({
                   type="button"
                   onClick={handleQuickExit}
                   data-testid="quick-exit-button"
-                  className="inline-flex items-center h-[38px] px-[16px] rounded-full bg-[#B3261E] hover:bg-[#931E18] text-[#FFFFFF] text-[14px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                  className="inline-flex items-center h-[34px] sm:h-[38px] px-[13px] sm:px-[16px] rounded-full bg-[#B3261E] hover:bg-[#931E18] text-[#FFFFFF] text-[13px] sm:text-[14px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
                 >
                   Quick Exit
                 </button>
@@ -470,7 +470,7 @@ export function ReliefColumn({
               <button
                 type="button"
                 onClick={handleResetToCategories}
-                className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                className="inline-flex items-center gap-[6px] h-[34px] sm:h-[38px] px-[13px] sm:px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[13px] sm:text-[14px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
                 <span>All categories</span>
@@ -508,10 +508,14 @@ export function ReliefColumn({
 
           <div className="space-y-[12px]">
             <div
-              className="flex flex-wrap items-center justify-between gap-[12px]"
+              className="flex flex-wrap items-center justify-between gap-[10px] sm:gap-[12px]"
               data-testid="action-horizon-filters"
             >
-              <div className="flex flex-wrap items-center gap-[8px]" role="group" aria-label="Filter support by timeframe">
+              <div
+                className="w-full sm:w-auto flex flex-nowrap sm:flex-wrap items-center gap-[6px] sm:gap-[8px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                role="group"
+                aria-label="Filter support by timeframe"
+              >
                 {(
                   [
                     { id: 'all', label: 'All support' },
@@ -526,7 +530,7 @@ export function ReliefColumn({
                       type="button"
                       onClick={() => setActionHorizonFilter(option.id)}
                       aria-pressed={isActive}
-                      className={`h-[38px] px-[16px] rounded-full text-[14px] font-semibold cursor-pointer transition-colors ${
+                      className={`h-[34px] sm:h-[38px] px-[12px] sm:px-[16px] rounded-full text-[13px] sm:text-[14px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                         isActive
                           ? 'bg-[#1565D8] text-[#FFFFFF]'
                           : 'bg-[#F1F5FB] text-[#1D2433] hover:bg-[#E8F0FE] hover:text-[#174EA6]'
@@ -537,13 +541,13 @@ export function ReliefColumn({
                   );
                 })}
               </div>
-              <span className="text-[14px] font-medium text-[#4A5568] tabular-nums">
+              <span className="text-[13px] sm:text-[14px] font-medium text-[#4A5568] tabular-nums">
                 {results.length} {results.length === 1 ? 'service' : 'services'} for {locationDisplay}
               </span>
             </div>
 
             <div
-              className="flex flex-wrap items-center gap-[8px]"
+              className="flex flex-nowrap sm:flex-wrap items-center gap-[6px] sm:gap-[8px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               role="group"
               aria-label="Filter by accessibility and service features"
               data-testid="accessibility-filters"
@@ -556,7 +560,7 @@ export function ReliefColumn({
                     type="button"
                     onClick={() => handleToggleAccessFilter(option.type)}
                     aria-pressed={isSelected}
-                    className={`inline-flex items-center gap-[6px] h-[36px] px-[14px] rounded-full text-[13px] font-semibold cursor-pointer transition-colors ${
+                    className={`inline-flex items-center gap-[5px] sm:gap-[6px] h-[32px] sm:h-[36px] px-[11px] sm:px-[14px] rounded-full text-[12px] sm:text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                       isSelected
                         ? 'bg-[#137333] text-[#FFFFFF]'
                         : 'bg-[#F4F7FC] text-[#1D2433] hover:bg-[#E6F4EA] hover:text-[#137333]'
@@ -573,7 +577,7 @@ export function ReliefColumn({
                 <button
                   type="button"
                   onClick={() => setAccessFilters([])}
-                  className="h-[36px] px-[12px] rounded-full bg-transparent hover:bg-[#F1F5FB] text-[13px] font-semibold text-[#174EA6] cursor-pointer transition-colors"
+                  className="h-[32px] sm:h-[36px] px-[10px] sm:px-[12px] rounded-full bg-transparent hover:bg-[#F1F5FB] text-[12px] sm:text-[13px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                 >
                   Clear filters
                 </button>
@@ -659,20 +663,20 @@ export function ReliefColumn({
                   <article
                     key={service.id}
                     data-jurisdiction={service.jurisdiction}
-                    className="scroll-item bg-[#F8FAFD] rounded-[24px] p-[24px] sm:p-[28px] space-y-[18px] text-start"
+                    className="scroll-item bg-[#F8FAFD] rounded-[24px] p-[18px] sm:p-[28px] space-y-[14px] sm:space-y-[18px] text-start"
                   >
-                    <div className="flex items-start justify-between gap-[16px]">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-[10px] sm:gap-[16px]">
                       <div className="min-w-0 max-w-[68ch]">
                         <a
                           href={service.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => handleLinkTapped(service.id)}
-                          className="font-heading text-[20px] font-bold leading-[1.3] text-[#174EA6] underline underline-offset-4 hover:text-[#1565D8]"
+                          className="font-heading text-[18px] sm:text-[20px] font-bold leading-[1.3] text-[#174EA6] underline underline-offset-4 hover:text-[#1565D8]"
                         >
                           {service.name}
                         </a>
-                        <p className="mt-[4px] text-[15px] font-medium leading-[1.55] text-[#4A5568]">
+                        <p className="mt-[4px] text-[14px] sm:text-[15px] font-medium leading-[1.5] text-[#4A5568]">
                           {service.organisation}
                         </p>
                       </div>
@@ -689,7 +693,7 @@ export function ReliefColumn({
                               ? `Share or copy AI prompt for ${service.name}`
                               : `Share ${service.name}`
                           }
-                          className={`inline-flex items-center gap-[6px] h-[38px] px-[14px] rounded-full text-[14px] font-semibold leading-none cursor-pointer transition-colors ${
+                          className={`inline-flex items-center gap-[6px] h-[34px] sm:h-[38px] px-[12px] sm:px-[14px] rounded-full text-[13px] sm:text-[14px] font-semibold leading-none whitespace-nowrap cursor-pointer transition-colors ${
                             isShareOpen
                               ? 'bg-[#E8F0FE] text-[#174EA6]'
                               : 'bg-[#FFFFFF] text-[#4A5568] hover:bg-[#E8F0FE] hover:text-[#174EA6]'
@@ -708,7 +712,7 @@ export function ReliefColumn({
                           }
                           aria-pressed={isSaved}
                           title={isSaved ? 'Saved in My List' : 'Save to My List'}
-                          className={`h-[38px] px-[14px] rounded-full text-[14px] font-semibold leading-none cursor-pointer transition-colors ${
+                          className={`h-[34px] sm:h-[38px] px-[12px] sm:px-[14px] rounded-full text-[13px] sm:text-[14px] font-semibold leading-none whitespace-nowrap cursor-pointer transition-colors ${
                             isSaved
                               ? 'bg-[#1565D8] text-[#FFFFFF]'
                               : 'bg-[#FFFFFF] text-[#174EA6] hover:bg-[#E8F0FE]'
@@ -719,7 +723,7 @@ export function ReliefColumn({
                       </div>
                     </div>
 
-                    <div className="space-y-[8px] max-w-[68ch] text-[15px] leading-[1.6] text-[#1D2433]">
+                    <div className="space-y-[8px] max-w-[68ch] text-[14px] sm:text-[15px] leading-[1.6] text-[#1D2433]">
                       <div className="flex items-start gap-[8px]">
                         <span className="mt-[4px] text-[#1565D8] shrink-0"><PinIcon /></span>
                         <span>{service.locationText}</span>
@@ -732,7 +736,7 @@ export function ReliefColumn({
                         <div className="pt-[2px]">
                           <a
                             href={formatTelHref(service.phone)}
-                            className="inline-flex items-center gap-[6px] h-[36px] px-[14px] rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-[14px] font-bold leading-none text-[#174EA6] no-underline whitespace-nowrap transition-colors"
+                            className="inline-flex items-center gap-[6px] h-[34px] sm:h-[36px] px-[12px] sm:px-[14px] rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-[13px] sm:text-[14px] font-bold leading-none text-[#174EA6] no-underline whitespace-nowrap transition-colors"
                           >
                             <PhoneIcon />
                             <span>Call {service.phone}</span>
@@ -741,32 +745,32 @@ export function ReliefColumn({
                       )}
                     </div>
 
-                    <div className="space-y-[10px] max-w-[68ch] text-[15px] leading-[1.65] text-[#1D2433]">
+                    <div className="space-y-[8px] sm:space-y-[10px] max-w-[68ch] text-[14px] sm:text-[15px] leading-[1.6] sm:leading-[1.65] text-[#1D2433]">
                       <p>{service.servicesProvidedInline}</p>
                       <p className="text-[#4A5568]">{service.summary}</p>
                     </div>
 
                     <div className="max-w-[68ch] space-y-[6px]">
-                      <h3 className="font-heading text-[15px] font-bold leading-[1.4] text-[#1D2433]">
+                      <h3 className="font-heading text-[14px] sm:text-[15px] font-bold leading-[1.4] text-[#1D2433]">
                         Who can use this service
                       </h3>
-                      <ul className="list-disc ps-[20px] space-y-[4px] text-[15px] leading-[1.65] text-[#4A5568]">
+                      <ul className="list-disc ps-[20px] space-y-[4px] text-[14px] sm:text-[15px] leading-[1.6] sm:leading-[1.65] text-[#4A5568]">
                         {service.eligibility.map((line) => (
                           <li key={line}>{line}</li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="pt-[2px] flex flex-wrap items-center gap-[8px]">
+                    <div className="pt-[2px] flex flex-wrap items-center gap-[6px] sm:gap-[8px]">
                       <span
-                        className={`inline-flex items-center px-[12px] py-[6px] rounded-full text-[13px] font-semibold leading-none ${SCOPE_BADGE[service.jurisdiction].className}`}
+                        className={`inline-flex items-center px-[10px] sm:px-[12px] py-[5px] sm:py-[6px] rounded-full text-[12px] sm:text-[13px] font-semibold leading-none whitespace-nowrap ${SCOPE_BADGE[service.jurisdiction].className}`}
                       >
                         {SCOPE_BADGE[service.jurisdiction].label}
                       </span>
                       {service.accessFeatures.map((feature) => (
                         <span
                           key={feature.label}
-                          className="inline-flex items-center gap-[6px] px-[12px] py-[6px] rounded-full bg-[#FFFFFF] text-[13px] font-medium leading-none text-[#1D2433]"
+                          className="inline-flex items-center gap-[5px] sm:gap-[6px] px-[10px] sm:px-[12px] py-[5px] sm:py-[6px] rounded-full bg-[#FFFFFF] text-[12px] sm:text-[13px] font-medium leading-none text-[#1D2433] whitespace-nowrap"
                         >
                           <span className="text-[#1E8E3E]">
                             <AccessFeatureIcon type={feature.type} />

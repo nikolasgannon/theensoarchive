@@ -319,22 +319,22 @@ export default function EnsoWorkspace() {
           {/* Bright, welcoming Google-style search hero aligned to the same 1080px page rails */}
           <section
             aria-labelledby="relief-heading"
-            className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[36px] sm:pt-[48px] pb-[28px]"
+            className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[24px] sm:pt-[48px] pb-[20px] sm:pb-[28px]"
           >
             <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] text-center">
               <h1
                 id="relief-heading"
-                className="font-heading text-[32px] sm:text-[40px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]"
+                className="font-heading text-[26px] sm:text-[40px] font-extrabold leading-[1.18] sm:leading-[1.15] tracking-[-0.025em] text-[#1D2433]"
               >
                 What do you need help with?
               </h1>
-              <p className="mt-[10px] max-w-[680px] mx-auto text-[16px] leading-[1.6] text-[#4A5568]">
+              <p className="mt-[8px] sm:mt-[10px] max-w-[680px] mx-auto text-[15px] sm:text-[16px] leading-[1.55] sm:leading-[1.6] text-[#4A5568]">
                 Built in response to the 2026–27 El Niño, one of the strongest events on record. Putting as many local resources as possible in one place for floods, drought, heat, storms, and everyday support.
               </p>
 
               <form
                 onSubmit={handleHeroSearchSubmit}
-                className="mt-[24px] w-full bg-[#FFFFFF] rounded-full p-[6px] ps-[22px] flex items-center gap-[8px] shadow-[0_8px_28px_rgba(21,101,216,0.12)] ring-1 ring-[#D7E3F8] focus-within:ring-2 focus-within:ring-[#1565D8] transition-shadow"
+                className="mt-[18px] sm:mt-[24px] w-full bg-[#FFFFFF] rounded-full p-[5px] sm:p-[6px] ps-[16px] sm:ps-[22px] flex items-center gap-[8px] shadow-[0_8px_28px_rgba(21,101,216,0.12)] ring-1 ring-[#D7E3F8] focus-within:ring-2 focus-within:ring-[#1565D8] transition-shadow"
                 role="search"
               >
                 <label htmlFor="relief-search-input" className="sr-only">
@@ -347,7 +347,7 @@ export default function EnsoWorkspace() {
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
                     placeholder="Search food, shelter, grants, water, or support"
-                    className="w-full h-[46px] pe-[38px] bg-transparent border-0 text-[15px] leading-[1.5] text-[#1D2433] placeholder:text-[#5C667A] text-start focus:outline-none"
+                    className="w-full h-[42px] sm:h-[46px] pe-[38px] bg-transparent border-0 text-[14px] sm:text-[15px] leading-[1.5] text-[#1D2433] placeholder:text-[#5C667A] text-start focus:outline-none"
                   />
                   {searchInput && (
                     <button
@@ -367,7 +367,7 @@ export default function EnsoWorkspace() {
                 </div>
                 <button
                   type="submit"
-                  className="h-[46px] px-[26px] bg-[#1565D8] text-[#FFFFFF] rounded-full text-[15px] font-semibold leading-none whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#1152B3] transition-colors"
+                  className="h-[42px] sm:h-[46px] px-[18px] sm:px-[26px] bg-[#1565D8] text-[#FFFFFF] rounded-full text-[14px] sm:text-[15px] font-semibold leading-none whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#1152B3] transition-colors"
                 >
                   Search
                 </button>
@@ -376,7 +376,7 @@ export default function EnsoWorkspace() {
           </section>
 
           {/* Open full-width Relief Finder aligned to the same 1080px rails */}
-          <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pb-[40px]">
+          <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pb-[28px] sm:pb-[40px]">
             <ReliefColumn
               settings={effectiveSettings}
               savedServiceIds={savedServiceIds}
@@ -393,27 +393,27 @@ export default function EnsoWorkspace() {
           {reliefStage === 'categories' && (
             <section
               aria-label="Local weather and El Niño guide"
-              className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pb-[56px]"
+              className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pb-[40px] sm:pb-[56px]"
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-[12px] sm:gap-[16px]">
                 <button
                   type="button"
                   onClick={() => handleSelectNav('weather')}
-                  className="w-full text-start rounded-[24px] bg-[#EEF5FF] hover:bg-[#E2EEFF] p-[22px] sm:p-[24px] flex items-center justify-between gap-[16px] transition-colors cursor-pointer"
+                  className="w-full text-start rounded-[24px] bg-[#EEF5FF] hover:bg-[#E2EEFF] p-[18px] sm:p-[24px] flex items-center justify-between gap-[14px] sm:gap-[16px] transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-[14px] min-w-0">
                     {forecast && (
-                      <span className="w-[46px] h-[46px] rounded-[14px] bg-[#FFFFFF] flex items-center justify-center shrink-0">
+                      <span className="w-[44px] h-[44px] sm:w-[46px] sm:h-[46px] rounded-[14px] bg-[#FFFFFF] flex items-center justify-center shrink-0">
                         <WeatherGlyph kind={forecast.current.iconKind} size={26} />
                       </span>
                     )}
                     <div className="space-y-[4px] min-w-0">
-                      <span className="block font-heading text-[18px] font-bold leading-[1.3] text-[#174EA6]">
+                      <span className="block font-heading text-[16px] sm:text-[18px] font-bold leading-[1.3] text-[#174EA6]">
                         {forecast
                           ? `${forecast.current.tempC}°C, ${forecast.current.condition}`
                           : 'Local weather'}
                       </span>
-                      <p className="text-[15px] leading-[1.55] text-[#334155]">
+                      <p className="text-[14px] sm:text-[15px] leading-[1.55] text-[#334155]">
                         {forecast
                           ? `See the 7-day forecast and alerts for ${forecast.locationLabel}`
                           : 'Check your 7-day local forecast and weather alerts'}
@@ -431,13 +431,13 @@ export default function EnsoWorkspace() {
                 <button
                   type="button"
                   onClick={() => handleSelectNav('enso-guide')}
-                  className="w-full text-start rounded-[24px] bg-[#FFF1E5] hover:bg-[#FFE5D0] p-[22px] sm:p-[24px] flex items-center justify-between gap-[16px] transition-colors cursor-pointer"
+                  className="w-full text-start rounded-[24px] bg-[#FFF1E5] hover:bg-[#FFE5D0] p-[18px] sm:p-[24px] flex items-center justify-between gap-[14px] sm:gap-[16px] transition-colors cursor-pointer"
                 >
                   <div className="space-y-[4px] min-w-0">
-                    <span className="block font-heading text-[18px] font-bold leading-[1.3] text-[#9A3C00]">
+                    <span className="block font-heading text-[16px] sm:text-[18px] font-bold leading-[1.3] text-[#9A3C00]">
                       Understand El Niño and La Niña
                     </span>
-                    <p className="text-[15px] leading-[1.55] text-[#4A3B32]">
+                    <p className="text-[14px] sm:text-[15px] leading-[1.55] text-[#4A3B32]">
                       See how the 2026–27 El Niño affects local floods, heat, and drought
                     </p>
                   </div>

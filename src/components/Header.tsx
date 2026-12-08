@@ -39,7 +39,7 @@ export function Header({
 
   return (
     <div className="w-full sticky top-0 z-30 bg-[#FFFFFF]/95 backdrop-blur-md shadow-[0_1px_12px_rgba(21,101,216,0.06)]">
-      <header className="max-w-[1080px] mx-auto min-h-[68px] px-[16px] sm:px-[24px] py-[10px] flex items-center justify-between gap-[8px] sm:gap-[16px]">
+      <header className="max-w-[1080px] mx-auto min-h-[58px] sm:min-h-[68px] px-[16px] sm:px-[24px] py-[8px] sm:py-[10px] flex items-center justify-between gap-[8px] sm:gap-[16px]">
         <div className="flex items-center gap-[16px] lg:gap-[32px] min-w-0">
           <button
             type="button"
@@ -102,7 +102,7 @@ export function Header({
 
       <nav
         aria-label="Mobile navigation"
-        className="flex md:hidden items-center gap-[8px] px-[16px] pb-[10px] overflow-x-auto"
+        className="flex md:hidden items-center gap-[6px] px-[16px] pb-[8px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {navItems.map((item) => {
           const isActive = activeNav === item.id;
@@ -112,7 +112,7 @@ export function Header({
               type="button"
               onClick={() => onSelectNav(item.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`inline-flex items-center h-[34px] px-[14px] rounded-full text-[14px] leading-none whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+              className={`inline-flex items-center h-[32px] px-[12px] rounded-full text-[13px] leading-none whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                 isActive
                   ? 'bg-[#E8F0FE] text-[#174EA6] font-semibold'
                   : 'bg-[#F1F5FB] text-[#4A5568] font-medium'
@@ -128,17 +128,17 @@ export function Header({
         <div
           role="region"
           aria-label="Official emergency numbers"
-          className="w-full bg-transparent pt-[2px] pb-[10px] sm:pb-[12px]"
+          className="w-full bg-transparent pt-[2px] pb-[8px] sm:pb-[12px]"
         >
           <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="w-max sm:w-full mx-auto flex flex-nowrap sm:flex-wrap items-center justify-center gap-[8px] sm:gap-[10px]">
+            <div className="w-max sm:w-full mx-auto flex flex-nowrap sm:flex-wrap items-center justify-center gap-[6px] sm:gap-[10px]">
               {emergencyContacts.map((contact, idx) => {
                 const digitsOnly = contact.number.replace(/[^0-9+]/g, '');
                 const isDialable = digitsOnly.length >= 3;
                 const isPrimary = idx === 0;
                 const pillClasses = isPrimary
-                  ? 'inline-flex items-center gap-[8px] px-[14px] sm:px-[16px] py-[7px] sm:py-[8px] rounded-full bg-[#FFF2F0] hover:bg-[#FFE3DF] text-[13px] sm:text-[14px] leading-none whitespace-nowrap shrink-0 transition-colors'
-                  : 'inline-flex items-center gap-[8px] px-[14px] sm:px-[16px] py-[7px] sm:py-[8px] rounded-full bg-[#F4F7FC] hover:bg-[#E8F0FE] text-[13px] sm:text-[14px] leading-none whitespace-nowrap shrink-0 transition-colors';
+                  ? 'inline-flex items-center gap-[6px] sm:gap-[8px] px-[12px] sm:px-[16px] py-[6px] sm:py-[8px] rounded-full bg-[#FFF2F0] hover:bg-[#FFE3DF] text-[12px] sm:text-[14px] leading-none whitespace-nowrap shrink-0 transition-colors'
+                  : 'inline-flex items-center gap-[6px] sm:gap-[8px] px-[12px] sm:px-[16px] py-[6px] sm:py-[8px] rounded-full bg-[#F4F7FC] hover:bg-[#E8F0FE] text-[12px] sm:text-[14px] leading-none whitespace-nowrap shrink-0 transition-colors';
 
                 if (isDialable) {
                   return (

@@ -299,13 +299,13 @@ export function WeatherView({
 
   return (
     <div className="w-full text-start">
-      <section className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[36px] sm:pt-[48px] pb-[20px]">
-        <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-[16px]">
-          <div className="space-y-[10px]">
-            <h1 className="font-heading text-[32px] sm:text-[40px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]">
+      <section className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[24px] sm:pt-[48px] pb-[16px] sm:pb-[20px]">
+        <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-[12px] sm:gap-[16px]">
+          <div className="space-y-[8px] sm:space-y-[10px]">
+            <h1 className="font-heading text-[26px] sm:text-[40px] font-extrabold leading-[1.18] sm:leading-[1.15] tracking-[-0.025em] text-[#1D2433]">
               {hasSpecificCountry ? `Weather for ${locationLabel}` : 'Local weather'}
             </h1>
-            <p className="text-[16px] leading-[1.6] text-[#4A5568]">
+            <p className="text-[15px] sm:text-[16px] leading-[1.55] sm:leading-[1.6] text-[#4A5568]">
               {hasSpecificCountry
                 ? `Today's weather, 7-day forecast, and local alerts for ${locationLabel}.`
                 : 'Local 7-day forecasts, alerts, and official weather updates.'}
@@ -314,7 +314,7 @@ export function WeatherView({
 
           {mainImpact && (
             <span
-              className={`inline-flex items-center h-[40px] px-[18px] rounded-full text-[14px] font-semibold whitespace-nowrap shrink-0 self-start sm:self-center ${
+              className={`inline-flex items-center h-[34px] sm:h-[40px] px-[14px] sm:px-[18px] rounded-full text-[13px] sm:text-[14px] font-semibold whitespace-nowrap shrink-0 self-start sm:self-center ${
                 mainImpact.tone === 'warm'
                   ? 'bg-[#FFF1E5] text-[#9A3C00]'
                   : mainImpact.tone === 'cool'
@@ -328,7 +328,7 @@ export function WeatherView({
         </div>
       </section>
 
-      <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pt-[8px] pb-[56px] space-y-[40px]">
+      <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pt-[4px] sm:pt-[8px] pb-[40px] sm:pb-[56px] space-y-[28px] sm:space-y-[40px]">
         {/* Local 7-day forecast section */}
         <section aria-label="Local 7-day forecast" className="space-y-[18px]">
 
@@ -357,17 +357,17 @@ export function WeatherView({
           ) : forecast ? (
             <div className="space-y-[16px]">
               {/* Right now card */}
-              <div className="rounded-[24px] bg-[#F4F8FF] p-[24px] sm:p-[28px] flex flex-col md:flex-row md:items-center justify-between gap-[20px]">
-                <div className="flex items-center gap-[18px]">
-                  <span className="w-[64px] h-[64px] rounded-[20px] bg-[#FFFFFF] flex items-center justify-center shrink-0 shadow-[0_2px_10px_rgba(21,101,216,0.08)]">
-                    <WeatherGlyph kind={forecast.current.iconKind} size={36} />
+              <div className="rounded-[24px] bg-[#F4F8FF] p-[18px] sm:p-[28px] flex flex-col md:flex-row md:items-center justify-between gap-[16px] sm:gap-[20px]">
+                <div className="flex items-center gap-[14px] sm:gap-[18px]">
+                  <span className="w-[54px] h-[54px] sm:w-[64px] sm:h-[64px] rounded-[18px] sm:rounded-[20px] bg-[#FFFFFF] flex items-center justify-center shrink-0 shadow-[0_2px_10px_rgba(21,101,216,0.08)]">
+                    <WeatherGlyph kind={forecast.current.iconKind} size={32} />
                   </span>
                   <div className="space-y-[4px]">
-                    <div className="flex items-baseline gap-[12px]">
-                      <span className="font-heading text-[38px] sm:text-[44px] font-extrabold leading-none text-[#1D2433] tabular-nums">
+                    <div className="flex items-baseline gap-[10px] sm:gap-[12px]">
+                      <span className="font-heading text-[34px] sm:text-[44px] font-extrabold leading-none text-[#1D2433] tabular-nums">
                         {forecast.current.tempC}°C
                       </span>
-                      <span className="font-heading text-[18px] sm:text-[20px] font-bold text-[#174EA6]">
+                      <span className="font-heading text-[16px] sm:text-[20px] font-bold text-[#174EA6]">
                         {forecast.current.condition}
                       </span>
                     </div>
@@ -497,11 +497,11 @@ export function WeatherView({
             <div>
               <h2
                 id="updates-heading"
-                className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
+                className="font-heading text-[19px] sm:text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
               >
                 News and alerts
               </h2>
-              <p className="mt-[4px] text-[15px] leading-[1.55] text-[#4A5568]">
+              <p className="mt-[4px] text-[14px] sm:text-[15px] leading-[1.55] text-[#4A5568]">
                 {updatesLoading && updates.length > 0 && hasSpecificCountry
                   ? `Updating alerts and news for ${locationLabel}…`
                   : hasSpecificCountry
@@ -510,7 +510,11 @@ export function WeatherView({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-[8px]" role="group" aria-label="Filter weather updates">
+            <div
+              className="flex flex-nowrap sm:flex-wrap items-center gap-[6px] sm:gap-[8px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              role="group"
+              aria-label="Filter weather updates"
+            >
               {(
                 [
                   { id: 'all', label: 'All' },
@@ -528,7 +532,7 @@ export function WeatherView({
                       setShowAllUpdates(false);
                     }}
                     aria-pressed={isSelected}
-                    className={`h-[38px] px-[16px] rounded-full text-[14px] font-semibold leading-none cursor-pointer transition-colors ${
+                    className={`h-[34px] sm:h-[38px] px-[14px] sm:px-[16px] rounded-full text-[13px] sm:text-[14px] font-semibold leading-none whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                       isSelected
                         ? 'bg-[#1565D8] text-[#FFFFFF]'
                         : 'bg-[#F1F5FB] text-[#4A5568] hover:bg-[#E8F0FE] hover:text-[#174EA6]'
@@ -566,15 +570,15 @@ export function WeatherView({
                     key={`${item.id}-${idx}`}
                     type="button"
                     onClick={() => onSelectUpdate(readableItem)}
-                    className="group scroll-row w-full text-start p-[18px] sm:p-[22px] rounded-[22px] bg-[#F7FAFF] hover:bg-[#EEF4FF] transition-colors duration-150 flex items-center gap-[16px] sm:gap-[20px] cursor-pointer"
+                    className="group scroll-row w-full text-start p-[16px] sm:p-[22px] rounded-[22px] bg-[#F7FAFF] hover:bg-[#EEF4FF] transition-colors duration-150 flex items-center gap-[14px] sm:gap-[20px] cursor-pointer"
                   >
                     <UpdateKindIcon kind={kind} />
 
                     <div className="flex-1 min-w-0 space-y-[4px]">
-                      <span className="block max-w-[720px] font-heading text-[18px] font-bold leading-[1.3] text-[#1D2433] group-hover:text-[#174EA6] transition-colors">
+                      <span className="block max-w-[720px] font-heading text-[16px] sm:text-[18px] font-bold leading-[1.3] text-[#1D2433] group-hover:text-[#174EA6] transition-colors">
                         {cleanTitle}
                       </span>
-                      <p className="max-w-[720px] text-[15px] leading-[1.6] text-[#4A5568] line-clamp-2">
+                      <p className="max-w-[720px] text-[14px] sm:text-[15px] leading-[1.55] sm:leading-[1.6] text-[#4A5568] line-clamp-2">
                         {cleanSummary}
                       </p>
                       <div className="pt-[4px] flex flex-wrap items-center gap-x-[12px] gap-y-[6px] text-[13px] font-medium text-[#5C667A]">
