@@ -88,7 +88,7 @@ export function MyListDrawer({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-[24px] space-y-[12px]">
+        <div className="flex-1 fast-scroll p-[24px] space-y-[12px]">
           <p className="text-[14px] font-normal leading-[1.5] text-[#4B5056]">
             Saved services are stored privately on this device with no account or sign-in required.
           </p>
@@ -122,7 +122,7 @@ export function MyListDrawer({
                 {savedServices.map((service) => (
                   <article
                     key={service.id}
-                    className="bg-[#FFFFFF] border border-[#DFE2E6] rounded-[12px] p-[24px] space-y-[12px]"
+                    className="scroll-item bg-[#FFFFFF] border border-[#DFE2E6] rounded-[12px] p-[24px] space-y-[12px]"
                   >
                     <div className="flex items-start justify-between gap-[12px]">
                       <a

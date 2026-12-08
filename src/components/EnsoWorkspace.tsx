@@ -1,21 +1,22 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AboutView } from './components/AboutView';
-import { EducationAndUpdatesColumn } from './components/EducationAndUpdatesColumn';
-import { Header, type ActiveNavSection } from './components/Header';
-import { MyListDrawer } from './components/MyListDrawer';
-import { ReaderDrawer, type ReaderContent } from './components/ReaderDrawer';
-import { ReliefColumn } from './components/ReliefColumn';
-import { SetupModal } from './components/SetupModal';
-import { ENSO_TOPICS } from './data/ensoGuide';
-import { RELIEF_SERVICES } from './data/services';
-import type { EnsoTopic, UpdateItem, UserSettings } from './types';
-import { getLanguageLocale } from './utils/locale';
+import { findBaselineServiceById } from '../data/baseline';
+import { ENSO_TOPICS } from '../data/ensoGuide';
+import { RELIEF_SERVICES } from '../data/services';
+import type { EnsoTopic, UpdateItem, UserSettings } from '../types';
+import { getLanguageLocale } from '../utils/locale';
 import {
   loadSavedServiceIds,
   loadUserSettings,
   saveServiceIds,
   saveUserSettings,
-} from './utils/storage';
+} from '../utils/storage';
+import { AboutView } from './AboutView';
+import { EducationAndUpdatesColumn } from './EducationAndUpdatesColumn';
+import { Header, type ActiveNavSection } from './Header';
+import { MyListDrawer } from './MyListDrawer';
+import { ReaderDrawer, type ReaderContent } from './ReaderDrawer';
+import { ReliefColumn } from './ReliefColumn';
+import { SetupModal } from './SetupModal';
 
 const DEFAULT_SETTINGS: UserSettings = {
   country: 'Global',
@@ -23,11 +24,10 @@ const DEFAULT_SETTINGS: UserSettings = {
   language: 'English',
 };
 
-export default function App() {
+export default function EnsoWorkspace() {
   const [settings, setSettings] = useState<UserSettings | null>(() => {
     const existing = loadUserSettings();
     if (existing) return existing;
-    // Allow automated verification via ?autostart=1 to start directly on the main view
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       if (params.get('autostart') === '1') {
@@ -84,9 +84,29 @@ export default function App() {
 
   const savedServices = useMemo(() => {
     return savedServiceIds
-      .map((id) => RELIEF_SERVICES.find((service) => service.id === id))
+      .map(
+        (id) =>
+          RELIEF_SERVICES.find((service) => service.id === id) ?? findBaselineServiceById(id),
+      )
       .filter((s): s is NonNullable<typeof s> => Boolean(s));
   }, [savedServiceIds]);
+
+  const orderedUpdates = useMemo(() => {
+    const country = effectiveSettings.country;
+    if (!country || country === 'Global' || updates.length === 0) return updates;
+    const needle = country.toLowerCase();
+    const matching: UpdateItem[] = [];
+    const rest: UpdateItem[] = [];
+    for (const item of updates) {
+      const text = `${item.title} ${item.summary}`.toLowerCase();
+      if (text.includes(needle)) {
+        matching.push(item);
+      } else {
+        rest.push(item);
+      }
+    }
+    return matching.length > 0 ? [...matching, ...rest] : updates;
+  }, [updates, effectiveSettings.country]);
 
   function handleSaveSettings(nextSettings: UserSettings) {
     setSettings(nextSettings);
@@ -117,7 +137,7 @@ export default function App() {
     saveServiceIds([]);
   }
 
-  function handleHeroSearchSubmit(event: React.FormEvent) {
+  function handleHeroSearchSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = searchInput.trim();
     setSubmittedSearch(trimmed);
@@ -181,12 +201,11 @@ export default function App() {
       </div>
 
       {activeNav === 'about' ? (
-        <div className="flex-1 min-h-0 lg:overflow-y-auto">
+        <div className="flex-1 min-h-0 fast-scroll">
           <AboutView onReturnToRelief={() => setActiveNav('relief')} />
         </div>
       ) : (
         <>
-          {/* Full-width Forest Floor green (#113619) hero band with crisp white heading, rounded white search bar, and warm terracotta Search button */}
           <section
             aria-labelledby="relief-heading"
             className="shrink-0 w-full bg-[#113619] py-[20px] xl:py-[24px] px-[16px] lg:px-[32px]"
@@ -256,7 +275,7 @@ export default function App() {
 
             <div className="min-w-0 min-h-0 lg:h-full bg-[#F4F5F7] border-t border-[#DFE2E6] lg:border-t-0 flex flex-col">
               <EducationAndUpdatesColumn
-                updates={updates}
+                updates={orderedUpdates}
                 updatesLoading={updatesLoading}
                 onSelectTopic={handleSelectTopic}
                 onSelectUpdate={handleSelectUpdate}

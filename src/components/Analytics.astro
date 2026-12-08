@@ -1,0 +1,68 @@
+---
+import { PRODUCTION_HOST } from '../utils/analytics';
+
+const isProd = import.meta.env.PROD;
+const ga4Id = (import.meta.env.PUBLIC_GA4_ID || '').trim();
+const clarityId = (import.meta.env.PUBLIC_CLARITY_ID || '').trim();
+const umamiUrl = (import.meta.env.PUBLIC_UMAMI_URL || '').trim();
+const umamiWebsiteId = (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID || '').trim();
+const bingSiteAuth = (import.meta.env.PUBLIC_BING_SITE_AUTH || '').trim();
+---
+
+{bingSiteAuth && <meta name="msvalidate.01" content={bingSiteAuth} />}
+
+{isProd && (ga4Id || clarityId || (umamiUrl && umamiWebsiteId)) && (
+  <script
+    is:inline
+    define:vars={{
+      productionHost: PRODUCTION_HOST,
+      ga4Id,
+      clarityId,
+      umamiUrl,
+      umamiWebsiteId,
+    }}
+  >
+    (function initEnsoAnalytics() {
+      const host = window.location.hostname.toLowerCase();
+      const isLiveHost = host === productionHost || host.endsWith('.' + productionHost);
+      if (!isLiveHost) return;
+
+      if (ga4Id) {
+        const gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+        document.head.appendChild(gaScript);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function gtag() {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', ga4Id, { anonymize_ip: true });
+      }
+
+      if (clarityId) {
+        (function (c, l, a, r, i) {
+          c[a] =
+            c[a] ||
+            function () {
+              (c[a].q = c[a].q || []).push(arguments);
+            };
+          const t = l.createElement(r);
+          t.async = true;
+          t.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(i);
+          const y = l.getElementsByTagName(r)[0];
+          if (y && y.parentNode) y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', clarityId);
+      }
+
+      if (umamiUrl && umamiWebsiteId) {
+        const umamiScript = document.createElement('script');
+        umamiScript.defer = true;
+        umamiScript.src = umamiUrl;
+        umamiScript.setAttribute('data-website-id', umamiWebsiteId);
+        document.head.appendChild(umamiScript);
+      }
+    })();
+  </script>
+)}

@@ -1,41 +1,34 @@
 # The ENSO Archive (`ensoarchive.info`)
 
-Global severe weather relief directory and El Nino–Southern Oscillation (ENSO) resource hub built for the Gannon X Firouzi collaboration.
+Global severe weather relief directory, official emergency contacts, and practical ENSO climate guidance built in Astro 7 with React 19 islands, Tailwind CSS 4, and Vercel serverless API routes.
 
-- GitHub board (Project #35) https://github.com/users/nikolasgannon/projects/35
-- Collaboration board (Project #28) https://github.com/users/nikolasgannon/projects/28
+## Architecture
 
-## Structure
+- **Framework** Astro 7 (`output: 'static'` with `@astrojs/vercel` adapter so pages serve statically from the edge while API routes run serverless on demand)
+- **Interactive island** `src/pages/index.astro` mounts `src/components/EnsoWorkspace.tsx` (`client:load`) inside `src/layouts/BaseLayout.astro`
+- **Typography** Self-hosted variable fonts via `@fontsource-variable/sora` (headings) and `@fontsource-variable/public-sans` (body and UI), with native system multilingual fallbacks and dynamic `lang` and `dir` RTL support
+- **Trackers** `src/components/Analytics.astro` supports optional GA4, Clarity, Umami, and Bing site verification via `PUBLIC_*` env vars, strictly gated to production builds served on `ensoarchive.info`
+- **Live hourly API routes**
+  - `src/pages/api/updates.ts` (`/api/updates`) merges vetted RSS feeds and live weather alerts with 1-hour edge caching (`s-maxage=3600`)
+  - `src/pages/api/live-alerts.json.ts` (`/api/live-alerts.json`) pulls GDACS RSS, NASA EONET v3, and ReliefWeb Disasters RSS in parallel with automatic fallback to bundled snapshots in `src/data/sources/`
 
-```text
-ensoarchive-info/
-├── index.html          Entry HTML shell and favicons
-├── public/             Static favicon assets
-├── server/
-│   └── index.ts        Express server + /api/updates vetted RSS feed endpoint
-├── src/
-│   ├── App.tsx         Main app layout and navigation state
-│   ├── main.tsx        Entry point + analytics bootstrap
-│   ├── index.css       Tailwind CSS v4 entry and typography tokens
-│   ├── types.ts        Shared TypeScript types
-│   ├── components/     UI components, drawers, and setup modal
-│   ├── data/           Countries, languages, categories, ENSO guide, and relief services
-│   └── utils/          Routing, locale, RSS parser, storage, travel, analytics, and tests
-├── AGENTS.md           AI agent instructions and project rules
-└── .env.example        Runtime and analytics tracker configuration template
-```
+## Folder layout
+
+- `src/layouts/BaseLayout.astro` Document shell, SEO metadata, self-hosted fonts, global styles, and analytics
+- `src/pages/` Astro pages and serverless API routes
+- `src/components/` Astro and React UI components
+- `src/data/` Typed country, service, category, language, and ENSO guide data modules
+- `src/data/sources/` Canonical external JSON snapshots (see `src/data/sources/README.md`)
+- `src/styles/global.css` Tailwind CSS 4 theme tokens and fast-scroll utilities
+- `src/utils/` Pure utility modules and `node:test` unit test suites
+- `scripts/refresh-sources.py` Local script to re-fetch and live-verify all external data snapshots
 
 ## Commands
 
 ```bash
-npm install      # Install dependencies
-npm run dev      # Start local dev server (Express + Vite middleware on port 3000)
-npm run check    # TypeScript type-check (tsc --noEmit)
-npm test         # Run unit tests (src/utils/*.test.ts)
-npm run build    # Build production frontend bundle to dist/
-npm start        # Run production server from dist/
+npm run dev              # Local Astro dev server on http://localhost:4321
+npm run check            # astro check + TypeScript check
+npm test                 # Unit tests across src/utils/*.test.ts
+npm run build            # Production Astro + Vercel build
+npm run refresh-sources  # Re-fetch and live-verify src/data/sources/*.json
 ```
-
-## Analytics trackers
-
-Copy `.env.example` to `.env` (or configure your hosting environment variables) and add any tracking IDs you want active on the live `ensoarchive.info` domain (`VITE_GA4_ID`, `VITE_CLARITY_ID`, `VITE_UMAMI_URL`, `VITE_UMAMI_WEBSITE_ID`, `VITE_BING_SITE_AUTH`). Trackers are automatically disabled on `localhost` and preview deployments.

@@ -1,21 +1,10 @@
 {
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*", "astro.config.mjs"],
+  "exclude": ["dist", ".vercel", "node_modules"],
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "ESNext",
-    "types": ["vite/client", "node"],
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "skipLibCheck": true,
-    "moduleResolution": "bundler",
-    "isolatedModules": true,
-    "moduleDetection": "force",
     "jsx": "react-jsx",
-    "paths": {
-      "@/*": ["./src/*"]
-    },
-    "allowImportingTsExtensions": true,
-    "noEmit": true,
-    "strict": false
-  },
-  "include": ["src", "server", "vite.config.ts"],
-  "exclude": ["dist", "node_modules"]
+    "jsxImportSource": "react",
+    "resolveJsonModule": true
+  }
 }

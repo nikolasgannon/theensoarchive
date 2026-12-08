@@ -1,0 +1,782 @@
+[
+  {
+    "id": "EONET_26868",
+    "title": "Tropical Cyclone Xavier",
+    "categories": [
+      "Severe Storms"
+    ],
+    "date": "2026-12-05T00:00:00Z",
+    "coordinates": [
+      169,
+      -11
+    ],
+    "sourceUrl": "https://www.metoc.navy.mil/jtwc/products/sh0627.tcw"
+  },
+  {
+    "id": "EONET_26869",
+    "title": "Tropical Cyclone Bertrand",
+    "categories": [
+      "Severe Storms"
+    ],
+    "date": "2026-12-07T18:00:00Z",
+    "coordinates": [
+      82.8,
+      -5.5
+    ],
+    "sourceUrl": "https://www.metoc.navy.mil/jtwc/products/sh0527.tcw"
+  },
+  {
+    "id": "EONET_26866",
+    "title": "Prescribed Fire CON Rock Creek 01 RX, Escambia, Alabama",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-12-02T08:15:00Z",
+    "coordinates": [
+      -86.753737,
+      31.0263
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-ALALF-000541"
+  },
+  {
+    "id": "EONET_26865",
+    "title": "Prescribed Fire Ruby Springs RX, Harney, Oregon",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-12-01T10:16:00Z",
+    "coordinates": [
+      -118.710841,
+      42.936235
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-ORBUD-002761"
+  },
+  {
+    "id": "EONET_26867",
+    "title": "Prescribed Fire BRR FY27 Bermuda Triangle RX, Brazoria, Texas",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-12-01T08:58:00Z",
+    "coordinates": [
+      -95.249783,
+      29.156017
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-TXBRR-000438"
+  },
+  {
+    "id": "EONET_26791",
+    "title": "Wildfire Dugger, Cleburne, Alabama",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-25T10:43:00Z",
+    "coordinates": [
+      -85.567703,
+      33.877067
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-ALALF-000537"
+  },
+  {
+    "id": "EONET_26792",
+    "title": "Wildfire Bagley, Lafayette, Mississippi",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-24T10:44:00Z",
+    "coordinates": [
+      -89.405333,
+      34.478889
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000751"
+  },
+  {
+    "id": "EONET_26793",
+    "title": "Prescribed Fire rx-Scuppernong South, Waukesha, Wisconsin",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-24T08:15:00Z",
+    "coordinates": [
+      -88.5082286,
+      42.8927838
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-WIWIS-RX3541"
+  },
+  {
+    "id": "EONET_26661",
+    "title": "Wildfire Little Ridge, Highland, Virginia",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-21T23:15:00Z",
+    "coordinates": [
+      -79.791367,
+      38.313617
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-VAVAF-260139"
+  },
+  {
+    "id": "EONET_26662",
+    "title": "Wildfire White Oak Flat, Alleghany, Virginia",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-20T13:16:00Z",
+    "coordinates": [
+      -79.862117,
+      37.8422
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-VAVAF-260136"
+  },
+  {
+    "id": "EONET_26568",
+    "title": "Wildfire Greene - Caney Creek Lane, Greene, Tennessee",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-18T14:11:00Z",
+    "coordinates": [
+      -82.7985,
+      36.36301667
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-TNTNS-261114"
+  },
+  {
+    "id": "EONET_26569",
+    "title": "Prescribed Fire 2027 TXTMR HFR RX, Matagorda, Texas",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-18T09:44:00Z",
+    "coordinates": [
+      -95.80795,
+      28.762433
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-TXHGR-000422"
+  },
+  {
+    "id": "EONET_26571",
+    "title": "Prescribed Fire OAK Compartment 29 RX, Bibb, Alabama",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-18T09:18:00Z",
+    "coordinates": [
+      -87.347136,
+      32.945935
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-ALALF-000534"
+  },
+  {
+    "id": "EONET_26572",
+    "title": "Prescribed Fire rx-Lapham Good Oak 2026, Waukesha, Wisconsin",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-18T08:47:00Z",
+    "coordinates": [
+      -88.3992015,
+      43.0403647
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-WIWIS-RX3524"
+  },
+  {
+    "id": "EONET_26573",
+    "title": "Prescribed Fire STEELY MILL RX, El Dorado, California",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-16T11:32:00Z",
+    "coordinates": [
+      -120.50025,
+      38.619383
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-CAENF-035548"
+  },
+  {
+    "id": "EONET_26665",
+    "title": "Prescribed Fire RX D7 Second Skinny Landings, Mineral, Montana",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-16T09:41:00Z",
+    "coordinates": [
+      -114.752017,
+      47.122717
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-MTLNF-260581"
+  },
+  {
+    "id": "EONET_26575",
+    "title": "Prescribed Fire Elk/Clark Piles RX, Coconino, Arizona",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-16T09:06:00Z",
+    "coordinates": [
+      -111.578139,
+      35.050444
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001646"
+  },
+  {
+    "id": "EONET_26465",
+    "title": "Wildfire Range 47, Forrest, Mississippi",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-13T15:18:00Z",
+    "coordinates": [
+      -89.159329,
+      31.099822
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000723"
+  },
+  {
+    "id": "EONET_26464",
+    "title": "Wildfire 201W, Perry, Mississippi",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-13T13:31:00Z",
+    "coordinates": [
+      -89.079783,
+      31.119783
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000720"
+  },
+  {
+    "id": "EONET_26469",
+    "title": "Prescribed Fire rx-Northern Scuppernong, Waukesha, Wisconsin",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-13T10:30:00Z",
+    "coordinates": [
+      -88.4829256,
+      42.9241779
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-WIWIS-RX3504"
+  },
+  {
+    "id": "EONET_26467",
+    "title": "Prescribed Fire 3R RX - KRUMM MP, Stevens, Washington",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-12T11:59:00Z",
+    "coordinates": [
+      -117.533129,
+      48.402056
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-WACOF-002229"
+  },
+  {
+    "id": "EONET_26468",
+    "title": "Prescribed Fire Holly Springs 119-1 &amp; 84-2 RX, Lafayette, Mississippi",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-12T09:20:00Z",
+    "coordinates": [
+      -89.421184,
+      34.49329
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000714"
+  },
+  {
+    "id": "EONET_26331",
+    "title": "Wildfire Red Hill, Perry, Mississippi",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-12T00:22:00Z",
+    "coordinates": [
+      -89.063853,
+      31.130069
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000713"
+  },
+  {
+    "id": "EONET_26332",
+    "title": "Prescribed Fire Bienville CPT 29 Sub 2 RX, Scott, Mississippi",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-11T09:57:00Z",
+    "coordinates": [
+      -89.5974,
+      32.425
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000709"
+  },
+  {
+    "id": "EONET_26576",
+    "title": "Prescribed Fire TSK Compartment 6 RX, Macon, Alabama",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-11T08:18:00Z",
+    "coordinates": [
+      -85.653222,
+      32.446972
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-ALALF-000525"
+  },
+  {
+    "id": "EONET_26577",
+    "title": "Prescribed Fire Strawberry RX, Wasatch, Utah",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-10T17:06:00Z",
+    "coordinates": [
+      -111.2668,
+      40.31
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-UTUWF-200865"
+  },
+  {
+    "id": "EONET_26333",
+    "title": "Prescribed Fire Compartment 170 RX, Greene, Georgia",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-09T16:30:00Z",
+    "coordinates": [
+      -83.259363,
+      33.747313
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-GACHF-260217"
+  },
+  {
+    "id": "EONET_26663",
+    "title": "Prescribed Fire 3R RX - ROCKY MP, Stevens, Washington",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-09T11:50:00Z",
+    "coordinates": [
+      -117.618779,
+      48.387611
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-WACOF-002230"
+  },
+  {
+    "id": "EONET_26258",
+    "title": "Wildfire FOOT CREEK, Johnson, Wyoming",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-05T16:11:00Z",
+    "coordinates": [
+      -106.93255,
+      44.318717
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-WYBHF-000401"
+  },
+  {
+    "id": "EONET_26260",
+    "title": "Prescribed Fire Cold Springs RX, Wasatch, Utah",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-03T10:48:00Z",
+    "coordinates": [
+      -110.943493,
+      40.511329
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-UTUWF-200860"
+  },
+  {
+    "id": "EONET_26057",
+    "title": "Wildfire Wild River, Coos, New Hampshire",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-11-02T07:58:00Z",
+    "coordinates": [
+      -71.031283,
+      44.330583
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-NHWMF-000182"
+  },
+  {
+    "id": "EONET_25984",
+    "title": "Prescribed Fire Dry Lake Hills Piles RX, Coconino, Arizona",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-30T10:13:00Z",
+    "coordinates": [
+      -111.616667,
+      35.266667
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001612"
+  },
+  {
+    "id": "EONET_25986",
+    "title": "Prescribed Fire McCarty Piles RX, Coconino, Arizona",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-29T12:16:00Z",
+    "coordinates": [
+      -111.262694,
+      34.513944
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001609"
+  },
+  {
+    "id": "EONET_25985",
+    "title": "Prescribed Fire Freidland-Chimney Piles RX, Coconino, Arizona",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-29T11:37:00Z",
+    "coordinates": [
+      -111.666667,
+      35.283333
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001608"
+  },
+  {
+    "id": "EONET_26056",
+    "title": "Prescribed Fire TON RX - BAILEY LOST HP, Okanogan, Washington",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-29T11:08:00Z",
+    "coordinates": [
+      -119.055205,
+      48.532726
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-WACOF-002153"
+  },
+  {
+    "id": "EONET_25827",
+    "title": "Wildfire South Tank Trail, Perry, Mississippi",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-28T18:02:00Z",
+    "coordinates": [
+      -89.097783,
+      31.085833
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000680"
+  },
+  {
+    "id": "EONET_26259",
+    "title": "Prescribed Fire 3R RX - DRUMMOND MP, Stevens, Washington",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-28T11:42:00Z",
+    "coordinates": [
+      -117.533129,
+      48.402056
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-WACOF-002228"
+  },
+  {
+    "id": "EONET_25829",
+    "title": "Prescribed Fire Walker Hill 3 Piles RX, Coconino, Arizona",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-28T11:22:00Z",
+    "coordinates": [
+      -111.835978,
+      35.259781
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001563"
+  },
+  {
+    "id": "EONET_25830",
+    "title": "Prescribed Fire Brie Slash Piles RX, Coconino, Arizona",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-28T11:21:00Z",
+    "coordinates": [
+      -111.315915,
+      34.545833
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001597"
+  },
+  {
+    "id": "EONET_25828",
+    "title": "Prescribed Fire Newman 3 Piles RX, Coconino, Arizona",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-28T10:09:00Z",
+    "coordinates": [
+      -111.639444,
+      35.017139
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001600"
+  },
+  {
+    "id": "EONET_26334",
+    "title": "Prescribed Fire REP RX - WALKER HP, Ferry, Washington",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-26T11:39:00Z",
+    "coordinates": [
+      -118.561685,
+      48.675381
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-WACOF-001045"
+  },
+  {
+    "id": "EONET_25769",
+    "title": "Wildfire Range  47B, Forrest, Mississippi",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-24T17:10:00Z",
+    "coordinates": [
+      -89.161,
+      31.099
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000672"
+  },
+  {
+    "id": "EONET_25590",
+    "title": "Wildfire BEE HAVEN (2) (24-06), Hamilton, Florida",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-22T21:45:00Z",
+    "coordinates": [
+      -82.8577778,
+      30.4952778
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-FLFLS-260601105"
+  },
+  {
+    "id": "EONET_25768",
+    "title": "Prescribed Fire Frog Tank 2 Piles RX, Coconino, Arizona",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-21T15:57:00Z",
+    "coordinates": [
+      -111.657083,
+      34.962583
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001589"
+  },
+  {
+    "id": "EONET_25455",
+    "title": "Prescribed Fire STE - Goodin Ridge RX, McCreary, Kentucky",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-18T08:25:00Z",
+    "coordinates": [
+      -84.376511,
+      36.948746
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-KYDBF-260285"
+  },
+  {
+    "id": "EONET_25591",
+    "title": "Wildfire Bras, Sanders, Montana",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-17T23:28:00Z",
+    "coordinates": [
+      -114.5861111,
+      47.2780556
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-MTFHA-000179"
+  },
+  {
+    "id": "EONET_25450",
+    "title": "Wildfire COOLEY, Mendocino, California",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-16T20:14:00Z",
+    "coordinates": [
+      -123.188056,
+      38.819722
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-CAMEU-012265"
+  },
+  {
+    "id": "EONET_25452",
+    "title": "Wildfire NORTE, Orange, California",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-16T14:52:00Z",
+    "coordinates": [
+      -117.63483,
+      33.47965118
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-CAORC-149182"
+  },
+  {
+    "id": "EONET_25454",
+    "title": "Prescribed Fire Rx Polk 9275, Polk, Texas",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-16T08:31:00Z",
+    "coordinates": [
+      -94.72916667,
+      30.57111111
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-TXTXS-269275"
+  },
+  {
+    "id": "EONET_25451",
+    "title": "Wildfire HENDERSON, San Diego, California",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-15T17:11:00Z",
+    "coordinates": [
+      -117.40938,
+      33.34329
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-CAPMQ-003992"
+  },
+  {
+    "id": "EONET_25456",
+    "title": "Prescribed Fire Newman 2 Piles RX, Coconino, Arizona",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-15T11:29:00Z",
+    "coordinates": [
+      -111.65,
+      35.016667
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001569"
+  },
+  {
+    "id": "EONET_25310",
+    "title": "Prescribed Fire Newman Piles RX, Coconino, Arizona",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-14T10:42:00Z",
+    "coordinates": [
+      -111.65,
+      35.016667
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001566"
+  },
+  {
+    "id": "EONET_25311",
+    "title": "Prescribed Fire Jane 102 RX, Harney, Oregon",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-13T10:24:00Z",
+    "coordinates": [
+      -118.766432,
+      44.025847
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-ORMAF-002746"
+  },
+  {
+    "id": "EONET_25312",
+    "title": "Prescribed Fire SRF 2026 Rx Implementation, Humboldt, California",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-12T16:27:00Z",
+    "coordinates": [
+      -123.540573,
+      41.300685
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-CASRF-000982"
+  },
+  {
+    "id": "EONET_25238",
+    "title": "Wildfire Buckhorn 2, Cassia, Idaho",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-10T14:58:00Z",
+    "coordinates": [
+      -114.102967,
+      42.337217
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-IDTFD-000268"
+  },
+  {
+    "id": "EONET_25233",
+    "title": "Wildfire PK, Sheridan, Wyoming",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-09T19:26:00Z",
+    "coordinates": [
+      -107.2199,
+      44.7516
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-WYSHX-000391"
+  },
+  {
+    "id": "EONET_25232",
+    "title": "Wildfire CYRUS, Kern, California",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-09T17:15:00Z",
+    "coordinates": [
+      -118.418,
+      35.69875
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-CASQF-001695"
+  },
+  {
+    "id": "EONET_25234",
+    "title": "Prescribed Fire Bridger Trail Unit - KPERP Rx NKRD CY26, Coconino, Arizona",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-09T11:49:00Z",
+    "coordinates": [
+      -112.185988,
+      36.73752
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-AZKNF-001107"
+  },
+  {
+    "id": "EONET_25309",
+    "title": "Wildfire Craig Lake 1, Baraga, Michigan",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-08T18:05:00Z",
+    "coordinates": [
+      -88.16960353,
+      46.63331342
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-MIMIS-070006"
+  },
+  {
+    "id": "EONET_25235",
+    "title": "Prescribed Fire COOPER UNIT - KPERP RX NKRD  CY26, Coconino, Arizona",
+    "categories": [
+      "Wildfires"
+    ],
+    "date": "2026-10-08T12:16:00Z",
+    "coordinates": [
+      -112.214205,
+      36.754175
+    ],
+    "sourceUrl": "https://irwin.doi.gov/observer/incidents/2026-AZKNF-001101"
+  }
+]

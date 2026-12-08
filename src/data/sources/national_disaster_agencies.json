@@ -1,0 +1,666 @@
+{
+  "AF": [
+    {
+      "countryCode": "AF",
+      "countryName": "Afghanistan",
+      "agencyName": "Afghanistan Meteorological Authority",
+      "agencyType": "meteorological",
+      "url": "https://amd.gov.af/"
+    }
+  ],
+  "AT": [
+    {
+      "countryCode": "AT",
+      "countryName": "Austria",
+      "agencyName": "GeoSphere Austria",
+      "agencyType": "meteorological",
+      "url": "https://www.geosphere.at/de"
+    }
+  ],
+  "BE": [
+    {
+      "countryCode": "BE",
+      "countryName": "Belgium",
+      "agencyName": "Royal Meteorological Institute",
+      "agencyType": "meteorological",
+      "url": "https://www.meteo.be/"
+    }
+  ],
+  "BI": [
+    {
+      "countryCode": "BI",
+      "countryName": "Burundi",
+      "agencyName": "Institut Géographique du Burundi",
+      "agencyType": "meteorological",
+      "url": "https://www.igebu.bi"
+    }
+  ],
+  "BR": [
+    {
+      "countryCode": "BR",
+      "countryName": "Brazil",
+      "agencyName": "Instituto Nacional de Meteorologia",
+      "agencyType": "meteorological",
+      "url": "https://portal.inmet.gov.br/"
+    }
+  ],
+  "CA": [
+    {
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "agencyName": "Meteorological Service of Canada",
+      "agencyType": "meteorological",
+      "url": "https://meteo.gc.ca/"
+    }
+  ],
+  "CH": [
+    {
+      "countryCode": "CH",
+      "countryName": "Switzerland",
+      "agencyName": "Federal Office of Meteorology and Climatology MeteoSwiss",
+      "agencyType": "meteorological",
+      "url": "https://www.meteosuisse.admin.ch:443/"
+    }
+  ],
+  "CM": [
+    {
+      "countryCode": "CM",
+      "countryName": "Cameroon",
+      "agencyName": "Department of National Meteorology",
+      "agencyType": "meteorological",
+      "url": "https://meteocameroon.gov.cm"
+    }
+  ],
+  "CN": [
+    {
+      "countryCode": "CN",
+      "countryName": "People's Republic of China",
+      "agencyName": "China Meteorological Administration",
+      "agencyType": "meteorological",
+      "url": "https://www.cma.gov.cn/"
+    },
+    {
+      "countryCode": "CN",
+      "countryName": "People's Republic of China",
+      "agencyName": "Hong Kong Observatory",
+      "agencyType": "meteorological",
+      "url": "https://www.hko.gov.hk/"
+    },
+    {
+      "countryCode": "CN",
+      "countryName": "People's Republic of China",
+      "agencyName": "National Meteorological Centre",
+      "agencyType": "meteorological",
+      "url": "https://www.wmc-bj.net/"
+    }
+  ],
+  "CR": [
+    {
+      "countryCode": "CR",
+      "countryName": "Costa Rica",
+      "agencyName": "Instituto Meteorológico Nacional",
+      "agencyType": "meteorological",
+      "url": "https://www.imn.ac.cr/en/web/imn/inicio"
+    }
+  ],
+  "CZ": [
+    {
+      "countryCode": "CZ",
+      "countryName": "Czech Republic",
+      "agencyName": "Czech Hydrometeorological Institute",
+      "agencyType": "meteorological",
+      "url": "https://www.chmi.cz/"
+    }
+  ],
+  "DE": [
+    {
+      "countryCode": "DE",
+      "countryName": "Germany",
+      "agencyName": "Deutscher Wetterdienst",
+      "agencyType": "meteorological",
+      "url": "https://www.dwd.de/DE/Home/home_node.html"
+    }
+  ],
+  "ES": [
+    {
+      "countryCode": "ES",
+      "countryName": "Spain",
+      "agencyName": "Agencia Estatal de Meteorología",
+      "agencyType": "meteorological",
+      "url": "https://www.aemet.es/es/portada"
+    },
+    {
+      "countryCode": "ES",
+      "countryName": "Spain",
+      "agencyName": "Euskalmet",
+      "agencyType": "meteorological",
+      "url": "https://www.euskalmet.euskadi.eus/inicio/"
+    },
+    {
+      "countryCode": "ES",
+      "countryName": "Spain",
+      "agencyName": "Meteorological Service of Catalonia",
+      "agencyType": "meteorological",
+      "url": "https://en.meteocat.gencat.cat/?lang=en"
+    }
+  ],
+  "ET": [
+    {
+      "countryCode": "ET",
+      "countryName": "Ethiopia",
+      "agencyName": "National Meteorological Agency",
+      "agencyType": "meteorological",
+      "url": "https://www.ethiomet.gov.et/"
+    }
+  ],
+  "FI": [
+    {
+      "countryCode": "FI",
+      "countryName": "Finland",
+      "agencyName": "National Emergency Supply Agency",
+      "agencyType": "emergency",
+      "url": "https://www.huoltovarmuuskeskus.fi/en"
+    },
+    {
+      "countryCode": "FI",
+      "countryName": "Finland",
+      "agencyName": "Finnish Meteorological Institute",
+      "agencyType": "meteorological",
+      "url": "https://en.ilmatieteenlaitos.fi/"
+    }
+  ],
+  "FJ": [
+    {
+      "countryCode": "FJ",
+      "countryName": "Fiji",
+      "agencyName": "Fiji Meteorological Service",
+      "agencyType": "meteorological",
+      "url": "https://www.met.gov.fj/"
+    }
+  ],
+  "FR": [
+    {
+      "countryCode": "FR",
+      "countryName": "France",
+      "agencyName": "Météo-France",
+      "agencyType": "meteorological",
+      "url": "https://meteofrance.com/"
+    }
+  ],
+  "GB": [
+    {
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "agencyName": "European Centre for Medium-Range Weather Forecasts",
+      "agencyType": "meteorological",
+      "url": "https://www.ecmwf.int/"
+    },
+    {
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "agencyName": "Met Office",
+      "agencyType": "meteorological",
+      "url": "https://www.metoffice.gov.uk/"
+    },
+    {
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "agencyName": "National Weather Service",
+      "agencyType": "meteorological",
+      "url": "https://www.weather.gov.ky"
+    }
+  ],
+  "GE": [
+    {
+      "countryCode": "GE",
+      "countryName": "Georgia",
+      "agencyName": "Emergency Management Service of Georgia",
+      "agencyType": "emergency",
+      "url": "https://es.gov.ge/"
+    }
+  ],
+  "GH": [
+    {
+      "countryCode": "GH",
+      "countryName": "Ghana",
+      "agencyName": "Ghana Meteorological Agency",
+      "agencyType": "meteorological",
+      "url": "https://www.meteo.gov.gh/"
+    }
+  ],
+  "GR": [
+    {
+      "countryCode": "GR",
+      "countryName": "Greece",
+      "agencyName": "Hellenic National Meteorological Service",
+      "agencyType": "meteorological",
+      "url": "https://www.emy.gr:443/"
+    }
+  ],
+  "GT": [
+    {
+      "countryCode": "GT",
+      "countryName": "Guatemala",
+      "agencyName": "Coordinadora Nacional para la Reducción de Desastres",
+      "agencyType": "emergency",
+      "url": "https://conred.gob.gt:443/"
+    }
+  ],
+  "HU": [
+    {
+      "countryCode": "HU",
+      "countryName": "Hungary",
+      "agencyName": "Hungarian National Weather Service",
+      "agencyType": "meteorological",
+      "url": "https://www.met.hu/en/idojaras/"
+    }
+  ],
+  "ID": [
+    {
+      "countryCode": "ID",
+      "countryName": "Indonesia",
+      "agencyName": "Indonesian Agency for Meteorology, Climatology and Geophysics",
+      "agencyType": "meteorological",
+      "url": "https://www.bmkg.go.id"
+    }
+  ],
+  "IE": [
+    {
+      "countryCode": "IE",
+      "countryName": "Ireland",
+      "agencyName": "Met Éireann",
+      "agencyType": "meteorological",
+      "url": "https://www.met.ie/"
+    }
+  ],
+  "IL": [
+    {
+      "countryCode": "IL",
+      "countryName": "Israel",
+      "agencyName": "Israel Meteorological Service",
+      "agencyType": "meteorological",
+      "url": "https://ims.gov.il/he"
+    }
+  ],
+  "IN": [
+    {
+      "countryCode": "IN",
+      "countryName": "India",
+      "agencyName": "India Meteorological Department",
+      "agencyType": "meteorological",
+      "url": "https://mausam.imd.gov.in/"
+    }
+  ],
+  "IT": [
+    {
+      "countryCode": "IT",
+      "countryName": "Italy",
+      "agencyName": "Servizio Meteorologico",
+      "agencyType": "meteorological",
+      "url": "https://www.meteoam.it/it/home"
+    }
+  ],
+  "JM": [
+    {
+      "countryCode": "JM",
+      "countryName": "Jamaica",
+      "agencyName": "Meteorological Service Jamaica",
+      "agencyType": "meteorological",
+      "url": "https://metservice.gov.jm/"
+    }
+  ],
+  "JP": [
+    {
+      "countryCode": "JP",
+      "countryName": "Japan",
+      "agencyName": "Japan Meteorological Agency",
+      "agencyType": "meteorological",
+      "url": "https://www.jma.go.jp/jma/"
+    }
+  ],
+  "KE": [
+    {
+      "countryCode": "KE",
+      "countryName": "Kenya",
+      "agencyName": "Kenya Meteorological Department",
+      "agencyType": "meteorological",
+      "url": "https://meteo.go.ke/"
+    }
+  ],
+  "KR": [
+    {
+      "countryCode": "KR",
+      "countryName": "South Korea",
+      "agencyName": "Korea Meteorological Administration",
+      "agencyType": "meteorological",
+      "url": "https://www.kma.go.kr/kma/"
+    }
+  ],
+  "LC": [
+    {
+      "countryCode": "LC",
+      "countryName": "Saint Lucia",
+      "agencyName": "Saint Lucia National Emergency Management Organisation",
+      "agencyType": "emergency",
+      "url": "https://nemo.gov.lc/"
+    },
+    {
+      "countryCode": "LC",
+      "countryName": "Saint Lucia",
+      "agencyName": "Saint Lucia Met Service",
+      "agencyType": "meteorological",
+      "url": "https://met.gov.lc/"
+    }
+  ],
+  "LU": [
+    {
+      "countryCode": "LU",
+      "countryName": "Luxembourg",
+      "agencyName": "Météo Boulaide",
+      "agencyType": "meteorological",
+      "url": "https://meteoboulaide.com/"
+    }
+  ],
+  "MN": [
+    {
+      "countryCode": "MN",
+      "countryName": "Mongolia",
+      "agencyName": "National Emergency Management Agency",
+      "agencyType": "emergency",
+      "url": "https://en.nema.gov.mn/"
+    }
+  ],
+  "MV": [
+    {
+      "countryCode": "MV",
+      "countryName": "Maldives",
+      "agencyName": "Maldives Meteorological Service",
+      "agencyType": "meteorological",
+      "url": "https://v2.meteorology.gov.mv/"
+    }
+  ],
+  "MW": [
+    {
+      "countryCode": "MW",
+      "countryName": "Malawi",
+      "agencyName": "Department of Climate Change and Meteorological Services",
+      "agencyType": "meteorological",
+      "url": "https://www.metmalawi.gov.mw/"
+    }
+  ],
+  "NO": [
+    {
+      "countryCode": "NO",
+      "countryName": "Norway",
+      "agencyName": "Norwegian Meteorological Institute",
+      "agencyType": "meteorological",
+      "url": "https://www.met.no"
+    }
+  ],
+  "NZ": [
+    {
+      "countryCode": "NZ",
+      "countryName": "New Zealand",
+      "agencyName": "National Emergency Management Agency",
+      "agencyType": "emergency",
+      "url": "https://www.civildefence.govt.nz/"
+    },
+    {
+      "countryCode": "NZ",
+      "countryName": "New Zealand",
+      "agencyName": "Meteorological Service of New Zealand",
+      "agencyType": "meteorological",
+      "url": "https://www.metservice.com/"
+    }
+  ],
+  "PE": [
+    {
+      "countryCode": "PE",
+      "countryName": "Peru",
+      "agencyName": "National Service of Meteorology and Hydrology of Peru",
+      "agencyType": "meteorological",
+      "url": "https://www.gob.pe/senamhi"
+    }
+  ],
+  "PG": [
+    {
+      "countryCode": "PG",
+      "countryName": "Papua New Guinea",
+      "agencyName": "Papua New Guinea National Weather Service",
+      "agencyType": "meteorological",
+      "url": "https://www.pngmet.gov.pg/"
+    }
+  ],
+  "PH": [
+    {
+      "countryCode": "PH",
+      "countryName": "Philippines",
+      "agencyName": "PAGASA",
+      "agencyType": "meteorological",
+      "url": "https://www.pagasa.dost.gov.ph"
+    }
+  ],
+  "PT": [
+    {
+      "countryCode": "PT",
+      "countryName": "Portugal",
+      "agencyName": "Portuguese Institute for Sea and Atmosphere",
+      "agencyType": "meteorological",
+      "url": "https://www.ipma.pt/pt/index.html"
+    }
+  ],
+  "RS": [
+    {
+      "countryCode": "RS",
+      "countryName": "Serbia",
+      "agencyName": "Republic Hydrometeorological Institute of Serbia",
+      "agencyType": "meteorological",
+      "url": "https://www.hidmet.gov.rs/"
+    }
+  ],
+  "RU": [
+    {
+      "countryCode": "RU",
+      "countryName": "Russia",
+      "agencyName": "Federal Service for Hydrometeorology and Environmental Monitoring of Russia",
+      "agencyType": "meteorological",
+      "url": "https://www.meteorf.gov.ru/"
+    },
+    {
+      "countryCode": "RU",
+      "countryName": "Russia",
+      "agencyName": "Hydrometeorological Centre of Russia",
+      "agencyType": "meteorological",
+      "url": "https://meteoinfo.ru/en"
+    }
+  ],
+  "RW": [
+    {
+      "countryCode": "RW",
+      "countryName": "Rwanda",
+      "agencyName": "Rwanda Meteorological Service",
+      "agencyType": "meteorological",
+      "url": "https://www.meteorwanda.gov.rw/home"
+    }
+  ],
+  "SB": [
+    {
+      "countryCode": "SB",
+      "countryName": "Solomon Islands",
+      "agencyName": "Solomon Islands Meteorological Services",
+      "agencyType": "meteorological",
+      "url": "https://met.gov.sb/"
+    }
+  ],
+  "SC": [
+    {
+      "countryCode": "SC",
+      "countryName": "Seychelles",
+      "agencyName": "Seychelles Meteorological Authority",
+      "agencyType": "meteorological",
+      "url": "https://www.meteo.sc/"
+    }
+  ],
+  "SD": [
+    {
+      "countryCode": "SD",
+      "countryName": "Sudan",
+      "agencyName": "Sudan Meteorological Authority",
+      "agencyType": "meteorological",
+      "url": "https://www.ersad.gov.sd/"
+    }
+  ],
+  "SG": [
+    {
+      "countryCode": "SG",
+      "countryName": "Singapore",
+      "agencyName": "Meteorological Service Singapore",
+      "agencyType": "meteorological",
+      "url": "https://www.weather.gov.sg"
+    }
+  ],
+  "SI": [
+    {
+      "countryCode": "SI",
+      "countryName": "Slovenia",
+      "agencyName": "Slovenian Environment Agency",
+      "agencyType": "meteorological",
+      "url": "https://www.arso.gov.si/en/"
+    }
+  ],
+  "SN": [
+    {
+      "countryCode": "SN",
+      "countryName": "Senegal",
+      "agencyName": "Agence Nationale de l'Aviation Civile du Sénégal",
+      "agencyType": "meteorological",
+      "url": "https://www.anacim.sn/"
+    }
+  ],
+  "TR": [
+    {
+      "countryCode": "TR",
+      "countryName": "Turkey",
+      "agencyName": "Turkish State Meteorological Service",
+      "agencyType": "meteorological",
+      "url": "https://mgm.gov.tr/"
+    }
+  ],
+  "TT": [
+    {
+      "countryCode": "TT",
+      "countryName": "Trinidad and Tobago",
+      "agencyName": "Trinidad and Tobago Meteorological Service",
+      "agencyType": "meteorological",
+      "url": "https://www.metoffice.gov.tt"
+    }
+  ],
+  "TZ": [
+    {
+      "countryCode": "TZ",
+      "countryName": "Tanzania",
+      "agencyName": "Tanzania Meteorological Authority",
+      "agencyType": "meteorological",
+      "url": "https://www.meteo.go.tz/"
+    }
+  ],
+  "UA": [
+    {
+      "countryCode": "UA",
+      "countryName": "Ukraine",
+      "agencyName": "Ukrainian Hydrometeorological Center",
+      "agencyType": "meteorological",
+      "url": "https://www.meteo.gov.ua/en/"
+    }
+  ],
+  "US": [
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "agencyName": "California Governor's Office of Emergency Services",
+      "agencyType": "emergency",
+      "url": "https://www.caloes.ca.gov/"
+    },
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "agencyName": "Georgia Emergency Management and Homeland Security Agency",
+      "agencyType": "emergency",
+      "url": "https://gema.georgia.gov/"
+    },
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "agencyName": "New York City Office of Emergency Management",
+      "agencyType": "emergency",
+      "url": "https://www.nyc.gov/html/oem/html/home/home.shtml"
+    },
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "agencyName": "Puerto Rico State Agency for Emergency and Disaster Management",
+      "agencyType": "emergency",
+      "url": "https://www.nmead.pr.gov/"
+    },
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "agencyName": "Santa Cruz Office of Emergency Services",
+      "agencyType": "emergency",
+      "url": "https://www.santacruzca.gov/Services/Public-and-Environmental-Safety/Emergency-Management"
+    },
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "agencyName": "United States Forest Service Pacific Southwest Region Fire Management",
+      "agencyType": "emergency",
+      "url": "https://www.fs.usda.gov/r05/fire"
+    },
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "agencyName": "National Weather Service",
+      "agencyType": "meteorological",
+      "url": "https://www.weather.gov/"
+    },
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "agencyName": "National Weather Service Buffalo, New York",
+      "agencyType": "meteorological",
+      "url": "https://www.weather.gov/buf/"
+    },
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "agencyName": "Office of Hydrologic Development",
+      "agencyType": "meteorological",
+      "url": "https://www.weather.gov/owp/oh"
+    },
+    {
+      "countryCode": "US",
+      "countryName": "United States",
+      "agencyName": "Weather Underground",
+      "agencyType": "meteorological",
+      "url": "https://www.wunderground.com/"
+    }
+  ],
+  "UY": [
+    {
+      "countryCode": "UY",
+      "countryName": "Uruguay",
+      "agencyName": "Uruguayan Institute of Meteorology",
+      "agencyType": "meteorological",
+      "url": "https://www.inumet.gub.uy/"
+    }
+  ],
+  "ZA": [
+    {
+      "countryCode": "ZA",
+      "countryName": "South Africa",
+      "agencyName": "South African Weather Service",
+      "agencyType": "meteorological",
+      "url": "https://www.weathersa.co.za/"
+    }
+  ]
+}

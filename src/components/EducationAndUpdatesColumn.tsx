@@ -1,4 +1,4 @@
-import { ENSO_TOPICS } from '../data/ensoGuide';
+import { ENSO_TOPICS, NOAA_ONI_SUMMARY } from '../data/ensoGuide';
 import type { EnsoTopic, EnsoTopicId, UpdateItem } from '../types';
 
 interface EducationAndUpdatesColumnProps {
@@ -21,9 +21,13 @@ export function EducationAndUpdatesColumn({
   onSelectTopic,
   onSelectUpdate,
 }: EducationAndUpdatesColumnProps) {
+  const latestOni = NOAA_ONI_SUMMARY.latest;
+  const formattedAnomaly = latestOni
+    ? `${latestOni.anomaly >= 0 ? '+' : ''}${latestOni.anomaly.toFixed(2)}°C`
+    : null;
+
   return (
-    <aside className="w-full flex-1 min-h-0 lg:h-full lg:overflow-y-auto overscroll-contain bg-[#F4F5F7] px-[20px] py-[24px] lg:p-[28px] xl:p-[32px] space-y-[32px]">
-      {/* Section 1: Understand the ENSO Cycle with soft 10px rounded hover states */}
+    <aside className="w-full flex-1 min-h-0 lg:h-full lg:fast-scroll bg-[#F4F5F7] px-[20px] py-[24px] lg:p-[28px] xl:p-[32px] space-y-[32px]">
       <section id="enso-guide-section" aria-labelledby="enso-guide-heading">
         <h2
           id="enso-guide-heading"
@@ -32,13 +36,28 @@ export function EducationAndUpdatesColumn({
           Understand the ENSO Cycle
         </h2>
 
+        {latestOni && formattedAnomaly && (
+          <p className="mt-[8px] px-[12px] text-[14px] font-normal leading-[1.5] text-[#4B5056] text-start">
+            Latest NOAA Oceanic Niño Index reading ({latestOni.season} {latestOni.year}) is{' '}
+            <strong className="font-semibold text-[#111315] tabular-nums">{formattedAnomaly}</strong> ({latestOni.phase}).{' '}
+            <a
+              href={NOAA_ONI_SUMMARY.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#4A2545] underline underline-offset-4 hover:text-[#113619]"
+            >
+              NOAA CPC source
+            </a>
+          </p>
+        )}
+
         <div className="mt-[12px] space-y-[6px]">
           {ENSO_TOPICS.map((topic) => (
             <button
               key={topic.id}
               type="button"
               onClick={() => onSelectTopic(topic)}
-              className="w-full text-start px-[12px] py-[12px] rounded-[10px] bg-transparent hover:bg-[#FFFFFF] hover:shadow-[0_2px_10px_rgba(17,19,21,0.06)] transition-all duration-150 flex items-stretch justify-between gap-[12px] cursor-pointer"
+              className="w-full text-start px-[12px] py-[12px] rounded-[10px] bg-transparent hover:bg-[#FFFFFF] hover:shadow-[0_2px_10px_rgba(17,19,21,0.06)] transition-colors duration-150 flex items-stretch justify-between gap-[12px] cursor-pointer"
             >
               <div className="flex items-stretch gap-[12px] min-w-0">
                 <span
@@ -89,7 +108,7 @@ export function EducationAndUpdatesColumn({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectUpdate(item)}
-                className="w-full text-start px-[12px] py-[10px] rounded-[10px] bg-transparent hover:bg-[#FFFFFF] hover:shadow-[0_2px_10px_rgba(17,19,21,0.06)] transition-all duration-150 block cursor-pointer"
+                className="scroll-row w-full text-start px-[12px] py-[10px] rounded-[10px] bg-transparent hover:bg-[#FFFFFF] hover:shadow-[0_2px_10px_rgba(17,19,21,0.06)] transition-colors duration-150 block cursor-pointer"
               >
                 <span className="text-[14px] font-normal leading-[1.5] text-[#4A2545] underline underline-offset-4 hover:text-[#113619]">
                   {item.title}

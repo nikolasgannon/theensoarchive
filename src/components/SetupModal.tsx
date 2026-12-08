@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CITIES_BY_COUNTRY, COUNTRY_OPTIONS } from '../data/countries';
+import { CITIES_BY_COUNTRY, filterCountryOptions } from '../data/countries';
 import { LANGUAGES } from '../data/languages';
 import type { UserSettings } from '../types';
 
@@ -47,11 +47,7 @@ export function SetupModal({
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, canClose, onClose]);
 
-  const filteredCountries = useMemo(() => {
-    const q = countrySearch.trim().toLowerCase();
-    if (!q) return COUNTRY_OPTIONS;
-    return COUNTRY_OPTIONS.filter((c) => c.toLowerCase().includes(q));
-  }, [countrySearch]);
+  const filteredCountries = useMemo(() => filterCountryOptions(countrySearch), [countrySearch]);
 
   const filteredCities = useMemo(() => {
     const suggestions = CITIES_BY_COUNTRY[selectedCountry] ?? [];
@@ -83,7 +79,7 @@ export function SetupModal({
     }
   }
 
-  function handleCitySubmit(event: React.FormEvent) {
+  function handleCitySubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     setStep(3);
   }
@@ -162,7 +158,7 @@ export function SetupModal({
             <div
               role="list"
               aria-label="Countries"
-              className="max-h-[264px] overflow-y-auto border border-[#DFE2E6] rounded-[10px] bg-[#FFFFFF]"
+              className="max-h-[264px] fast-scroll border border-[#DFE2E6] rounded-[10px] bg-[#FFFFFF]"
             >
               {filteredCountries.length === 0 ? (
                 <div className="px-[16px] py-[12px] text-[14px] font-normal leading-[1.5] text-[#4B5056]">
@@ -176,7 +172,7 @@ export function SetupModal({
                       key={country}
                       type="button"
                       onClick={() => handleSelectCountry(country)}
-                      className={`w-full text-start px-[16px] py-[12px] flex items-center justify-between gap-[12px] text-[14px] leading-[1.5] cursor-pointer transition-colors ${
+                      className={`scroll-row w-full text-start px-[16px] py-[12px] flex items-center justify-between gap-[12px] text-[14px] leading-[1.5] cursor-pointer transition-colors ${
                         index > 0 ? 'border-t border-[#DFE2E6]' : ''
                       } ${
                         isCurrent
@@ -244,7 +240,7 @@ export function SetupModal({
               <div
                 role="list"
                 aria-label="Suggested cities or towns"
-                className="max-h-[176px] overflow-y-auto border border-[#DFE2E6] rounded-[10px] bg-[#FFFFFF]"
+                className="max-h-[176px] fast-scroll border border-[#DFE2E6] rounded-[10px] bg-[#FFFFFF]"
               >
                 {filteredCities.map((city, index) => (
                   <button
@@ -331,7 +327,7 @@ export function SetupModal({
             <div
               role="list"
               aria-label="Languages"
-              className="max-h-[264px] overflow-y-auto border border-[#DFE2E6] rounded-[10px] bg-[#FFFFFF]"
+              className="max-h-[264px] fast-scroll border border-[#DFE2E6] rounded-[10px] bg-[#FFFFFF]"
             >
               {filteredLanguages.length === 0 ? (
                 <div className="px-[16px] py-[12px] text-[14px] font-normal leading-[1.5] text-[#4B5056]">
@@ -345,7 +341,7 @@ export function SetupModal({
                       key={language}
                       type="button"
                       onClick={() => handleSelectLanguage(language)}
-                      className={`w-full text-start px-[16px] py-[12px] flex items-center justify-between gap-[12px] text-[14px] leading-[1.5] cursor-pointer transition-colors ${
+                      className={`scroll-row w-full text-start px-[16px] py-[12px] flex items-center justify-between gap-[12px] text-[14px] leading-[1.5] cursor-pointer transition-colors ${
                         index > 0 ? 'border-t border-[#DFE2E6]' : ''
                       } ${
                         isCurrent

@@ -1,19 +1,28 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isLiveAnalyticsHost, resolveLiveHost } from './analytics';
+import test from 'node:test';
+import { hasConfiguredTrackers, isProductionTrackingHost } from './analytics';
 
-test('resolves canonical live hostname without www prefix', () => {
-  assert.equal(resolveLiveHost('https://ensoarchive.info'), 'ensoarchive.info');
-  assert.equal(resolveLiveHost('https://www.ensoarchive.info/'), 'ensoarchive.info');
-  assert.equal(resolveLiveHost(undefined), 'ensoarchive.info');
-  assert.equal(resolveLiveHost('not-a-url'), 'ensoarchive.info');
+test('isProductionTrackingHost allows only ensoarchive.info and its subdomains', () => {
+  assert.equal(isProductionTrackingHost('ensoarchive.info'), true);
+  assert.equal(isProductionTrackingHost('www.ensoarchive.info'), true);
+  assert.equal(isProductionTrackingHost('ENSOARCHIVE.INFO'), true);
+  assert.equal(isProductionTrackingHost('localhost'), false);
+  assert.equal(isProductionTrackingHost('127.0.0.1'), false);
+  assert.equal(isProductionTrackingHost('ensoarchive-info.vercel.app'), false);
+  assert.equal(isProductionTrackingHost('fakeensoarchive.info'), false);
 });
 
-test('allows only live domain and subdomains for analytics', () => {
-  assert.equal(isLiveAnalyticsHost('ensoarchive.info', 'ensoarchive.info'), true);
-  assert.equal(isLiveAnalyticsHost('www.ensoarchive.info', 'ensoarchive.info'), true);
-  assert.equal(isLiveAnalyticsHost('localhost', 'ensoarchive.info'), false);
-  assert.equal(isLiveAnalyticsHost('127.0.0.1', 'ensoarchive.info'), false);
-  assert.equal(isLiveAnalyticsHost('ensoarchive-info.vercel.app', 'ensoarchive.info'), false);
-  assert.equal(isLiveAnalyticsHost('fakeensoarchive.info', 'ensoarchive.info'), false);
+test('hasConfiguredTrackers gates trackers to production builds with real IDs', () => {
+  assert.equal(hasConfiguredTrackers({ PROD: false, PUBLIC_GA4_ID: 'G-TEST1234' }), false);
+  assert.equal(hasConfiguredTrackers({ PROD: true }), false);
+  assert.equal(hasConfiguredTrackers({ PROD: true, PUBLIC_UMAMI_URL: 'https://stats.example.com' }), false);
+  assert.equal(hasConfiguredTrackers({ PROD: true, PUBLIC_GA4_ID: 'G-TEST1234' }), true);
+  assert.equal(
+    hasConfiguredTrackers({
+      PROD: true,
+      PUBLIC_UMAMI_URL: 'https://stats.example.com/script.js',
+      PUBLIC_UMAMI_WEBSITE_ID: 'abc-123',
+    }),
+    true,
+  );
 });

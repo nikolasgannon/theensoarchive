@@ -1,12 +1,9 @@
-import express from 'express';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { createServer as createViteServer } from 'vite';
-import { parseFeedXml } from '../src/utils/rssParser';
-import type { UpdateItem } from '../src/types';
+import type { APIRoute } from 'astro';
+import type { UpdateItem } from '../../types';
+import { parseFeedXml } from '../../utils/rssParser';
+import { getLiveAlertsPayload } from './live-alerts.json';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+export const prerender = false;
 
 interface FeedSource {
   source: string;
@@ -120,113 +117,98 @@ const CURATED_VERIFIED_FALLBACKS: UpdateItem[] = [
       'View country-level disaster reports and operational contact directories directly on ReliefWeb.',
     ],
   },
-  {
-    id: 'fallback-direct-relief',
-    title: 'Emergency Medical Preparedness for Cyclones, Floods, and Extreme Heat Events',
-    source: 'Direct Relief',
-    publishedAt: '2026-11-19T18:00:00.000Z',
-    formattedDate: '19 Nov 2026',
-    url: 'https://www.directrelief.org/emergency/',
-    summary:
-      'Pre-positioning cold-chain medicines, backup solar power, and field medical packs at community health centres across storm-prone regions.',
-    body: [
-      'Severe storms, prolonged heatwaves, and floodwater power outages disrupt access to life-saving chronic medications such as insulin, asthma inhalers, and blood-pressure therapies.',
-      'Direct Relief partners with public health ministries and non-profit community clinics to stock Hurricane Preparedness Packs and resilient microgrid refrigeration ahead of peak storm seasons.',
-      'Affected health facilities and residents can review active emergency medical responses on the Direct Relief emergency portal.',
-    ],
-  },
 ];
 
-let cachedUpdates: { timestamp: number; items: UpdateItem[] } | null = null;
-const CACHE_TTL_MS = 15 * 60 * 1000;
+const CACHE_TTL_MS = 60 * 60 * 1000;
+let cachedItems: UpdateItem[] = [];
+let cachedAt = 0;
 
 async function fetchSingleFeed(feed: FeedSource): Promise<UpdateItem[]> {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 4500);
+  const timeout = setTimeout(() => controller.abort(), 5000);
   try {
     const response = await fetch(feed.url, {
       signal: controller.signal,
       headers: {
         'User-Agent': 'TheENSOArchive/1.0 (+https://ensoarchive.info)',
-        Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9',
+        Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml',
       },
     });
-    if (!response.ok) {
-      return [];
-    }
+    if (!response.ok) return [];
     const xml = await response.text();
-    return parseFeedXml(xml, feed.source, 2);
+    return parseFeedXml(xml, feed.source, 3);
   } catch {
     return [];
   } finally {
-    clearTimeout(timeoutId);
+    clearTimeout(timeout);
   }
 }
 
-async function getLiveUpdates(): Promise<UpdateItem[]> {
-  if (cachedUpdates && Date.now() - cachedUpdates.timestamp < CACHE_TTL_MS) {
-    return cachedUpdates.items;
+async function getUpdates(): Promise<UpdateItem[]> {
+  const now = Date.now();
+  if (cachedItems.length > 0 && now - cachedAt < CACHE_TTL_MS) {
+    return cachedItems;
   }
 
-  const results = await Promise.all(VETTED_RSS_SOURCES.map((source) => fetchSingleFeed(source)));
-  const liveItems = results.flat();
+  const [settledFeeds, liveAlertsPayload] = await Promise.all([
+    Promise.allSettled(VETTED_RSS_SOURCES.map((feed) => fetchSingleFeed(feed))),
+    getLiveAlertsPayload().catch(() => null),
+  ]);
 
-  // Combine live parsed feed entries with verified fallbacks if fewer than 6 live items returned
-  const combined: UpdateItem[] = [...liveItems];
-  const seenSources = new Set(combined.map((item) => item.source.toLowerCase()));
-
-  for (const fallback of CURATED_VERIFIED_FALLBACKS) {
-    if (combined.length >= 8) break;
-    if (!seenSources.has(fallback.source.toLowerCase()) || combined.length < 6) {
-      combined.push(fallback);
+  const liveItems: UpdateItem[] = [];
+  for (const result of settledFeeds) {
+    if (result.status === 'fulfilled') {
+      liveItems.push(...result.value);
     }
   }
 
-  const deduped = combined
-    .filter((item, index, arr) => arr.findIndex((other) => other.url === item.url) === index)
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-    .slice(0, 8);
-
-  cachedUpdates = {
-    timestamp: Date.now(),
-    items: deduped,
-  };
-  return deduped;
-}
-
-async function startServer() {
-  const app = express();
-  const port = Number(process.env.PORT) || 3000;
-
-  app.disable('x-powered-by');
-
-  app.get('/api/updates', async (_req, res) => {
-    try {
-      const items = await getLiveUpdates();
-      res.setHeader('Cache-Control', 'public, max-age=300');
-      res.json({ items });
-    } catch {
-      res.json({ items: CURATED_VERIFIED_FALLBACKS });
+  if (liveAlertsPayload) {
+    for (const alert of liveAlertsPayload.alerts.slice(0, 8)) {
+      liveItems.push({
+        id: alert.id,
+        title: alert.title,
+        source: alert.source,
+        publishedAt: alert.publishedAt,
+        formattedDate: alert.formattedDate,
+        url: alert.url,
+        summary: alert.summary,
+        body: [
+          alert.summary,
+          `Tracked via ${alert.source} under ${alert.category}${alert.country ? ` (${alert.country})` : ''}.`,
+        ],
+      });
     }
-  });
-
-  if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distDir = path.resolve(__dirname, '../dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
-    });
   }
 
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`The ENSO Archive listening on http://0.0.0.0:${port}`);
-  });
+  const seen = new Set<string>();
+  const combined: UpdateItem[] = [];
+  for (const item of [...liveItems, ...CURATED_VERIFIED_FALLBACKS]) {
+    const key = item.title.trim().toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    combined.push(item);
+  }
+
+  combined.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+  cachedItems = combined.slice(0, 14);
+  cachedAt = now;
+  return cachedItems;
 }
 
-startServer();
+export const GET: APIRoute = async () => {
+  const items = await getUpdates();
+  return new Response(
+    JSON.stringify({
+      fetchedAt: new Date(cachedAt || Date.now()).toISOString(),
+      items,
+    }),
+    {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=600',
+      },
+    },
+  );
+};

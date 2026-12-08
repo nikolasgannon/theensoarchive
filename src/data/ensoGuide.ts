@@ -1,4 +1,23 @@
 import type { EnsoTopic, RegionalRiskProfile } from '../types';
+import noaaOniData from './sources/noaa_oni.json';
+
+export interface NoaaOniReading {
+  season: string;
+  year: number;
+  totalSST: number;
+  anomaly: number;
+  phase: string;
+}
+
+export interface NoaaOniSummary {
+  source: string;
+  sourceUrl: string;
+  latest: NoaaOniReading | null;
+  recent24: NoaaOniReading[];
+  historyCount: number;
+}
+
+export const NOAA_ONI_SUMMARY = noaaOniData as NoaaOniSummary;
 
 export const ENSO_TOPICS: EnsoTopic[] = [
   {

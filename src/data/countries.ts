@@ -1,4 +1,9 @@
 import type { EmergencyContact, GeoCoords } from '../types';
+import {
+  formatEmergencyNumber,
+  getBaselineEmergencyContacts,
+  getCountrySearchHaystack,
+} from './baseline';
 
 /**
  * Complete ISO 3166-1 list of 249 countries and territories plus "Global" (250 total).
@@ -256,6 +261,25 @@ export const ISO_COUNTRIES: string[] = [
 ];
 
 export const COUNTRY_OPTIONS: string[] = ['Global', ...ISO_COUNTRIES];
+
+const COUNTRY_SEARCH_INDEX: Array<{ name: string; haystack: string }> = COUNTRY_OPTIONS.map(
+  (name) => ({
+    name,
+    haystack: getCountrySearchHaystack(name),
+  }),
+);
+
+export function filterCountryOptions(query: string): string[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return COUNTRY_OPTIONS;
+  const matches: string[] = [];
+  for (const entry of COUNTRY_SEARCH_INDEX) {
+    if (entry.haystack.includes(q)) {
+      matches.push(entry.name);
+    }
+  }
+  return matches;
+}
 
 export interface CitySuggestion {
   name: string;
@@ -604,7 +628,11 @@ export function getEmergencyContacts(country: string): EmergencyContact[] {
   }
   const exact = EMERGENCY_NUMBERS_BY_COUNTRY[country];
   if (exact) {
-    return exact;
+    return exact.map((c) => ({ label: c.label, number: formatEmergencyNumber(c.number) }));
+  }
+  const baselineContacts = getBaselineEmergencyContacts(country);
+  if (baselineContacts.length > 0) {
+    return baselineContacts;
   }
   return [
     { label: 'International Emergency (GSM)', number: '112' },

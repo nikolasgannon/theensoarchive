@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { getLocalDirectoriesForCountry } from '../data/baseline';
 import { RELIEF_CATEGORIES } from '../data/categories';
 import { findCitySuggestion } from '../data/countries';
 import { RELIEF_SERVICES } from '../data/services';
@@ -104,6 +105,17 @@ export function ReliefColumn({
     () => RELIEF_CATEGORIES.find((c) => c.id === selectedCategoryId) ?? null,
     [selectedCategoryId],
   );
+
+  const savedIdSet = useMemo(() => new Set(savedServiceIds), [savedServiceIds]);
+
+  const localDirectories = useMemo(
+    () => getLocalDirectoriesForCountry(settings.country),
+    [settings.country],
+  );
+
+  const locationDisplay = settings.city.trim()
+    ? `${settings.city.trim()}, ${settings.country}`
+    : settings.country;
 
   const results = useMemo(() => {
     if (stage !== 'results') return [];
@@ -214,7 +226,7 @@ export function ReliefColumn({
     <section
       aria-labelledby="relief-heading"
       className={`w-full flex-1 min-h-0 lg:h-full bg-[#FFFFFF] ${
-        stage === 'categories' ? 'lg:overflow-hidden' : 'lg:overflow-y-auto overscroll-contain'
+        stage === 'categories' ? 'lg:overflow-hidden' : 'lg:fast-scroll'
       }`}
     >
       {/* STAGE 1: Lively 3x3 Ask Izzy-style tactile tiles with 16px gaps and pastel 44px icon squares */}
@@ -230,7 +242,7 @@ export function ReliefColumn({
                 key={category.id}
                 type="button"
                 onClick={() => handleSelectCategory(category.id)}
-                className={`px-[18px] py-[16px] bg-[#F7F8FA] hover:bg-[#FFFFFF] border border-transparent ${tileStyle.hoverBorder} rounded-[12px] hover:-translate-y-[2px] hover:shadow-[0_8px_20px_rgba(17,19,21,0.08)] transition-all duration-150 flex flex-col items-start justify-start text-start cursor-pointer`}
+                className={`px-[18px] py-[16px] bg-[#F7F8FA] hover:bg-[#FFFFFF] border border-transparent ${tileStyle.hoverBorder} rounded-[12px] hover:-translate-y-[2px] hover:shadow-[0_8px_20px_rgba(17,19,21,0.08)] transition-[background-color,border-color,transform,box-shadow] duration-150 flex flex-col items-start justify-start text-start cursor-pointer`}
               >
                 <div
                   className={`w-[44px] h-[44px] rounded-[10px] ${tileStyle.iconBg} flex items-center justify-center mb-[10px] shrink-0`}
@@ -283,7 +295,7 @@ export function ReliefColumn({
                 key={sub.id}
                 type="button"
                 onClick={() => handleSelectSubOption(sub.id)}
-                className="w-full text-start px-[14px] py-[14px] bg-[#F7F8FA] hover:bg-[#FFFFFF] border border-transparent hover:border-[#DFE2E6] hover:shadow-[0_2px_8px_rgba(17,19,21,0.06)] rounded-[10px] transition-all flex items-center justify-between gap-[16px] cursor-pointer"
+                className="w-full text-start px-[14px] py-[14px] bg-[#F7F8FA] hover:bg-[#FFFFFF] border border-transparent hover:border-[#DFE2E6] hover:shadow-[0_2px_8px_rgba(17,19,21,0.06)] rounded-[10px] transition-colors flex items-center justify-between gap-[16px] cursor-pointer"
               >
                 <span className="text-[14px] font-normal leading-[1.5] text-[#111315]">{sub.label}</span>
                 <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[16px] leading-none text-[#4A2545] shrink-0">
@@ -327,7 +339,7 @@ export function ReliefColumn({
                 </>
               ) : (
                 <span className="font-heading text-[14px] font-semibold leading-[1.5] text-[#111315]">
-                  Search: {submittedSearch}
+                  {submittedSearch}
                 </span>
               )}
             </div>
@@ -389,14 +401,14 @@ export function ReliefColumn({
           ) : (
             <div className="flex flex-col" data-testid="service-results-list">
               {results.map((service) => {
-                const isSaved = savedServiceIds.includes(service.id);
+                const isSaved = savedIdSet.has(service.id);
                 const travel = userCoords ? estimateTravelTimes(userCoords, service.coords) : null;
 
                 return (
                   <article
                     key={service.id}
                     data-jurisdiction={service.jurisdiction}
-                    className="bg-[#FFFFFF] border-b border-[#DFE2E6] py-[24px] space-y-[16px] text-start"
+                    className="scroll-item bg-[#FFFFFF] border-b border-[#DFE2E6] py-[24px] space-y-[16px] text-start"
                   >
                     {/* Top row: Underlined 16px civic plum title link + borderless Share and Save (+ / ✓) icon controls */}
                     <div className="flex items-start justify-between gap-[16px]">
@@ -522,6 +534,40 @@ export function ReliefColumn({
                 );
               })}
             </div>
+          )}
+
+          {localDirectories.length > 0 && (
+            <section
+              aria-labelledby="more-local-services-heading"
+              className="mt-[24px] bg-[#F4F5F7] rounded-[12px] p-[24px] space-y-[14px] text-start"
+            >
+              <h2
+                id="more-local-services-heading"
+                className="font-heading text-[18px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#111315]"
+              >
+                Looking for more local services in {locationDisplay}?
+              </h2>
+              <p className="text-[14px] font-normal leading-[1.5] text-[#4B5056]">
+                We list verified national and regional relief above. For day-to-day local shelters, food vans, and community hubs updated daily, check these official directories.
+              </p>
+              <div className="divide-y divide-[#DFE2E6]">
+                {localDirectories.map((directory) => (
+                  <div key={directory.url} className="py-[12px] first:pt-[4px] last:pb-0 space-y-[4px]">
+                    <a
+                      href={directory.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-heading text-[16px] font-semibold leading-[1.3] text-[#4A2545] underline underline-offset-4 hover:text-[#113619]"
+                    >
+                      {directory.name}
+                    </a>
+                    <p className="text-[14px] font-normal leading-[1.5] text-[#4B5056]">
+                      {directory.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
           )}
         </div>
       )}

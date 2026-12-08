@@ -1,3 +1,4 @@
+import { mergeWithBaselineServices } from '../data/baseline';
 import { findCitySuggestion } from '../data/countries';
 import type { CategoryId, JurisdictionLevel, ReliefService, UserSettings } from '../types';
 
@@ -33,8 +34,10 @@ export function filterAndSortServices({
   const matchedState = matchedCityMeta?.state?.toLowerCase();
   const trimmedQuery = searchQuery.trim().toLowerCase();
   const queryTerms = trimmedQuery ? trimmedQuery.split(/\s+/).filter(Boolean) : [];
+  const pool =
+    country !== 'Global' ? mergeWithBaselineServices(services, country) : services;
 
-  const matched = services.filter((service) => {
+  const matched = pool.filter((service) => {
     // 1. Country / jurisdiction match
     const isInternational = service.countries.includes('*');
     const isCountryMatch =

@@ -1,0 +1,182 @@
+{
+  "source": "NOAA Climate Prediction Center (ONI)",
+  "sourceUrl": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+  "latest": {
+    "season": "SON",
+    "year": 2026,
+    "totalSST": 29.44,
+    "anomaly": 2.73,
+    "phase": "El Niño"
+  },
+  "recent24": [
+    {
+      "season": "OND",
+      "year": 2024,
+      "totalSST": 26.35,
+      "anomaly": -0.29,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "NDJ",
+      "year": 2024,
+      "totalSST": 26.13,
+      "anomaly": -0.43,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "DJF",
+      "year": 2025,
+      "totalSST": 26.09,
+      "anomaly": -0.46,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "JFM",
+      "year": 2025,
+      "totalSST": 26.56,
+      "anomaly": -0.22,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "FMA",
+      "year": 2025,
+      "totalSST": 27.15,
+      "anomaly": -0.08,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "MAM",
+      "year": 2025,
+      "totalSST": 27.65,
+      "anomaly": 0.02,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "AMJ",
+      "year": 2025,
+      "totalSST": 27.76,
+      "anomaly": -0.04,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "MJJ",
+      "year": 2025,
+      "totalSST": 27.61,
+      "anomaly": -0.02,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "JJA",
+      "year": 2025,
+      "totalSST": 27.18,
+      "anomaly": -0.11,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "JAS",
+      "year": 2025,
+      "totalSST": 26.7,
+      "anomaly": -0.26,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "ASO",
+      "year": 2025,
+      "totalSST": 26.33,
+      "anomaly": -0.43,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "SON",
+      "year": 2025,
+      "totalSST": 26.14,
+      "anomaly": -0.57,
+      "phase": "La Niña"
+    },
+    {
+      "season": "OND",
+      "year": 2025,
+      "totalSST": 26.04,
+      "anomaly": -0.61,
+      "phase": "La Niña"
+    },
+    {
+      "season": "NDJ",
+      "year": 2025,
+      "totalSST": 25.96,
+      "anomaly": -0.6,
+      "phase": "La Niña"
+    },
+    {
+      "season": "DJF",
+      "year": 2026,
+      "totalSST": 26.15,
+      "anomaly": -0.39,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "JFM",
+      "year": 2026,
+      "totalSST": 26.57,
+      "anomaly": -0.21,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "FMA",
+      "year": 2026,
+      "totalSST": 27.34,
+      "anomaly": 0.11,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "MAM",
+      "year": 2026,
+      "totalSST": 28.09,
+      "anomaly": 0.46,
+      "phase": "ENSO-Neutral"
+    },
+    {
+      "season": "AMJ",
+      "year": 2026,
+      "totalSST": 28.74,
+      "anomaly": 0.95,
+      "phase": "El Niño"
+    },
+    {
+      "season": "MJJ",
+      "year": 2026,
+      "totalSST": 29.02,
+      "anomaly": 1.39,
+      "phase": "El Niño"
+    },
+    {
+      "season": "JJA",
+      "year": 2026,
+      "totalSST": 29.09,
+      "anomaly": 1.8,
+      "phase": "El Niño"
+    },
+    {
+      "season": "JAS",
+      "year": 2026,
+      "totalSST": 29.12,
+      "anomaly": 2.16,
+      "phase": "El Niño"
+    },
+    {
+      "season": "ASO",
+      "year": 2026,
+      "totalSST": 29.28,
+      "anomaly": 2.51,
+      "phase": "El Niño"
+    },
+    {
+      "season": "SON",
+      "year": 2026,
+      "totalSST": 29.44,
+      "anomaly": 2.73,
+      "phase": "El Niño"
+    }
+  ],
+  "historyCount": 922
+}
