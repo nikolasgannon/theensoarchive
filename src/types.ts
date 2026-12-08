@@ -131,3 +131,53 @@ export interface EmergencyContact {
   label: string;
   number: string;
 }
+
+export type WeatherIconKind =
+  | 'sun'
+  | 'partly-cloudy'
+  | 'cloud'
+  | 'fog'
+  | 'rain'
+  | 'heavy-rain'
+  | 'storm'
+  | 'snow';
+
+export interface ForecastDay {
+  date: string;
+  dayLabel: string;
+  weatherCode: number;
+  condition: string;
+  iconKind: WeatherIconKind;
+  tempMaxC: number;
+  tempMinC: number;
+  rainChancePct: number;
+  rainMm: number;
+  windGustMaxKmh: number;
+  uvIndexMax: number;
+}
+
+export interface WeatherHeadsUp {
+  level: 'heat' | 'rain' | 'wind' | 'uv';
+  title: string;
+  detail: string;
+}
+
+export interface LocalForecast {
+  locationLabel: string;
+  resolvedPlace: string;
+  timezone: string;
+  updatedAt: string;
+  current: {
+    tempC: number;
+    feelsLikeC: number;
+    weatherCode: number;
+    condition: string;
+    iconKind: WeatherIconKind;
+    windKmh: number;
+    windGustKmh: number;
+    rainMm: number;
+  };
+  headsUp: WeatherHeadsUp[];
+  days: ForecastDay[];
+  attribution: string;
+}

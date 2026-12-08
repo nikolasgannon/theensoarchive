@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { findBaselineServiceById } from '../data/baseline';
-import { ENSO_TOPICS } from '../data/ensoGuide';
 import { RELIEF_SERVICES } from '../data/services';
-import type { EnsoTopic, UpdateItem, UserSettings } from '../types';
+import type { EnsoTopic, LocalForecast, UpdateItem, UserSettings } from '../types';
 import { getLanguageLocale } from '../utils/locale';
 import {
   loadSavedServiceIds,
@@ -11,12 +10,13 @@ import {
   saveUserSettings,
 } from '../utils/storage';
 import { AboutView } from './AboutView';
-import { EducationAndUpdatesColumn } from './EducationAndUpdatesColumn';
+import { EnsoGuideView } from './EnsoGuideView';
 import { Header, type ActiveNavSection } from './Header';
 import { MyListDrawer } from './MyListDrawer';
 import { ReaderDrawer, type ReaderContent } from './ReaderDrawer';
 import { ReliefColumn, type DrillStage } from './ReliefColumn';
 import { SetupModal } from './SetupModal';
+import { WeatherGlyph, WeatherView } from './WeatherView';
 
 const DEFAULT_SETTINGS: UserSettings = {
   country: 'Global',
@@ -32,10 +32,11 @@ export default function EnsoWorkspace() {
   const [isMyListOpen, setIsMyListOpen] = useState(false);
   const [activeNav, setActiveNav] = useState<ActiveNavSection>('relief');
   const [readerContent, setReaderContent] = useState<ReaderContent>(null);
-  const navLockUntilRef = useRef(0);
 
   const [updates, setUpdates] = useState<UpdateItem[]>([]);
   const [updatesLoading, setUpdatesLoading] = useState(true);
+  const [forecast, setForecast] = useState<LocalForecast | null>(null);
+  const [forecastLoading, setForecastLoading] = useState(false);
   const [searchInput, setSearchInput] = useState('');
   const [submittedSearch, setSubmittedSearch] = useState('');
   const [searchTriggerCount, setSearchTriggerCount] = useState(0);
@@ -95,55 +96,51 @@ export default function EnsoWorkspace() {
   }, [effectiveSettings.country]);
 
   useEffect(() => {
+    if (!effectiveSettings.country || effectiveSettings.country === 'Global') {
+      setForecast(null);
+      setForecastLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    const controller = new AbortController();
+    async function fetchForecast() {
+      setForecastLoading(true);
+      try {
+        const params = new URLSearchParams({
+          country: effectiveSettings.country,
+        });
+        if (effectiveSettings.city.trim()) {
+          params.set('city', effectiveSettings.city.trim());
+        }
+        const res = await fetch(`/api/forecast?${params.toString()}`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error('Failed to load forecast');
+        const data = (await res.json()) as { forecast?: LocalForecast | null };
+        if (!cancelled) {
+          setForecast(data.forecast ?? null);
+        }
+      } catch {
+        // Ignore aborts during location switch
+      } finally {
+        if (!cancelled) {
+          setForecastLoading(false);
+        }
+      }
+    }
+    fetchForecast();
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [effectiveSettings.country, effectiveSettings.city]);
+
+  useEffect(() => {
     const { lang, dir } = getLanguageLocale(effectiveSettings.language);
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
   }, [effectiveSettings.language]);
-
-  useEffect(() => {
-    if (activeNav === 'about' || typeof window === 'undefined') return;
-
-    let rafId = 0;
-    const syncActiveNavFromScroll = () => {
-      rafId = 0;
-      if (Date.now() < navLockUntilRef.current) return;
-
-      const ensoEl = document.getElementById('enso-guide-section');
-      const updatesEl = document.getElementById('updates-section');
-      const activationLine = 190;
-      const nearBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
-
-      let next: ActiveNavSection = 'relief';
-      if (
-        updatesEl &&
-        (nearBottom || updatesEl.getBoundingClientRect().top <= activationLine)
-      ) {
-        next = 'updates';
-      } else if (ensoEl && ensoEl.getBoundingClientRect().top <= activationLine) {
-        next = 'enso-guide';
-      }
-
-      setActiveNav((prev) => (prev === 'about' || prev === next ? prev : next));
-    };
-
-    const handleScroll = () => {
-      if (rafId !== 0) return;
-      rafId = window.requestAnimationFrame(syncActiveNavFromScroll);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-      if (rafId !== 0) {
-        window.cancelAnimationFrame(rafId);
-      }
-    };
-  }, [activeNav === 'about']);
 
   const savedServices = useMemo(() => {
     return savedServiceIds
@@ -221,50 +218,23 @@ export default function EnsoWorkspace() {
   }
 
   function handleSelectNav(section: ActiveNavSection) {
-    const wasAbout = activeNav === 'about';
-    const wasDrilled = reliefStage !== 'categories';
-    navLockUntilRef.current = Date.now() + 700;
     setActiveNav(section);
-
-    if (section !== 'about' && wasDrilled) {
+    if (section === 'relief' && reliefStage !== 'categories') {
       setSearchInput('');
       setSubmittedSearch('');
       setReliefStage('categories');
       setReliefResetCount((c) => c + 1);
     }
-
-    const scrollToTarget = () => {
-      if (section === 'enso-guide') {
-        const target = document.getElementById('enso-guide-section');
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          setReaderContent({ kind: 'enso', topic: ENSO_TOPICS[0] });
-        }
-      } else if (section === 'updates') {
-        const target = document.getElementById('updates-section');
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      } else if (section === 'relief') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    };
-
-    if ((wasAbout || wasDrilled) && (section === 'enso-guide' || section === 'updates')) {
-      requestAnimationFrame(() => requestAnimationFrame(scrollToTarget));
-    } else {
-      scrollToTarget();
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 
   function handleSelectTopic(topic: EnsoTopic) {
-    setActiveNav('enso-guide');
     setReaderContent({ kind: 'enso', topic });
   }
 
   function handleSelectUpdate(item: UpdateItem) {
-    setActiveNav('updates');
     setReaderContent({ kind: 'update', item });
   }
 
@@ -284,7 +254,27 @@ export default function EnsoWorkspace() {
           <AboutView
             aiPromptsEnabled={Boolean(effectiveSettings.aiPromptsEnabled)}
             onToggleAiPrompts={handleToggleAiPrompts}
-            onReturnToRelief={() => setActiveNav('relief')}
+            onReturnToRelief={() => handleSelectNav('relief')}
+          />
+        </main>
+      ) : activeNav === 'weather' ? (
+        <main className="flex-1 w-full bg-[#FFFFFF]">
+          <WeatherView
+            country={effectiveSettings.country}
+            city={effectiveSettings.city}
+            forecast={forecast}
+            forecastLoading={forecastLoading}
+            updates={orderedUpdates}
+            updatesLoading={updatesLoading}
+            onOpenSetup={() => setIsSetupOpen(true)}
+            onSelectUpdate={handleSelectUpdate}
+          />
+        </main>
+      ) : activeNav === 'enso-guide' ? (
+        <main className="flex-1 w-full bg-[#FFFFFF]">
+          <EnsoGuideView
+            country={effectiveSettings.country}
+            onSelectTopic={handleSelectTopic}
           />
         </main>
       ) : (
@@ -349,7 +339,7 @@ export default function EnsoWorkspace() {
           </section>
 
           {/* Open full-width Relief Finder aligned to the same 1080px rails */}
-          <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pb-[48px]">
+          <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pb-[40px]">
             <ReliefColumn
               settings={effectiveSettings}
               savedServiceIds={savedServiceIds}
@@ -362,20 +352,67 @@ export default function EnsoWorkspace() {
             />
           </div>
 
-          {/* Open, sunny ENSO Guide and Weather Updates shown on the main overview only */}
+          {/* Compact 2-card strip on Home linking cleanly to Weather and ENSO Guide */}
           {reliefStage === 'categories' && (
-            <div className="w-full bg-[#F7FAFF] py-[48px] sm:py-[56px]">
-              <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px]">
-                <EducationAndUpdatesColumn
-                  country={effectiveSettings.country}
-                  city={effectiveSettings.city}
-                  updates={orderedUpdates}
-                  updatesLoading={updatesLoading}
-                  onSelectTopic={handleSelectTopic}
-                  onSelectUpdate={handleSelectUpdate}
-                />
+            <section
+              aria-label="Local weather and El Niño guide"
+              className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pb-[56px]"
+            >
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
+                <button
+                  type="button"
+                  onClick={() => handleSelectNav('weather')}
+                  className="w-full text-start rounded-[24px] bg-[#EEF5FF] hover:bg-[#E2EEFF] p-[22px] sm:p-[24px] flex items-center justify-between gap-[16px] transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-[14px] min-w-0">
+                    {forecast && (
+                      <span className="w-[46px] h-[46px] rounded-[14px] bg-[#FFFFFF] flex items-center justify-center shrink-0">
+                        <WeatherGlyph kind={forecast.current.iconKind} size={26} />
+                      </span>
+                    )}
+                    <div className="space-y-[4px] min-w-0">
+                      <span className="block font-heading text-[18px] font-extrabold text-[#174EA6]">
+                        {forecast
+                          ? `${forecast.current.tempC}°C, ${forecast.current.condition}`
+                          : 'Local weather'}
+                      </span>
+                      <p className="text-[14px] leading-[1.5] text-[#334155]">
+                        {forecast
+                          ? `See the 7-day forecast and alerts for ${forecast.locationLabel}`
+                          : 'Check your 7-day local forecast and weather alerts'}
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-[#FFFFFF] text-[16px] text-[#174EA6] shrink-0 rtl:rotate-180"
+                  >
+                    →
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleSelectNav('enso-guide')}
+                  className="w-full text-start rounded-[24px] bg-[#FFF1E5] hover:bg-[#FFE5D0] p-[22px] sm:p-[24px] flex items-center justify-between gap-[16px] transition-colors cursor-pointer"
+                >
+                  <div className="space-y-[4px] min-w-0">
+                    <span className="block font-heading text-[18px] font-extrabold text-[#9A3C00]">
+                      Understand El Niño and La Niña
+                    </span>
+                    <p className="text-[14px] leading-[1.5] text-[#4A3B32]">
+                      See how the 2026–27 El Niño affects local floods, heat, and drought
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-[#FFFFFF] text-[16px] text-[#9A3C00] shrink-0 rtl:rotate-180"
+                  >
+                    →
+                  </span>
+                </button>
               </div>
-            </div>
+            </section>
           )}
         </main>
       )}

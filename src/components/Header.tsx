@@ -2,7 +2,7 @@ import { getEmergencyContacts } from '../data/countries';
 import type { UserSettings } from '../types';
 import { GlobeIcon } from './CategoryIcons';
 
-export type ActiveNavSection = 'relief' | 'enso-guide' | 'updates' | 'about';
+export type ActiveNavSection = 'relief' | 'weather' | 'enso-guide' | 'about';
 
 interface HeaderProps {
   settings: UserSettings | null;
@@ -32,8 +32,8 @@ export function Header({
 
   const navItems: { id: ActiveNavSection; label: string }[] = [
     { id: 'relief', label: 'Relief' },
+    { id: 'weather', label: 'Weather' },
     { id: 'enso-guide', label: 'ENSO Guide' },
-    { id: 'updates', label: 'Updates' },
     { id: 'about', label: 'About' },
   ];
 
