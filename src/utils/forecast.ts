@@ -274,16 +274,16 @@ export function deriveMainWeatherImpact(
   for (const item of localAlerts) {
     const text = `${item.title} ${item.summary}`.toLowerCase();
     if (/(fire|wildfire|bushfire)/.test(text)) {
-      return { label: 'Active fire alert', tone: 'warm' };
+      return { label: 'Fire warning', tone: 'warm' };
     }
     if (/flood/.test(text)) {
-      return { label: 'Active flood alert', tone: 'cool' };
+      return { label: 'Flood warning', tone: 'cool' };
     }
     if (/(cyclone|storm|hurricane|typhoon)/.test(text)) {
-      return { label: 'Active storm alert', tone: 'cool' };
+      return { label: 'Storm warning', tone: 'cool' };
     }
     if (/(drought|heatwave)/.test(text)) {
-      return { label: 'Active drought alert', tone: 'warm' };
+      return { label: 'Drought warning', tone: 'warm' };
     }
   }
 

@@ -150,7 +150,7 @@ test('deriveMainWeatherImpact prioritises active local alerts over weekly foreca
     ],
     true,
   );
-  assert.deepEqual(impact, { label: 'Active fire alert', tone: 'warm' });
+  assert.deepEqual(impact, { label: 'Fire warning', tone: 'warm' });
 });
 
 test('deriveMainWeatherImpact picks 7-day heat, storm, wind, and mild conditions', () => {

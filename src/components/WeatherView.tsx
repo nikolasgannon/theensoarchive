@@ -313,7 +313,7 @@ export function WeatherView({
 
           {mainImpact && (
             <span
-              className={`inline-flex items-center gap-[8px] h-[40px] px-[18px] rounded-full text-[14px] font-semibold whitespace-nowrap shrink-0 self-start sm:self-center ${
+              className={`inline-flex items-center h-[40px] px-[18px] rounded-full text-[14px] font-semibold whitespace-nowrap shrink-0 self-start sm:self-center ${
                 mainImpact.tone === 'warm'
                   ? 'bg-[#FFF1E5] text-[#9A3C00]'
                   : mainImpact.tone === 'cool'
@@ -321,17 +321,7 @@ export function WeatherView({
                     : 'bg-[#E7F6EC] text-[#145C2E]'
               }`}
             >
-              <span
-                aria-hidden="true"
-                className={`w-[8px] h-[8px] rounded-full ${
-                  mainImpact.tone === 'warm'
-                    ? 'bg-[#E37400]'
-                    : mainImpact.tone === 'cool'
-                      ? 'bg-[#1A73E8]'
-                      : 'bg-[#137333]'
-                }`}
-              />
-              <span>{mainImpact.label}</span>
+              {mainImpact.label}
             </span>
           )}
         </div>
