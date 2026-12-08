@@ -199,14 +199,14 @@ export function EducationAndUpdatesColumn({
       return {
         headline: hasSpecificCountry
           ? isHistoric
-            ? `One of the strongest El Niño events on record is building into next year, and what that means in ${country}`
+            ? `The 2026–27 El Niño is one of the strongest on record, and what that means in ${country}`
             : `The Pacific is in El Niño, and what that means in ${country}`
           : isHistoric
-            ? 'One of the strongest El Niño events on record is building into next year'
+            ? 'The 2026–27 El Niño is one of the strongest on record'
             : 'The Pacific Ocean is in an El Niño phase',
         summary: hasSpecificCountry
           ? regionalRisk.elNino
-          : 'Extreme Pacific warmth is expected to drive severe, compounding weather across the globe leading into next year, bringing coastal flooding and landslides in some regions, harsh drought and heat in others, and sudden flash floods when rain hits baked-dry ground.',
+          : 'Extreme Pacific warmth during the 2026–27 El Niño is driving severe weather around the world, bringing coastal flooding and landslides in some places, harsh drought and heat in others, and sudden flash floods when heavy rain hits baked-dry ground.',
         topicId: 'el-nino' as EnsoTopicId,
         buttonLabel: 'What this El Niño means',
       };
@@ -265,7 +265,7 @@ export function EducationAndUpdatesColumn({
             Understand El Niño and La Niña
           </h2>
           <p className="mt-[6px] text-[15px] leading-[1.55] text-[#4A5568] text-start">
-            Why this El Niño is expected to hit communities hard leading into next year, and how Pacific shifts shape local floods, drought, heat, and storms.
+            Why the 2026–27 El Niño is hitting communities hard, and how Pacific shifts shape local floods, drought, heat, and storms.
           </p>
         </div>
 

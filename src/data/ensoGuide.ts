@@ -23,10 +23,10 @@ export const ENSO_TOPICS: EnsoTopic[] = [
   {
     id: 'el-nino',
     title: 'El Niño',
-    summary: 'Extreme warming of the tropical Pacific driving severe global floods, drought, heat, and storm stress into next year.',
+    summary: 'Extreme warming of the tropical Pacific driving the 2026–27 El Niño and severe global floods, drought, heat, and storm stress.',
     sections: [
       {
-        heading: 'Why this El Niño is expected to hit hard into next year',
+        heading: 'Why the 2026–27 El Niño is hitting communities hard',
         paragraphs: [
           'Official NOAA Oceanic Niño Index tracking places the current El Niño among the strongest events on record. Major El Niño peaks do not end when ocean temperatures crest. Because heat stored in the Pacific cascades through river basins, soil moisture, hydroelectric reservoirs, crops, and regional weather systems for months afterwards, the heaviest human and economic disruption often rolls straight into the following year.',
           'Preparing both for immediate emergencies today and for longer-term recovery over the coming months gives households and local communities a far stronger chance to stay safe and rebuild.',
@@ -98,7 +98,7 @@ export const ENSO_TOPICS: EnsoTopic[] = [
         heading: 'Other ocean and atmospheric drivers',
         paragraphs: [
           'During neutral periods, phenomena such as the Indian Ocean Dipole (IOD), the Southern Annular Mode (SAM), the Madden–Julian Oscillation (MJO), and local sea surface temperature anomalies play a larger role in shaping rainfall, heatwaves, and storm behaviour.',
-          'Communities should treat ENSO-Neutral periods as vital windows for preparedness: reviewing household evacuation plans, checking insurance coverage, clearing drains and gutters, and locating verified municipal relief centres before the next severe season arrives.',
+          'Quiet periods between big events are the best time to get ready, check on neighbours, clear drains and gutters, check insurance, and note down accessible local shelters before the next severe season arrives.',
         ],
       },
     ],
@@ -123,9 +123,10 @@ export const ENSO_TOPICS: EnsoTopic[] = [
         ],
       },
       {
-        heading: 'Building community resilience',
+        heading: 'How severe weather folds into everyday life',
         paragraphs: [
-          'Preparing for climate-intensified ENSO extremes combines early warning science with equitable local relief. Knowing your official emergency numbers, identifying accessible evacuation centres in advance, keeping copies of essential medical prescriptions, and supporting community-led recovery networks save lives when severe weather strikes.',
+          'Extreme weather does not stay in a separate box from daily life. When floods, heatwaves, or drought hit, they fold straight into rent stress, lost work, higher food prices, power outages, and crowded temporary housing, and those everyday pressures make every storm harder to survive.',
+          'Community experience and research consistently show that domestic and family violence, housing loss and homelessness, food pressure, and health strain rise during and after major weather events. At the same time, families, friends, and neighbours end up pulling together to look after one another. Having wheelchair-accessible shelters, women’s and domestic violence refuges, homelessness services, and local food relief easy to find is part of weather relief itself.',
         ],
       },
     ],

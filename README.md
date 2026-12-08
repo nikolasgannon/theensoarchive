@@ -2,7 +2,7 @@
 
 # The ENSO Archive
 
-**Free, open-source local relief directory and climate guide built in response to one of the strongest El Niño events on record leading into next year.**
+**Free, open-source local relief directory and climate guide built in response to the 2026–27 El Niño, one of the strongest events on record.**
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-ensoarchive.info-1565D8?style=for-the-badge)](https://ensoarchive.info)
 [![License: MIT](https://img.shields.io/badge/License-MIT-137333?style=for-the-badge)](./LICENSE)
@@ -19,9 +19,9 @@
 
 ## Why this exists
 
-The ENSO Archive was built in response to one of the strongest El Niño events on record, expected to hit communities across the globe hard leading into next year.
+The ENSO Archive was built in response to the 2026–27 El Niño, one of the strongest events on record. Our goal is to gather as many free, verified local resources as possible in one place for floods, drought, heatwaves, storms, shelters, and everyday support.
 
-Started by [Nikolas Gannon](https://www.nikolasgannon.com.au/) in collaboration with National Geographic Young Explorer [Erfan Firouzi](https://thewildlifefocus.com/), this project grew out of months of discussing the real-world impacts of El Niño while planning a film project together.
+Started by [Nikolas Gannon](https://www.nikgannonphotography.com/) in collaboration with National Geographic Young Explorer [Erfan Firouzi](https://thewildlifefocus.com/), this project grew out of months of discussing the real-world impacts of El Niño while planning a film project together.
 
 Floods, landslides, prolonged drought, bushfires, heatwaves, and power or food disruptions hit different communities in completely different ways at the exact same time. People need fast access to verified local support without ads, accounts, paywalls, or broken directories.
 

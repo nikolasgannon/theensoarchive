@@ -31,7 +31,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
       'volunteer-recovery',
     ],
     locationText: 'Guayaquil and Guayas coastal parishes',
-    hours: '24/7 emergency municipal dispatch via ECU 911; municipal portals daily',
+    hours: '24/7 emergency line via ECU 911, council portals daily',
     servicesProvidedInline:
       'Local flood shelters, clean drinking water tankers, emergency food kits, storm drain clearing, and neighbourhood recovery coordination.',
     summary:
@@ -69,7 +69,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
       'volunteer-recovery',
     ],
     locationText: 'Distrito Metropolitano de Quito, Pichincha',
-    hours: '24/7 emergency operations via ECU 911; Patronato Municipal offices Monday to Friday',
+    hours: '24/7 emergency help via ECU 911, Patronato Municipal offices Monday to Friday',
     servicesProvidedInline:
       'Landslide and mudslide emergency shelter, water rationing and tanker updates, dry-season wildfire response, and municipal family assistance.',
     summary:
@@ -192,7 +192,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
       'youth-family-support',
     ],
     locationText: 'District offices nationwide across Ecuador and online via gob.ec',
-    hours: 'Online 24/7; district offices Monday to Friday 8:00 AM to 5:00 PM',
+    hours: 'Online 24/7, district offices Monday to Friday 8:00am–5:00pm',
     servicesProvidedInline:
       'Bono de Contingencia emergency cash grants, family food and hygiene kits, infant nutrition support, and ongoing social protection.',
     summary:
@@ -230,7 +230,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     summary:
       'Ecuador Ministry of Public Health toll-free line connecting callers to public clinics for floodwater illness, dengue or heat care, and confidential crisis counselling.',
     eligibility: [
-      'All residents in Ecuador; free from any landline or mobile phone.',
+      'All residents in Ecuador, free from any landline or mobile phone.',
     ],
     accessFeatures: [
       { type: 'free', label: 'Free' },
@@ -252,7 +252,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     categories: ['domestic-violence', 'support-counselling', 'advice-advocacy'],
     subOptions: ['immediate-safety', 'safe-refuge', 'legal-protection', 'disaster-trauma'],
     locationText: 'Servicios de Protección Integral (SPI) nationwide across Ecuador',
-    hours: 'Emergency response 24/7 via ECU 911; SPI centres Monday to Friday',
+    hours: 'Emergency response 24/7 via ECU 911, SPI centres Monday to Friday',
     servicesProvidedInline:
       'Confidential safety planning, crisis refuge referrals, psychological care, and legal accompaniment for women and families experiencing violence.',
     summary:
@@ -280,7 +280,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     categories: ['advice-advocacy', 'housing-evacuation', 'everyday-needs'],
     subOptions: ['disaster-legal-aid', 'tenancy-advocacy', 'insurance-disputes', 'documents-id'],
     locationText: 'Provincial legal offices nationwide across Ecuador',
-    hours: 'Online requests 24/7; offices Monday to Friday 8:00 AM to 5:00 PM',
+    hours: 'Online requests 24/7, offices Monday to Friday 8:00am–5:00pm',
     servicesProvidedInline:
       'Free legal defence, tenancy and housing disputes, civil rights protection, and help replacing lost legal or identity documents.',
     summary:
@@ -305,9 +305,9 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     categories: ['money-help', 'work-learning'],
     subOptions: ['small-business-farm', 'employment-loss', 'volunteer-recovery'],
     locationText: 'Provincial agricultural offices across Coast, Sierra, and Amazon',
-    hours: 'Online 24/7; provincial offices Monday to Friday',
+    hours: 'Online 24/7, provincial offices Monday to Friday',
     servicesProvidedInline:
-      'Emergency agricultural insurance claims, flood- and drought-resilient seed packs, livestock feed assistance, and rural livelihood recovery.',
+      'Farm insurance claims, hardy seed packs for flood and drought recovery, livestock feed help, and rural income support.',
     summary:
       'Longer-term agricultural recovery programmes for small farmers and rural workers hit by coastal flooding or Andean highland drought.',
     eligibility: [
@@ -416,7 +416,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     categories: ['money-help', 'food-water', 'work-learning'],
     subOptions: ['disaster-grants', 'small-business-farm', 'emergency-food', 'employment-loss'],
     locationText: 'Regional offices nationwide across Peru',
-    hours: 'Online 24/7; regional offices Monday to Friday',
+    hours: 'Online 24/7, regional offices Monday to Friday',
     servicesProvidedInline:
       'Emergency household cash support, community kitchens (ollas comunes), and links to MIDAGRI agricultural drought and flood recovery insurance.',
     summary:
@@ -447,7 +447,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     categories: ['housing-evacuation', 'food-water', 'everyday-needs', 'work-learning'],
     subOptions: ['evacuation-centre', 'drinking-water', 'emergency-food', 'volunteer-recovery'],
     locationText: 'Bogotá D.C. and surrounding localities',
-    hours: '24/7 emergency dispatch via 123; online schedules daily',
+    hours: '24/7 emergency line via 123, online schedules daily',
     servicesProvidedInline:
       'Water supply schedules, wildfire smoke advisories, flash-flood alerts, and municipal family assistance.',
     summary:
@@ -608,7 +608,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     categories: ['health-wellbeing', 'support-counselling', 'domestic-violence'],
     subOptions: ['first-aid-clinics', 'heat-smoke-health', 'disaster-trauma', 'immediate-safety'],
     locationText: 'Public health centres nationwide across Bolivia',
-    hours: 'Health line 168 daily; public clinics nationwide',
+    hours: 'Health line 168 daily, public clinics nationwide',
     servicesProvidedInline:
       'Smoke inhalation care, floodwater infection clinics, universal public health access (SUS), and crisis referrals.',
     summary:
@@ -695,11 +695,11 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     categories: ['money-help', 'food-water', 'everyday-needs', 'work-learning'],
     subOptions: ['disaster-grants', 'emergency-bills', 'emergency-food', 'clothing-bedding', 'employment-loss'],
     locationText: 'Local CRAS centres across every municipality in Brazil',
-    hours: 'Online 24/7; local CRAS centres Monday to Friday',
+    hours: 'Online 24/7, local CRAS centres Monday to Friday',
     servicesProvidedInline:
       'Emergency household rebuilding grants, Cadastro Único social aid, food baskets, and longer-term income protection.',
     summary:
-      'Federal social development ministry connecting displaced or drought-affected families to municipal CRAS centres and financial recovery payments.',
+      'Federal social ministry connecting families affected by floods or drought to local CRAS centres and financial recovery payments.',
     eligibility: [
       'Low-income and disaster-affected households in Brazil.',
     ],
@@ -814,7 +814,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
       'immediate-safety',
     ],
     locationText: 'Online and branches nationwide across Chile',
-    hours: 'Online 24/7; phone 101 Monday to Friday',
+    hours: 'Online 24/7, phone 101 Monday to Friday',
     servicesProvidedInline:
       'Bono de Recuperación disaster grants, home-rebuilding subsidies, free ID replacements, and access to Fono 1455 family violence support.',
     summary:
@@ -934,7 +934,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     categories: ['money-help', 'work-learning', 'food-water'],
     subOptions: ['small-business-farm', 'employment-loss', 'drinking-water'],
     locationText: 'Regional field offices across Luzon, Visayas, and Mindanao',
-    hours: 'Online 24/7; regional offices Monday to Friday',
+    hours: 'Online 24/7, regional offices Monday to Friday',
     servicesProvidedInline:
       'Drought-tolerant seeds, crop insurance indemnities, irrigation pump support, and fisherfolk livelihood recovery.',
     summary:
@@ -963,7 +963,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     categories: ['food-water', 'money-help', 'everyday-needs', 'housing-evacuation'],
     subOptions: ['emergency-food', 'disaster-grants', 'clothing-bedding', 'hygiene-packs', 'evacuation-centre'],
     locationText: 'Nationwide across Indonesia via provincial Dinas Sosial and Tagana teams',
-    hours: 'Call centre 171 daily; Tagana disaster kitchens 24/7 during emergencies',
+    hours: 'Call centre 171 daily, Tagana disaster kitchens open 24/7 during emergencies',
     servicesProvidedInline:
       'Emergency public kitchens, family food and clothing kits, temporary shelter logistics, and social recovery cash aid.',
     summary:
@@ -992,7 +992,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     locationText: 'Nationwide across Indonesia',
     hours: '24 hours, 7 days',
     servicesProvidedInline:
-      'Confidential crisis reporting (129), safe house coordination, psychosocial counselling, and legal protection referrals.',
+      'Confidential crisis reporting (129), safe house referrals, counselling, and legal protection help.',
     summary:
       'National 24/7 protection service supporting women and children experiencing violence, displacement vulnerability, or unsafe shelter conditions.',
     eligibility: [
@@ -1179,7 +1179,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     locationText: 'Nationwide across all districts and coastal upazilas of Bangladesh',
     hours: '24/7 IVR early warning 1090',
     servicesProvidedInline:
-      'Automated cyclone and river-flood warnings (1090), cyclone shelter activation, emergency rice and cash relief, and house rebuilding grants.',
+      'Automated cyclone and river-flood warnings (1090), opening cyclone shelters, emergency rice and cash relief, and house rebuilding grants.',
     summary:
       'National disaster management agency operating cyclone shelters, flood relief supplies, and post-disaster rebuilding programmes across Bangladesh.',
     eligibility: [
@@ -1195,7 +1195,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
   },
   {
     id: 'bd-helpline-109',
-    name: 'National Helpline 109, Safety, Legal & Psychosocial Support',
+    name: 'National Helpline 109, Safety, Legal & Counselling Support',
     url: 'https://mowca.gov.bd/',
     organisation: 'Ministry of Women and Children Affairs',
     jurisdiction: 'national',
@@ -1392,7 +1392,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     locationText: 'County branches nationwide across Kenya (Nairobi, Mombasa, Kisumu, Garissa, Turkana)',
     hours: '24/7 toll-free hotline 1199',
     servicesProvidedInline:
-      'Emergency flood evacuation, clean water trucking, food and cash assistance, mobile medical clinics, and psychosocial support.',
+      'Emergency flood evacuation, clean water trucking, food and cash help, mobile clinics, and emotional support.',
     summary:
       'Kenya primary humanitarian responder running county-level relief for both intense El Niño short-rain floods and arid-county droughts.',
     eligibility: [
@@ -1417,7 +1417,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     categories: ['domestic-violence', 'advice-advocacy', 'work-learning', 'food-water'],
     subOptions: ['immediate-safety', 'safe-refuge', 'legal-protection', 'volunteer-recovery', 'emergency-food'],
     locationText: 'Nationwide across Kenya',
-    hours: 'GBV Helpline 1195 operates 24/7; situation portal updated daily',
+    hours: 'Helpline 1195 open 24/7, website updated daily',
     servicesProvidedInline:
       '24/7 toll-free family violence safety and legal referrals (1195) alongside live county flood and drought relief directories.',
     summary:
@@ -1448,7 +1448,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     servicesProvidedInline:
       'Drought food relief, emergency water distribution, river-flood shelter coordination, and agricultural recovery alerts.',
     summary:
-      'Ethiopia national disaster risk commission coordinating emergency food, water, and flood relief alongside long-term drought resilience.',
+      'Ethiopia national disaster commission providing emergency food, water, and flood relief along with longer-term drought recovery.',
     eligibility: [
       'Affected communities across Ethiopia coordinated with regional and woreda offices.',
     ],
@@ -1475,7 +1475,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     summary:
       'National Somali disaster agency coordinating rapid flood rescue, clean water supply, and humanitarian relief during severe El Niño rains and dry spells.',
     eligibility: [
-      'All displaced and weather-affected communities across Somalia.',
+      'All communities across Somalia affected by floods or drought.',
     ],
     accessFeatures: [
       { type: 'free', label: 'Free' },
@@ -1498,7 +1498,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     servicesProvidedInline:
       'Cyclone and flood evacuation centres, emergency food and shelter kits, southern drought water aid, and community rebuilding.',
     summary:
-      'Mozambique national disaster agency leading emergency shelter activation for Indian Ocean cyclones and drought relief across southern provinces.',
+      'Mozambique national disaster agency opening emergency shelters for Indian Ocean cyclones and running drought relief across southern provinces.',
     eligibility: [
       'Affected households across Mozambique.',
     ],
@@ -1519,7 +1519,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     categories: ['food-water', 'money-help', 'housing-evacuation', 'work-learning'],
     subOptions: ['emergency-food', 'drinking-water', 'disaster-grants', 'small-business-farm', 'evacuation-centre'],
     locationText: 'Lusaka and district disaster committees across Zambia',
-    hours: 'Online 24/7; district offices Monday to Friday',
+    hours: 'Online 24/7, district offices Monday to Friday',
     servicesProvidedInline:
       'Emergency drought food relief, borehole and clean water rehabilitation, social cash transfer expansion, and farmer seed recovery.',
     summary:
@@ -1686,7 +1686,7 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
     categories: ['money-help', 'food-water', 'everyday-needs'],
     subOptions: ['disaster-grants', 'emergency-bills', 'emergency-food', 'clothing-bedding'],
     locationText: 'SASSA offices nationwide across South Africa',
-    hours: 'Online 24/7; local SASSA offices Monday to Friday',
+    hours: 'Online 24/7, local SASSA offices Monday to Friday',
     servicesProvidedInline:
       'Temporary Social Relief of Distress food parcels, vouchers, and emergency financial grants for disaster-hit households.',
     summary:

@@ -24,14 +24,14 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     categories: ['housing-evacuation', 'food-water', 'everyday-needs', 'work-learning'],
     subOptions: ['evacuation-centre', 'showers-laundry', 'emergency-food', 'volunteer-recovery'],
     locationText: 'Town Hall House, 456 Kent Street, Sydney NSW',
-    hours: 'Monday to Friday 8:00am–6:00pm (24/7 activation during severe weather events)',
+    hours: 'Monday to Friday 8:00am–6:00pm, open 24/7 during severe weather',
     servicesProvidedInline:
-      'Activated evacuation and heat-relief centres, device charging, potable water refill points, shower access referrals, and local community recovery coordination.',
+      'Evacuation and cool-down centres, phone charging, drinking water refill points, shower referrals, and local recovery support.',
     summary:
-      'City of Sydney opens municipal community centres as cooling hubs during extreme heatwaves and emergency relief points during severe storms or floods. Staff connect displaced residents directly with state housing, food relief, and welfare agencies.',
+      'City of Sydney opens local community centres as cool spaces during extreme heatwaves and emergency relief centres during storms or floods. Staff connect residents directly with housing, food, and welfare support.',
     eligibility: [
       'Open to all residents, rough sleepers, and visitors within the Sydney metropolitan area.',
-      'No referral or identification required to enter an activated relief or heat-haven centre.',
+      'No referral or ID needed to walk into an open relief or cool-down centre.',
     ],
     accessFeatures: [
       { type: 'wheelchair', label: 'Full wheelchair access' },
@@ -58,10 +58,10 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     servicesProvidedInline:
       'In-person flood recovery case management, emergency accommodation referrals, disaster grant application assistance, and document replacement support.',
     summary:
-      'Joint municipal and state recovery hub serving Lismore and the Northern Rivers catchment after severe La Niña flooding and storm damage. Residents can speak face-to-face with housing, insurance, and mental health outreach teams in one location.',
+      'Joint council and state recovery centre serving Lismore and the Northern Rivers after flooding and storm damage. Residents can speak face-to-face with housing, insurance, and mental health teams in one place.',
     eligibility: [
       'Available to anyone living or working in the Lismore and Northern Rivers region affected by severe weather.',
-      'No referral required; walk-in support is available during opening hours.',
+      'No referral needed. Walk-in help is available during opening hours.',
     ],
     accessFeatures: [
       { type: 'wheelchair', label: 'Full wheelchair access' },
@@ -83,7 +83,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     categories: ['housing-evacuation', 'food-water', 'everyday-needs', 'health-wellbeing'],
     subOptions: ['evacuation-centre', 'heat-smoke-health', 'showers-laundry', 'drinking-water'],
     locationText: 'Melbourne Town Hall, 90–130 Swanston Street, Melbourne VIC',
-    hours: 'Monday to Friday 7:30am–6:00pm (24/7 municipal relief activation during emergencies)',
+    hours: 'Monday to Friday 7:30am–6:00pm, open 24/7 during emergencies',
     servicesProvidedInline:
       'Municipal emergency relief centres, extreme heat cooling shelters, drinking water fountains, emergency bedding coordination, and community welfare checks.',
     summary:
@@ -113,9 +113,9 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     categories: ['housing-evacuation', 'everyday-needs', 'food-water', 'work-learning'],
     subOptions: ['evacuation-centre', 'home-repairs', 'showers-laundry', 'volunteer-recovery'],
     locationText: 'Brisbane Square, 266 George Street, Brisbane QLD',
-    hours: '24/7 disaster contact centre during severe weather; council centres Monday to Friday 8:00am–5:00pm',
+    hours: '24/7 phone line during severe weather, council centres Monday to Friday 8:00am–5:00pm',
     servicesProvidedInline:
-      'Sandbag distribution depots, activated evacuation centres, storm debris clean-up coordination, and local community recovery hubs.',
+      'Sandbag pickup points, open evacuation centres, storm clean-up help, and local recovery centres.',
     summary:
       'Brisbane City Council operates emergency evacuation centres, flood sandbag stations, and post-storm recovery hubs across Brisbane suburbs. Residents receive practical clean-up support and direct links to Queensland Government relief grants.',
     eligibility: [
@@ -143,14 +143,14 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     categories: ['housing-evacuation', 'food-water', 'everyday-needs', 'health-wellbeing'],
     subOptions: ['evacuation-centre', 'drinking-water', 'home-repairs', 'disability-medical-power'],
     locationText: '103 Walker Street, Townsville QLD',
-    hours: '24/7 during cyclone and monsoon flood activations; weekdays 8:00am–5:00pm',
+    hours: 'Open 24/7 during cyclones and floods, weekdays 8:00am–5:00pm',
     servicesProvidedInline:
       'Cyclone shelter status, flood evacuation centres, clean water supply alerts, and emergency power support referrals for medically vulnerable residents.',
     summary:
       'Townsville Local Disaster Management Group manages cyclone shelters, flood warnings, and community recovery hubs across North Queensland. Verified updates cover open evacuation sites, road closures, and safe drinking water distribution.',
     eligibility: [
       'Available to all Townsville and surrounding North Queensland residents and visitors.',
-      'No referral required; priority assistance available for people with medical power needs.',
+      'No referral needed. Priority help is available for people who rely on medical power.',
     ],
     accessFeatures: [
       { type: 'wheelchair', label: 'Full wheelchair access' },
@@ -183,7 +183,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
       'NSW SES is the lead state agency for flood, storm, and tsunami emergencies across New South Wales. Volunteer units provide urgent temporary property protection and coordinate safe evacuation routes during severe weather.',
     eligibility: [
       'Available to any household or individual in New South Wales experiencing storm or flood damage.',
-      'No referral required; call 132 500 for storm assistance or 000 for life-threatening emergencies.',
+      'No referral needed. Call 132 500 for storm help or 000 in a life-threatening emergency.',
     ],
     accessFeatures: [
       { type: 'free', label: 'Free service' },
@@ -213,7 +213,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
       'Service NSW delivers state disaster recovery payments, emergency housing placements, and fee-free identity document replacement after declared natural disasters. Dedicated Disaster Recovery Customer Care specialists guide applicants by phone or at local centres.',
     eligibility: [
       'Residents and small businesses in declared New South Wales disaster areas.',
-      'No referral required; income and insurance criteria apply to certain household content grants.',
+      'No referral needed. Income and insurance rules apply to some household grants.',
     ],
     accessFeatures: [
       { type: 'wheelchair', label: 'Full wheelchair access' },
@@ -240,10 +240,10 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     servicesProvidedInline:
       'Personal Hardship Assistance Program emergency payments, recovery support workers, clean-up coordination, and temporary accommodation referrals.',
     summary:
-      'Emergency Recovery Victoria coordinates state financial relief, local recovery hubs, and long-term rebuilding support after floods, storms, and bushfires. Recovery support workers help households navigate insurance, housing, and mental health services.',
+      'Emergency Recovery Victoria connects people to state hardship payments, local recovery hubs, and rebuilding help after floods, storms, and bushfires. Support workers help households work through insurance, housing, and mental health services.',
     eligibility: [
-      'Victorians whose primary residence has been damaged, evacuated, or isolated by severe weather.',
-      'No referral required; call 1800 560 760 or visit an active regional recovery hub.',
+      'Victorians whose home has been damaged, evacuated, or cut off by severe weather.',
+      'No referral needed. Call 1800 560 760 or visit an open local recovery hub.',
     ],
     accessFeatures: [
       { type: 'wheelchair', label: 'Full wheelchair access' },
@@ -266,13 +266,13 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     categories: ['money-help', 'housing-evacuation', 'food-water', 'everyday-needs'],
     subOptions: ['disaster-grants', 'emergency-bills', 'temporary-accommodation', 'clothing-bedding'],
     locationText: 'Queensland statewide (Community Recovery Hotline 1800 173 349)',
-    hours: '24/7 during major disaster activations; standard weekdays 8:00am–5:00pm',
+    hours: 'Open 24/7 during major emergencies, standard weekdays 8:00am–5:00pm',
     servicesProvidedInline:
-      'Emergency Hardship Assistance grants for food, clothing, and medication, Essential Services Safety and Reconnection grants, and mobile community recovery hubs.',
+      'Emergency hardship grants for food, clothing, and medication, power and water reconnection grants, and mobile recovery hubs.',
     summary:
-      'Queensland Community Recovery provides rapid financial assistance to households facing immediate hardship after cyclones, floods, and severe storms. Mobile recovery teams deploy directly into affected towns to process applications in person.',
+      'Queensland Community Recovery provides fast financial help to households after cyclones, floods, and severe storms. Mobile recovery teams travel directly to affected towns to help with applications in person.',
     eligibility: [
-      'Residents located in activated Queensland disaster areas experiencing immediate financial hardship or essential service loss.',
+      'Residents in declared Queensland disaster areas facing immediate hardship or loss of power, water, or essential services.',
       'No referral required.',
     ],
     accessFeatures: [
@@ -303,7 +303,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
       'Legal Aid NSW operates a dedicated Disaster Response Legal Service assisting people affected by floods, bushfires, and severe storms. Lawyers review rejected insurance claims, represent tenants, and assist with disaster grant appeals.',
     eligibility: [
       'Free initial disaster legal advice is available to anyone affected by a severe weather event in New South Wales.',
-      'No referral required; means tests may apply for ongoing court representation.',
+      'No referral needed. Income checks may apply for ongoing court representation.',
     ],
     accessFeatures: [
       { type: 'wheelchair', label: 'Full wheelchair access' },
@@ -335,7 +335,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
       'Services Australia administers federal financial support when severe floods, cyclones, or bushfires trigger a national disaster declaration. Payments assist individuals and families whose homes are severely damaged or whose employment is interrupted.',
     eligibility: [
       'Australian residents and eligible visa holders living or working in a declared local government area.',
-      'No referral required; identity verification is completed online or at a Services Australia service centre.',
+      'No referral needed. Identity checks are done online or at a Services Australia centre.',
     ],
     accessFeatures: [
       { type: 'free', label: 'Free service' },
@@ -354,15 +354,15 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     countries: ['Australia'],
     categories: ['housing-evacuation', 'support-counselling', 'food-water', 'everyday-needs'],
     subOptions: ['evacuation-centre', 'disaster-trauma', 'emergency-food', 'hygiene-packs', 'community-hubs'],
-    locationText: 'Australia-wide (Deployed at active evacuation and relief centres)',
-    hours: '24/7 during emergency activations; enquiries Monday to Friday 9:00am–5:00pm',
+    locationText: 'Australia-wide, at open evacuation and relief centres',
+    hours: 'Open 24/7 during emergencies, general enquiries Monday to Friday 9:00am–5:00pm',
     servicesProvidedInline:
-      'Psychological first aid at evacuation centres, Register.Find.Reunite. family tracing, emergency relief packs, and long-term disaster recovery outreach.',
+      'Emotional support at evacuation centres, Register.Find.Reunite. family tracing, emergency supply packs, and longer-term recovery support.',
     summary:
-      'Australian Red Cross teams staff official evacuation centres nationwide to welcome displaced families, provide trauma-informed emotional support, and reconnect separated relatives. Prepared guides and recovery outreach continue months after severe weather passes.',
+      'Australian Red Cross teams staff evacuation centres across Australia to welcome families who had to leave home, offer calm emotional support, and help reconnect separated relatives. Follow-up recovery support continues months after severe weather passes.',
     eligibility: [
-      'Open to everyone in Australia impacted by floods, bushfires, cyclones, heatwaves, or drought.',
-      'No referral required.',
+      'Open to everyone in Australia affected by floods, bushfires, cyclones, heatwaves, or drought.',
+      'No referral needed.',
     ],
     accessFeatures: [
       { type: 'wheelchair', label: 'Full wheelchair access' },
@@ -389,7 +389,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
       'Lifeline provides immediate, confidential crisis support for anyone feeling overwhelmed, distressed, or experiencing trauma during or after severe weather events. Trained crisis supporters listen without judgement and help plan next steps for safety.',
     eligibility: [
       'Available to anyone anywhere in Australia experiencing emotional distress or crisis.',
-      'No referral required; completely free and confidential.',
+      'No referral needed. Completely free and confidential.',
     ],
     accessFeatures: [
       { type: 'free', label: 'Free service' },
@@ -412,12 +412,12 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     locationText: 'Australia-wide (Call 1800 737 732 or text 0458 737 732)',
     hours: '24 hours a day, 7 days a week',
     servicesProvidedInline:
-      'Confidential trauma-informed counselling, emergency safety planning during disasters and evacuations, refuge referrals, and legal protection pathways.',
+      'Confidential counselling, emergency safety planning during disasters and evacuations, refuge referrals, and legal help.',
     summary:
-      'Rates of domestic and family violence often escalate during disasters, evacuations, and financial stress. 1800RESPECT provides 24/7 confidential telephone, text, and online counselling with warm referrals to safe refuges and state protection services.',
+      'Domestic and family violence often spikes during severe weather, evacuations, and money stress. 1800RESPECT offers 24/7 confidential phone, text, and online counselling with direct referrals to safe refuges and state protection services.',
     eligibility: [
       'Open to anyone in Australia experiencing, at risk of, or supporting someone affected by domestic, family, or sexual violence.',
-      'No referral required; free interpreters available via TIS National (131 450).',
+      'No referral needed. Free interpreters are available through TIS National (131 450).',
     ],
     accessFeatures: [
       { type: 'free', label: 'Free service' },
@@ -426,6 +426,219 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
       { type: 'multilingual', label: 'Multilingual support' },
     ],
     phone: '1800 737 732',
+  },
+  {
+    id: 'au-nsw-link2home',
+    name: 'Link2home NSW Homelessness & Emergency Shelter',
+    url: 'https://dcj.nsw.gov.au/',
+    organisation: 'NSW Government (Homes NSW & DCJ)',
+    jurisdiction: 'state',
+    jurisdictionLabel: 'State housing helpline',
+    countries: ['Australia'],
+    states: ['New South Wales'],
+    cities: ['sydney', 'parramatta', 'newcastle', 'wollongong', 'lismore', 'byron bay'],
+    categories: ['housing-evacuation', 'domestic-violence', 'everyday-needs'],
+    subOptions: ['temporary-accommodation', 'safe-refuge', 'tenancy-displacement'],
+    locationText: 'New South Wales statewide (Call 1800 152 152)',
+    hours: '24 hours a day, 7 days a week',
+    servicesProvidedInline:
+      'Emergency beds, temporary shelter referrals, homelessness support, and connections to local housing services across NSW.',
+    summary:
+      'Link2home is the 24/7 NSW homelessness line. Staff help people sleeping rough, facing sudden eviction, or forced out of home by floods, heat, or family violence find safe temporary accommodation and local support.',
+    eligibility: [
+      'Open to anyone in New South Wales who is homeless or at risk of losing a safe place to stay.',
+      'No referral needed. Call 1800 152 152 anytime.',
+    ],
+    accessFeatures: [
+      { type: 'free', label: 'Free service' },
+      { type: 'no-referral', label: 'No referral required' },
+      { type: 'confidential', label: 'Confidential support' },
+      { type: 'multilingual', label: 'Multilingual support' },
+      { type: 'phone-online', label: '24/7 phone service' },
+    ],
+    phone: '1800 152 152',
+    actionHorizon: 'immediate',
+  },
+  {
+    id: 'au-nsw-dv-line',
+    name: 'NSW Domestic Violence Line & Women’s Refuge Referrals',
+    url: 'https://dcj.nsw.gov.au/',
+    organisation: 'NSW Department of Communities and Justice',
+    jurisdiction: 'state',
+    jurisdictionLabel: 'State crisis line',
+    countries: ['Australia'],
+    states: ['New South Wales'],
+    cities: ['sydney', 'parramatta', 'newcastle', 'wollongong', 'lismore', 'byron bay'],
+    categories: ['domestic-violence', 'housing-evacuation', 'support-counselling'],
+    subOptions: ['immediate-safety', 'safe-refuge', 'legal-protection', 'temporary-accommodation'],
+    locationText: 'New South Wales statewide (Call 1800 65 64 63)',
+    hours: '24 hours a day, 7 days a week',
+    servicesProvidedInline:
+      'Confidential crisis counselling, women’s refuge placements, safe transport help, and referrals to police or legal support.',
+    summary:
+      'Free 24/7 NSW crisis line connecting women and children facing domestic or family violence to safe refuges, emergency stays, and practical safety plans, especially when severe weather or money stress makes home unsafe.',
+    eligibility: [
+      'Open to women and anyone experiencing domestic or family violence across New South Wales.',
+      'No referral needed. Free interpreters and TTY (1800 671 442) available.',
+    ],
+    accessFeatures: [
+      { type: 'free', label: 'Free service' },
+      { type: 'no-referral', label: 'No referral required' },
+      { type: 'confidential', label: 'Confidential support' },
+      { type: 'multilingual', label: 'Multilingual support' },
+      { type: 'phone-online', label: '24/7 phone service' },
+    ],
+    phone: '1800 65 64 63',
+    actionHorizon: 'immediate',
+  },
+  {
+    id: 'au-vic-safe-steps',
+    name: 'Safe Steps Family Violence Crisis & Women’s Refuge Support',
+    url: 'https://www.safesteps.org.au/our-services/',
+    organisation: 'Safe Steps Family Violence Response Centre',
+    jurisdiction: 'state',
+    jurisdictionLabel: 'State crisis refuge service',
+    countries: ['Australia'],
+    states: ['Victoria'],
+    cities: ['melbourne', 'geelong', 'ballarat', 'bendigo', 'shepparton'],
+    categories: ['domestic-violence', 'housing-evacuation', 'support-counselling'],
+    subOptions: ['immediate-safety', 'safe-refuge', 'temporary-accommodation'],
+    locationText: 'Victoria statewide (Call 1800 015 188)',
+    hours: '24 hours a day, 7 days a week',
+    servicesProvidedInline:
+      'Safe women’s refuge stays, emergency hotel accommodation, pet-friendly safety options, and 24/7 crisis planning.',
+    summary:
+      'Safe Steps is Victoria’s 24/7 family violence crisis service, helping women, children, and people at risk leave unsafe homes quickly with access to secure refuges and emergency housing.',
+    eligibility: [
+      'Open to women, children, and people across Victoria experiencing domestic or family violence.',
+      'No referral needed. Free interpreters available.',
+    ],
+    accessFeatures: [
+      { type: 'free', label: 'Free service' },
+      { type: 'no-referral', label: 'No referral required' },
+      { type: 'confidential', label: 'Confidential support' },
+      { type: 'multilingual', label: 'Multilingual support' },
+      { type: 'phone-online', label: '24/7 phone and web chat' },
+    ],
+    phone: '1800 015 188',
+    actionHorizon: 'immediate',
+  },
+  {
+    id: 'au-qld-dvconnect',
+    name: 'DVConnect Womensline & Emergency Refuges',
+    url: 'https://www.dvconnect.org/',
+    organisation: 'DVConnect Queensland',
+    jurisdiction: 'state',
+    jurisdictionLabel: 'State crisis refuge service',
+    countries: ['Australia'],
+    states: ['Queensland'],
+    cities: ['brisbane', 'gold coast', 'townsville', 'cairns', 'rockhampton', 'mackay'],
+    categories: ['domestic-violence', 'housing-evacuation', 'support-counselling'],
+    subOptions: ['immediate-safety', 'safe-refuge', 'temporary-accommodation'],
+    locationText: 'Queensland statewide (Call 1800 811 811)',
+    hours: '24 hours a day, 7 days a week',
+    servicesProvidedInline:
+      'Women’s refuge placements, safe transport, emergency accommodation, pet care through Pets in Crisis, and safety planning.',
+    summary:
+      'DVConnect Womensline helps women and children across Queensland reach safe refuges, emergency transport, and confidential crisis counselling 24 hours a day.',
+    eligibility: [
+      'Open to women and children anywhere in Queensland feeling unsafe at home.',
+      'No referral needed. Free interpreters available.',
+    ],
+    accessFeatures: [
+      { type: 'free', label: 'Free service' },
+      { type: 'no-referral', label: 'No referral required' },
+      { type: 'confidential', label: 'Confidential support' },
+      { type: 'multilingual', label: 'Multilingual support' },
+      { type: 'phone-online', label: '24/7 phone service' },
+    ],
+    phone: '1800 811 811',
+    actionHorizon: 'immediate',
+  },
+  {
+    id: 'au-nat-ask-izzy',
+    name: 'Ask Izzy Local Shelters, Food Relief & Everyday Help',
+    url: 'https://askizzy.org.au/',
+    organisation: 'Infoxchange',
+    jurisdiction: 'national',
+    jurisdictionLabel: 'National community directory',
+    countries: ['Australia'],
+    categories: ['housing-evacuation', 'food-water', 'domestic-violence', 'everyday-needs', 'money-help', 'support-counselling'],
+    subOptions: ['temporary-accommodation', 'safe-refuge', 'emergency-food', 'clothing-bedding', 'showers-laundry', 'emergency-bills'],
+    locationText: 'Australia-wide, searchable by suburb or postcode',
+    hours: 'Online 24/7',
+    servicesProvidedInline:
+      'Nearby homelessness shelters, women’s refuges, free hot meals, food pantries, free showers, blankets, and bill help.',
+    summary:
+      'Ask Izzy connects people across Australia to nearby homelessness support, women’s and family shelters, free local meals, clothing, and everyday help without needing a login. Free to browse on the Telstra mobile network.',
+    eligibility: [
+      'Open to anyone in Australia looking for local shelter, food, or everyday support.',
+      'Free, anonymous, and no referral needed.',
+    ],
+    accessFeatures: [
+      { type: 'wheelchair', label: 'Lists wheelchair-accessible services' },
+      { type: 'free', label: 'Free service' },
+      { type: 'no-referral', label: 'No referral required' },
+      { type: 'confidential', label: 'Anonymous search' },
+      { type: 'phone-online', label: 'Mobile-friendly directory' },
+    ],
+    actionHorizon: 'both',
+  },
+  {
+    id: 'au-nat-vinnies',
+    name: 'Vinnies Emergency Food, Housing & Bill Relief',
+    url: 'https://www.vinnies.org.au/find-help',
+    organisation: 'St Vincent de Paul Society Australia',
+    jurisdiction: 'national',
+    jurisdictionLabel: 'National community relief',
+    countries: ['Australia'],
+    categories: ['food-water', 'housing-evacuation', 'money-help', 'everyday-needs'],
+    subOptions: ['emergency-food', 'temporary-accommodation', 'emergency-bills', 'clothing-bedding'],
+    locationText: 'Local Vinnies hubs and support centres across Australia (Call 13 18 12)',
+    hours: 'Support line weekdays, local centre hours vary',
+    servicesProvidedInline:
+      'Food hampers and grocery vouchers, help with urgent power or rent bills, warm clothes and blankets, and homelessness support.',
+    summary:
+      'Vinnies local volunteers help individuals and families facing everyday money stress, homelessness, or recovery after floods, fires, and heatwaves with food, vouchers, clothing, and housing referrals.',
+    eligibility: [
+      'Open to anyone in Australia doing it tough, regardless of background.',
+      'No referral needed. Call 13 18 12 to connect with your nearest branch.',
+    ],
+    accessFeatures: [
+      { type: 'wheelchair', label: 'Wheelchair-accessible hubs' },
+      { type: 'free', label: 'Free service' },
+      { type: 'no-referral', label: 'No referral required' },
+      { type: 'confidential', label: 'Confidential support' },
+    ],
+    phone: '13 18 12',
+    actionHorizon: 'both',
+  },
+  {
+    id: 'au-nat-orange-sky',
+    name: 'Orange Sky Free Mobile Laundry & Hot Showers',
+    url: 'https://orangesky.org.au/',
+    organisation: 'Orange Sky Australia',
+    jurisdiction: 'national',
+    jurisdictionLabel: 'National community support',
+    countries: ['Australia'],
+    categories: ['everyday-needs', 'housing-evacuation', 'support-counselling'],
+    subOptions: ['showers-laundry', 'community-hubs', 'temporary-accommodation'],
+    locationText: 'Mobile vans visiting parks, community centres, and recovery hubs across Australia',
+    hours: 'Regular weekly shifts nationwide, extra shifts after floods and storms',
+    servicesProvidedInline:
+      'Free clothes washing and drying, warm showers, and welcoming chairs to sit and talk with friendly volunteers.',
+    summary:
+      'Orange Sky runs free mobile laundry and shower vans for people doing it tough, sleeping rough, or recovering after floods and power outages. Anyone is welcome to turn up, wash clothes, grab a hot shower, and have a chat.',
+    eligibility: [
+      'Open to anyone in Australia who needs free laundry, a hot shower, or friendly company.',
+      'Walk-up service with no ID or referral needed.',
+    ],
+    accessFeatures: [
+      { type: 'wheelchair', label: 'Ground-level van access' },
+      { type: 'free', label: 'Free service' },
+      { type: 'no-referral', label: 'No referral required' },
+    ],
+    actionHorizon: 'both',
   },
   {
     id: 'au-nat-healthdirect',
@@ -466,14 +679,14 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     categories: ['food-water', 'everyday-needs'],
     subOptions: ['emergency-food', 'drinking-water', 'infant-nutrition', 'hygiene-packs'],
     locationText: 'Distribution warehouses and partner community pantries across all Australian states',
-    hours: 'Varies by local community pantry; disaster relief deliveries coordinated 7 days during emergencies',
+    hours: 'Varies by local pantry, emergency food deliveries run 7 days during severe weather',
     servicesProvidedInline:
       'Emergency food hampers, bottled drinking water, infant formula, and personal hygiene packs distributed through verified local community relief agencies.',
     summary:
       'Foodbank Australia works with state emergency authorities to deliver essential food, clean drinking water, and household supplies to disaster-affected communities. Use the verified locator to find open neighbourhood food hubs and mobile pantries.',
     eligibility: [
       'Open to individuals and families experiencing food insecurity or disaster displacement.',
-      'Some partner pantries are walk-in with no referral required; emergency disaster hampers are free.',
+      'Some partner pantries are walk-in with no referral needed. Emergency food hampers are free.',
     ],
     accessFeatures: [
       { type: 'wheelchair', label: 'Full wheelchair access' },
@@ -524,14 +737,14 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     cities: ['auckland'],
     categories: ['housing-evacuation', 'food-water', 'everyday-needs'],
     subOptions: ['evacuation-centre', 'drinking-water', 'showers-laundry'],
-    locationText: 'Auckland region (Activated Civil Defence Centres and Community Hubs)',
+    locationText: 'Auckland region, at open Civil Defence Centres and Community Hubs',
     hours: '24/7 during flood and cyclone declarations',
     servicesProvidedInline:
       'Emergency shelter, clean water tankers, welfare registration, and local council recovery support across Tamaki Makaurau.',
     summary:
       'Auckland Emergency Management opens Civil Defence Centres and Community Hubs when atmospheric rivers, floods, or ex-tropical cyclones impact the region. Staff coordinate emergency shelter, essential supplies, and rapid building safety assessments.',
     eligibility: [
-      'Open to all Auckland residents and visitors impacted by severe weather.',
+      'Open to all Auckland residents and visitors affected by severe weather.',
       'No referral required.',
     ],
     accessFeatures: [
@@ -579,11 +792,11 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     categories: ['housing-evacuation', 'support-counselling', 'everyday-needs', 'health-wellbeing'],
     subOptions: ['evacuation-centre', 'disaster-trauma', 'clothing-bedding', 'first-aid-clinics'],
     locationText: 'Aotearoa New Zealand nationwide',
-    hours: '24/7 disaster response deployments',
+    hours: 'Open 24/7 during emergencies',
     servicesProvidedInline:
-      'Emergency welfare teams at evacuation hubs, psychosocial first aid, emergency blankets and hygiene packs, and community recovery grants.',
+      'Emergency welfare teams at evacuation hubs, calm emotional support, blankets and hygiene packs, and local recovery grants.',
     summary:
-      'New Zealand Red Cross Disaster Welfare and Support Teams assist Civil Defence agencies during cyclones, storms, and floods. Volunteers deliver practical necessities, first aid, and trauma-informed community care.',
+      'New Zealand Red Cross welfare teams work alongside Civil Defence during cyclones, storms, and floods. Volunteers hand out essential supplies, offer first aid, and check in on affected households.',
     eligibility: [
       'Open to all communities in New Zealand affected by severe weather.',
       'No referral required.',
@@ -609,8 +822,8 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     cities: ['los angeles'],
     categories: ['housing-evacuation', 'food-water', 'everyday-needs', 'health-wellbeing'],
     subOptions: ['evacuation-centre', 'heat-smoke-health', 'showers-laundry', 'drinking-water'],
-    locationText: '200 N. Spring Street, Los Angeles CA (Activated recreation centres citywide)',
-    hours: '24/7 emergency activation during storms, wildfires, and extreme heat',
+    locationText: '200 N. Spring Street, Los Angeles CA, plus open local recreation centres',
+    hours: 'Open 24/7 during storms, wildfires, and extreme heat',
     servicesProvidedInline:
       'Municipal evacuation shelters, extreme heat cooling centres, sandbag pickup sites, and local assistance centres for storm and fire survivors.',
     summary:
@@ -646,7 +859,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     summary:
       'Cal OES coordinates emergency response and state recovery programmes across California during severe winter storms, landslides, droughts, and wildfires. It links residents directly to county Local Assistance Centres and state financial relief.',
     eligibility: [
-      'Available to anyone living in California impacted by a declared or local emergency.',
+      'Available to anyone living in California affected by a declared or local emergency.',
       'No referral required.',
     ],
     accessFeatures: [
@@ -670,14 +883,14 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     categories: ['housing-evacuation', 'food-water', 'health-wellbeing'],
     subOptions: ['evacuation-centre', 'drinking-water', 'disability-medical-power'],
     locationText: 'Florida statewide (State Assistance Information Line 1-800-342-3557)',
-    hours: '24/7 during hurricane and severe weather activations',
+    hours: 'Open 24/7 during hurricanes and severe weather',
     servicesProvidedInline:
       'Open hurricane and flood shelters, Special Needs Shelter registry for medical power users, points of distribution for food and water, and evacuation routes.',
     summary:
       'The Florida Division of Emergency Management coordinates hurricane evacuations, accessible medical-needs shelters, and post-storm supply distribution points statewide. Residents can locate open shelters and state recovery centres in real time.',
     eligibility: [
       'Open to all Florida residents and visitors.',
-      'No referral required; advance registration recommended for medical Special Needs Shelters.',
+      'No referral needed. Register ahead if you need a medical special-needs shelter.',
     ],
     accessFeatures: [
       { type: 'wheelchair', label: 'Full wheelchair access' },
@@ -705,7 +918,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
       'FEMA delivers federal financial grants and temporary housing assistance to survivors in presidentially declared disaster counties across the United States. Mobile Disaster Recovery Centres provide in-person application help and document guidance.',
     eligibility: [
       'Households in federally declared disaster areas who sustained uninsured or underinsured losses.',
-      'No referral required; apply online, by phone, or at a local Disaster Recovery Centre.',
+      'No referral needed. Apply online, by phone, or at a local Disaster Recovery Centre.',
     ],
     accessFeatures: [
       { type: 'wheelchair', label: 'Full wheelchair access' },
@@ -731,7 +944,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     summary:
       'The American Red Cross operates emergency shelters, mobile feeding vehicles, and health relief stations during hurricanes, floods, heatwaves, and wildfires nationwide. Shelters are free, accessible, and welcome everyone needing a safe place to stay.',
     eligibility: [
-      'Open to everyone affected by a disaster in the United States; no identification required for emergency shelter.',
+      'Open to everyone affected by a disaster in the United States. No ID needed for emergency shelter.',
       'No referral required.',
     ],
     accessFeatures: [
@@ -812,7 +1025,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     categories: ['housing-evacuation', 'food-water', 'everyday-needs', 'money-help'],
     subOptions: ['evacuation-centre', 'temporary-accommodation', 'emergency-food', 'clothing-bedding'],
     locationText: 'British Columbia province-wide (Evacuee Registration & Assistance)',
-    hours: '24/7 during wildfire, flood, and extreme heat activations',
+    hours: 'Open 24/7 during wildfires, floods, and extreme heat',
     servicesProvidedInline:
       'Reception centres, short-term emergency lodging, food and clothing vouchers, and emotional support referrals for evacuees.',
     summary:
@@ -842,11 +1055,11 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     locationText: 'Canada-wide (Call 1-800-863-6582)',
     hours: '24/7 during active disaster operations',
     servicesProvidedInline:
-      'Emergency lodging registration, direct financial relief transfers for eligible evacuees, personal hygiene kits, and psychosocial support.',
+      'Emergency lodging help, direct relief payments for eligible evacuees, hygiene kits, and emotional support.',
     summary:
       'Canadian Red Cross works alongside municipal, provincial, and Indigenous authorities to deliver emergency shelter, financial assistance, and recovery casework during floods, wildfires, and severe storms across Canada.',
     eligibility: [
-      'Individuals and families evacuated or displaced by severe weather across Canada.',
+      'People and families evacuated or forced from home by severe weather across Canada.',
       'No referral required.',
     ],
     accessFeatures: [
@@ -897,7 +1110,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     categories: ['housing-evacuation', 'support-counselling', 'everyday-needs', 'health-wellbeing'],
     subOptions: ['evacuation-centre', 'disaster-trauma', 'clothing-bedding', 'emergency-prescriptions'],
     locationText: 'United Kingdom nationwide (Support line 0808 196 3651)',
-    hours: '24/7 emergency response deployments; Support line daily 10:00am–5:00pm',
+    hours: 'Open 24/7 during emergencies, support line daily 10:00am–5:00pm',
     servicesProvidedInline:
       'Emergency rest centre care, practical shelter and warm clothing, emotional first aid, and mobility aid loans during flood evacuations.',
     summary:
@@ -912,6 +1125,95 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
       { type: 'no-referral', label: 'No referral required' },
       { type: 'multilingual', label: 'Multilingual support' },
     ],
+  },
+  {
+    id: 'uk-nat-refuge',
+    name: 'Refuge UK National Domestic Abuse Helpline & Women’s Shelters',
+    url: 'https://refuge.org.uk/',
+    organisation: 'Refuge UK',
+    jurisdiction: 'national',
+    jurisdictionLabel: 'National crisis refuge service',
+    countries: ['United Kingdom'],
+    categories: ['domestic-violence', 'housing-evacuation', 'support-counselling'],
+    subOptions: ['immediate-safety', 'safe-refuge', 'legal-protection'],
+    locationText: 'United Kingdom nationwide (Call 0808 2000 247)',
+    hours: '24 hours a day, 7 days a week',
+    servicesProvidedInline:
+      'Confidential 24/7 crisis support, women’s refuge placements, safety planning, and specialist help for children.',
+    summary:
+      'Refuge runs the free 24/7 UK National Domestic Abuse Helpline and safe women’s refuges for women and children experiencing domestic abuse, including when storms, isolation, or housing stress make home unsafe.',
+    eligibility: [
+      'Open to women and children across the United Kingdom.',
+      'Free, confidential, and no referral needed.',
+    ],
+    accessFeatures: [
+      { type: 'free', label: 'Free service' },
+      { type: 'no-referral', label: 'No referral required' },
+      { type: 'confidential', label: 'Confidential support' },
+      { type: 'multilingual', label: 'Multilingual support' },
+      { type: 'phone-online', label: '24/7 phone and live chat' },
+    ],
+    phone: '0808 2000 247',
+    actionHorizon: 'immediate',
+  },
+  {
+    id: 'uk-nat-shelter',
+    name: 'Shelter UK Homelessness, Emergency Housing & Tenant Help',
+    url: 'https://www.shelter.org.uk/',
+    organisation: 'Shelter UK',
+    jurisdiction: 'national',
+    jurisdictionLabel: 'National housing charity',
+    countries: ['United Kingdom'],
+    categories: ['housing-evacuation', 'advice-advocacy', 'money-help'],
+    subOptions: ['temporary-accommodation', 'tenancy-displacement', 'tenancy-advocacy', 'emergency-bills'],
+    locationText: 'England, Scotland, and Wales (Online chat and local advice hubs)',
+    hours: 'Emergency helpline and online advice daily',
+    servicesProvidedInline:
+      'Emergency homelessness advice, council housing rights, eviction defence, and help with damp, flood-damaged, or unsafe rentals.',
+    summary:
+      'Shelter helps people facing homelessness, unsafe or flood-damaged housing, and sudden rent pressure know their rights and access urgent council housing support.',
+    eligibility: [
+      'Open to anyone in the United Kingdom worried about homelessness, eviction, or unsafe housing.',
+      'Free and no referral needed.',
+    ],
+    accessFeatures: [
+      { type: 'free', label: 'Free service' },
+      { type: 'no-referral', label: 'No referral required' },
+      { type: 'confidential', label: 'Confidential support' },
+      { type: 'phone-online', label: 'Phone and web chat' },
+    ],
+    actionHorizon: 'both',
+  },
+  {
+    id: 'na-211-local-help',
+    name: '211 Local Shelters, Food Pantries & Everyday Support',
+    url: 'https://www.211.org/',
+    organisation: 'United Way 211',
+    jurisdiction: 'national',
+    jurisdictionLabel: 'National local-help network',
+    countries: ['United States', 'Canada'],
+    categories: ['food-water', 'housing-evacuation', 'domestic-violence', 'money-help', 'everyday-needs', 'support-counselling'],
+    subOptions: ['emergency-food', 'temporary-accommodation', 'safe-refuge', 'emergency-bills', 'clothing-bedding'],
+    locationText: 'United States and Canada (Call or text 211)',
+    hours: '24 hours a day, 7 days a week',
+    servicesProvidedInline:
+      'Local food banks, homeless shelters, women’s and family refuges, cooling and warming centres, and rent or power bill help.',
+    summary:
+      '211 connects people across the United States and Canada to free nearby food relief, shelters, domestic violence refuges, bill assistance, and neighbourhood support in over 180 languages.',
+    eligibility: [
+      'Open to anyone in the United States or Canada.',
+      'Free, confidential, and no referral needed.',
+    ],
+    accessFeatures: [
+      { type: 'wheelchair', label: 'Matches wheelchair-accessible hubs' },
+      { type: 'free', label: 'Free service' },
+      { type: 'no-referral', label: 'No referral required' },
+      { type: 'confidential', label: 'Confidential support' },
+      { type: 'multilingual', label: '180+ languages' },
+      { type: 'phone-online', label: '24/7 phone, text, and web' },
+    ],
+    phone: '211',
+    actionHorizon: 'both',
   },
 
   // =========================================================================
@@ -931,12 +1233,12 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     locationText: 'Philippines nationwide, 102 local chapters (Hotline 143)',
     hours: '24 hours a day, 7 days a week',
     servicesProvidedInline:
-      'Water tanker and purification units, hot meals from Red Cross food trucks, emergency shelter kits, ambulance response, and psychosocial support.',
+      'Water tankers and clean drinking water, hot meals from Red Cross food trucks, shelter kits, ambulances, and emotional support.',
     summary:
       'Philippine Red Cross responds immediately to La Niña typhoons, floods, landslides, and El Niño droughts through its nationwide network of chapters. Relief operations provide clean drinking water, hot meals, first aid, and shelter repair materials.',
     eligibility: [
       'Open to all typhoon-, flood-, and drought-affected families across the Philippines.',
-      'No referral required; contact your local chapter or call 143.',
+      'No referral needed. Contact your local chapter or call 143.',
     ],
     accessFeatures: [
       { type: 'free', label: 'Free service' },
@@ -963,7 +1265,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
       'NDRRMC coordinates national and barangay-level emergency evacuation centres, disaster bulletins, and relief distributions across the Philippines during severe storms and El Niño dry spells.',
     eligibility: [
       'Available to all residents in affected municipalities across the Philippines.',
-      'No referral required; coordinate through your local barangay or municipal DRRM office.',
+      'No referral needed. Contact your local barangay or municipal disaster office.',
     ],
     accessFeatures: [
       { type: 'free', label: 'Free service' },
@@ -1068,10 +1370,10 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     servicesProvidedInline:
       'Emergency flood evacuation, water trucking and purification during droughts, food and cash assistance, ambulance dispatch, and mental health support.',
     summary:
-      'Kenya Red Cross delivers frontline relief during El Niño short-rain floods and La Niña multi-season droughts across all 47 counties. Services include safe shelter kits, clean water, medical outreach, and cash transfers for vulnerable families.',
+      'Kenya Red Cross delivers emergency relief during El Niño floods and long droughts across all 47 counties, including shelter kits, clean water, mobile clinics, and cash help for families in need.',
     eligibility: [
       'Open to all flood- and drought-affected households across Kenya.',
-      'No referral required; call 1199 toll-free.',
+      'No referral needed. Call 1199 toll-free.',
     ],
     accessFeatures: [
       { type: 'free', label: 'Free service' },
@@ -1092,13 +1394,13 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     categories: ['housing-evacuation', 'food-water', 'everyday-needs', 'health-wellbeing'],
     subOptions: ['evacuation-centre', 'drinking-water', 'emergency-food', 'hygiene-packs'],
     locationText: 'Suva Headquarters & Divisional Evacuation Centres across Fiji',
-    hours: '24/7 during tropical cyclone and flood activations',
+    hours: 'Open 24/7 during tropical cyclones and floods',
     servicesProvidedInline:
       'Official evacuation centre directory, emergency food rations, clean water containers, dignity and hygiene kits, and rapid damage assessments.',
     summary:
       'Fiji NDMO and Fiji Red Cross coordinate cyclone evacuation centres, clean water restoration, and outer-island emergency supply deliveries across Viti Levu, Vanua Levu, and maritime islands.',
     eligibility: [
-      'Open to all Fijian residents and visitors impacted by tropical cyclones, floods, or drought.',
+      'Open to all Fijian residents and visitors affected by tropical cyclones, floods, or drought.',
       'No referral required.',
     ],
     accessFeatures: [
@@ -1172,7 +1474,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
       'The IFRC connects communities anywhere in the world directly to their recognised national Red Cross or Red Crescent society. Local branches deliver neutral, impartial emergency shelter, clean water, first aid, and disaster recovery support.',
     eligibility: [
       'Open to all people affected by severe weather and humanitarian emergencies in 191 countries.',
-      'No referral required; assistance is provided strictly according to need.',
+      'No referral needed. Help is given based strictly on need.',
     ],
     accessFeatures: [
       { type: 'free', label: 'Free service' },
@@ -1199,7 +1501,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
       'The World Food Programme delivers life-saving food and cash assistance in severe weather emergencies triggered by El Niño droughts and La Niña floods. Country operation pages publish verified distribution schedules and local humanitarian partner contacts.',
     eligibility: [
       'Households facing acute food insecurity or disaster displacement in countries with active WFP operations.',
-      'Coordinated with national disaster authorities and local humanitarian partners; free of charge.',
+      'Run with national disaster agencies and local partners. Free of charge.',
     ],
     accessFeatures: [
       { type: 'free', label: 'Free service' },
@@ -1298,12 +1600,12 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
     locationText: 'Country-specific help portals across more than 100 countries',
     hours: '24/7 online directory of verified national hotlines and safe shelters',
     servicesProvidedInline:
-      'Verified country-level domestic and gender-based violence helplines, safe shelter referrals, legal aid for displaced people, and lost documentation support.',
+      'Verified national domestic and gender-based violence helplines, safe shelter referrals, legal aid, and lost ID help.',
     summary:
-      'UNHCR Help provides country-specific, confidential directories of free legal protection, safe refuges, and crisis hotlines for displaced families and survivors of violence. Listings are verified directly with national protection agencies.',
+      'UNHCR Help lists verified, free legal support, safe refuges, and crisis hotlines by country for refugees, people forced from home, and survivors of violence.',
     eligibility: [
-      'Open to displaced people, refugees, migrants, and affected residents seeking confidential safety and legal support.',
-      'No referral required; all listed protection services are free.',
+      'Open to refugees, migrants, people forced from home, and local residents looking for safe, confidential help.',
+      'No referral needed. All listed services are free.',
     ],
     accessFeatures: [
       { type: 'free', label: 'Free service' },

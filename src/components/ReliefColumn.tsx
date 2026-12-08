@@ -4,6 +4,7 @@ import { RELIEF_CATEGORIES } from '../data/categories';
 import { findCitySuggestion } from '../data/countries';
 import { RELIEF_SERVICES } from '../data/services';
 import type {
+  AccessFeatureType,
   CategoryId,
   GeoCoords,
   JurisdictionLevel,
@@ -44,6 +45,15 @@ interface ReliefColumnProps {
 export type DrillStage = 'categories' | 'sub-options' | 'results';
 type GeoStatus = 'idle' | 'requesting' | 'active' | 'denied';
 type ActionHorizonFilter = 'all' | 'immediate' | 'recovery';
+
+const ACCESS_FILTER_OPTIONS: { type: AccessFeatureType; label: string }[] = [
+  { type: 'wheelchair', label: 'Wheelchair accessible' },
+  { type: 'free', label: 'Free' },
+  { type: 'no-referral', label: 'No referral' },
+  { type: 'confidential', label: 'Confidential' },
+  { type: 'multilingual', label: 'Multilingual' },
+  { type: 'phone-online', label: 'Phone or online' },
+];
 
 const SCOPE_BADGE: Record<JurisdictionLevel, { label: string; className: string }> = {
   local: { label: 'Local', className: 'bg-[#E6F4EA] text-[#137333]' },
@@ -127,6 +137,7 @@ export function ReliefColumn({
   const [selectedCategoryId, setSelectedCategoryId] = useState<CategoryId | null>(null);
   const [selectedSubOptionId, setSelectedSubOptionId] = useState<string | null>(null);
   const [actionHorizonFilter, setActionHorizonFilter] = useState<ActionHorizonFilter>('all');
+  const [accessFilters, setAccessFilters] = useState<AccessFeatureType[]>([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
   const [expandedShareId, setExpandedShareId] = useState<string | null>(null);
@@ -145,6 +156,7 @@ export function ReliefColumn({
     setSelectedCategoryId(null);
     setSelectedSubOptionId(null);
     setActionHorizonFilter('all');
+    setAccessFilters([]);
     setStage('categories');
   }, [resetTrigger]);
 
@@ -154,11 +166,13 @@ export function ReliefColumn({
       setSelectedCategoryId(null);
       setSelectedSubOptionId(null);
       setActionHorizonFilter('all');
+      setAccessFilters([]);
       setStage('results');
     } else {
       setSelectedCategoryId(null);
       setSelectedSubOptionId(null);
       setActionHorizonFilter('all');
+      setAccessFilters([]);
       setStage('categories');
     }
   }, [submittedSearch, searchTriggerCount]);
@@ -181,7 +195,7 @@ export function ReliefColumn({
 
   const results = useMemo(() => {
     if (stage !== 'results') return [];
-    return filterAndSortServices({
+    const base = filterAndSortServices({
       services: RELIEF_SERVICES,
       settings,
       categoryId: submittedSearch ? null : selectedCategoryId,
@@ -189,7 +203,33 @@ export function ReliefColumn({
       searchQuery: submittedSearch,
       actionHorizonFilter,
     });
-  }, [stage, settings, selectedCategoryId, selectedSubOptionId, submittedSearch, actionHorizonFilter]);
+    if (accessFilters.length === 0) return base;
+    return base.filter((service) =>
+      accessFilters.every((required) =>
+        service.accessFeatures.some((feature) => feature.type === required),
+      ),
+    );
+  }, [
+    stage,
+    settings,
+    selectedCategoryId,
+    selectedSubOptionId,
+    submittedSearch,
+    actionHorizonFilter,
+    accessFilters,
+  ]);
+
+  function handleToggleAccessFilter(type: AccessFeatureType) {
+    setAccessFilters((prev) =>
+      prev.includes(type) ? prev.filter((item) => item !== type) : [...prev, type],
+    );
+  }
+
+  function handleQuickExit() {
+    if (typeof window !== 'undefined') {
+      window.location.replace('https://www.bom.gov.au/');
+    }
+  }
 
   function handleSelectCategory(categoryId: CategoryId) {
     if (submittedSearch) {
@@ -337,14 +377,26 @@ export function ReliefColumn({
                 {selectedCategory.title}
               </span>
             </div>
-            <button
-              type="button"
-              onClick={handleResetToCategories}
-              className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
-            >
-              <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
-              <span>All categories</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-[8px] shrink-0">
+              {selectedCategory?.id === 'domestic-violence' && (
+                <button
+                  type="button"
+                  onClick={handleQuickExit}
+                  data-testid="quick-exit-button"
+                  className="inline-flex items-center h-[38px] px-[16px] rounded-full bg-[#B3261E] hover:bg-[#931E18] text-[#FFFFFF] text-[14px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  Quick Exit
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleResetToCategories}
+                className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              >
+                <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
+                <span>All categories</span>
+              </button>
+            </div>
           </div>
 
           <div className="flex flex-col gap-[12px]">
@@ -404,14 +456,26 @@ export function ReliefColumn({
                 </span>
               )}
             </div>
-            <button
-              type="button"
-              onClick={handleResetToCategories}
-              className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
-            >
-              <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
-              <span>All categories</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-[8px] shrink-0">
+              {selectedCategory?.id === 'domestic-violence' && (
+                <button
+                  type="button"
+                  onClick={handleQuickExit}
+                  data-testid="quick-exit-button"
+                  className="inline-flex items-center h-[38px] px-[16px] rounded-full bg-[#B3261E] hover:bg-[#931E18] text-[#FFFFFF] text-[14px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  Quick Exit
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleResetToCategories}
+                className="inline-flex items-center gap-[6px] h-[38px] px-[16px] rounded-full bg-[#FFFFFF] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              >
+                <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span>
+                <span>All categories</span>
+              </button>
+            </div>
           </div>
 
           {selectedCategory && (
@@ -419,21 +483,21 @@ export function ReliefColumn({
               className="grid grid-cols-1 md:grid-cols-2 gap-[14px] text-start"
               data-testid="category-action-guide"
             >
-              <div className="bg-[#EEF4FF] rounded-[20px] p-[20px] space-y-[10px]">
+              <div className="bg-[#EEF4FF] rounded-[20px] p-[22px] space-y-[10px]">
                 <h3 className="font-heading text-[16px] font-bold leading-[1.3] text-[#174EA6]">
                   Right now
                 </h3>
-                <ul className="list-disc ps-[18px] space-y-[6px] text-[14px] leading-[1.55] text-[#1D2433]">
+                <ul className="list-disc ps-[18px] space-y-[8px] text-[15px] leading-[1.65] text-[#1D2433]">
                   {selectedCategory.shortTermSteps.map((step) => (
                     <li key={step}>{step}</li>
                   ))}
                 </ul>
               </div>
-              <div className="bg-[#ECF7F0] rounded-[20px] p-[20px] space-y-[10px]">
+              <div className="bg-[#ECF7F0] rounded-[20px] p-[22px] space-y-[10px]">
                 <h3 className="font-heading text-[16px] font-bold leading-[1.3] text-[#137333]">
                   Over the next weeks and months
                 </h3>
-                <ul className="list-disc ps-[18px] space-y-[6px] text-[14px] leading-[1.55] text-[#1D2433]">
+                <ul className="list-disc ps-[18px] space-y-[8px] text-[15px] leading-[1.65] text-[#1D2433]">
                   {selectedCategory.longTermSteps.map((step) => (
                     <li key={step}>{step}</li>
                   ))}
@@ -442,39 +506,79 @@ export function ReliefColumn({
             </div>
           )}
 
-          <div
-            className="flex flex-wrap items-center justify-between gap-[12px]"
-            data-testid="action-horizon-filters"
-          >
-            <div className="flex flex-wrap items-center gap-[8px]" role="group" aria-label="Filter support by timeframe">
-              {(
-                [
-                  { id: 'all', label: 'All support' },
-                  { id: 'immediate', label: 'Right now' },
-                  { id: 'recovery', label: 'Longer-term recovery' },
-                ] as const
-              ).map((option) => {
-                const isActive = actionHorizonFilter === option.id;
+          <div className="space-y-[12px]">
+            <div
+              className="flex flex-wrap items-center justify-between gap-[12px]"
+              data-testid="action-horizon-filters"
+            >
+              <div className="flex flex-wrap items-center gap-[8px]" role="group" aria-label="Filter support by timeframe">
+                {(
+                  [
+                    { id: 'all', label: 'All support' },
+                    { id: 'immediate', label: 'Right now' },
+                    { id: 'recovery', label: 'Longer-term recovery' },
+                  ] as const
+                ).map((option) => {
+                  const isActive = actionHorizonFilter === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => setActionHorizonFilter(option.id)}
+                      aria-pressed={isActive}
+                      className={`h-[38px] px-[16px] rounded-full text-[14px] font-semibold cursor-pointer transition-colors ${
+                        isActive
+                          ? 'bg-[#1565D8] text-[#FFFFFF]'
+                          : 'bg-[#F1F5FB] text-[#1D2433] hover:bg-[#E8F0FE] hover:text-[#174EA6]'
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="text-[14px] font-medium text-[#4A5568] tabular-nums">
+                {results.length} {results.length === 1 ? 'service' : 'services'} for {locationDisplay}
+              </span>
+            </div>
+
+            <div
+              className="flex flex-wrap items-center gap-[8px]"
+              role="group"
+              aria-label="Filter by accessibility and service features"
+              data-testid="accessibility-filters"
+            >
+              {ACCESS_FILTER_OPTIONS.map((option) => {
+                const isSelected = accessFilters.includes(option.type);
                 return (
                   <button
-                    key={option.id}
+                    key={option.type}
                     type="button"
-                    onClick={() => setActionHorizonFilter(option.id)}
-                    aria-pressed={isActive}
-                    className={`h-[38px] px-[16px] rounded-full text-[14px] font-semibold cursor-pointer transition-colors ${
-                      isActive
-                        ? 'bg-[#1565D8] text-[#FFFFFF]'
-                        : 'bg-[#F1F5FB] text-[#1D2433] hover:bg-[#E8F0FE] hover:text-[#174EA6]'
+                    onClick={() => handleToggleAccessFilter(option.type)}
+                    aria-pressed={isSelected}
+                    className={`inline-flex items-center gap-[6px] h-[36px] px-[14px] rounded-full text-[13px] font-semibold cursor-pointer transition-colors ${
+                      isSelected
+                        ? 'bg-[#137333] text-[#FFFFFF]'
+                        : 'bg-[#F4F7FC] text-[#1D2433] hover:bg-[#E6F4EA] hover:text-[#137333]'
                     }`}
                   >
-                    {option.label}
+                    <span className={isSelected ? 'text-[#FFFFFF]' : 'text-[#1E8E3E]'}>
+                      <AccessFeatureIcon type={option.type} />
+                    </span>
+                    <span>{option.label}</span>
                   </button>
                 );
               })}
+              {accessFilters.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setAccessFilters([])}
+                  className="h-[36px] px-[12px] rounded-full bg-transparent hover:bg-[#F1F5FB] text-[13px] font-semibold text-[#174EA6] cursor-pointer transition-colors"
+                >
+                  Clear filters
+                </button>
+              )}
             </div>
-            <span className="text-[14px] font-medium text-[#4A5568] tabular-nums">
-              {results.length} {results.length === 1 ? 'service' : 'services'} for {locationDisplay}
-            </span>
           </div>
 
           <div className="bg-[#F4F7FC] rounded-[20px] py-[14px] px-[20px] flex flex-wrap items-center justify-between gap-[12px]">
@@ -508,12 +612,23 @@ export function ReliefColumn({
 
           {results.length === 0 ? (
             <div className="bg-[#F8FAFD] rounded-[24px] p-[28px] space-y-[16px] text-start">
-              <p className="text-[15px] leading-[1.55] text-[#1D2433]">
-                {actionHorizonFilter !== 'all'
-                  ? 'No verified services matched that timeframe filter for your saved location.'
-                  : 'No verified services matched that search for your saved location.'}
+              <p className="text-[15px] leading-[1.6] text-[#1D2433]">
+                {accessFilters.length > 0
+                  ? 'No listed services matched all of those accessibility filters for your saved location.'
+                  : actionHorizonFilter !== 'all'
+                    ? 'No verified services matched that timeframe filter for your saved location.'
+                    : 'No verified services matched that search for your saved location.'}
               </p>
               <div className="flex flex-wrap items-center gap-[10px]">
+                {accessFilters.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setAccessFilters([])}
+                    className="inline-flex items-center gap-[6px] h-[40px] px-[18px] rounded-full bg-[#137333] text-[#FFFFFF] text-[14px] font-semibold cursor-pointer hover:bg-[#0F5C29] transition-colors"
+                  >
+                    Clear accessibility filters
+                  </button>
+                )}
                 {actionHorizonFilter !== 'all' && (
                   <button
                     type="button"
@@ -544,20 +659,20 @@ export function ReliefColumn({
                   <article
                     key={service.id}
                     data-jurisdiction={service.jurisdiction}
-                    className="scroll-item bg-[#F8FAFD] rounded-[24px] p-[24px] space-y-[16px] text-start"
+                    className="scroll-item bg-[#F8FAFD] rounded-[24px] p-[24px] sm:p-[28px] space-y-[18px] text-start"
                   >
                     <div className="flex items-start justify-between gap-[16px]">
-                      <div className="min-w-0">
+                      <div className="min-w-0 max-w-[68ch]">
                         <a
                           href={service.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => handleLinkTapped(service.id)}
-                          className="font-heading text-[19px] font-bold leading-[1.3] text-[#174EA6] underline underline-offset-4 hover:text-[#1565D8]"
+                          className="font-heading text-[20px] font-bold leading-[1.3] text-[#174EA6] underline underline-offset-4 hover:text-[#1565D8]"
                         >
                           {service.name}
                         </a>
-                        <p className="mt-[4px] text-[14px] font-medium leading-[1.5] text-[#4A5568]">
+                        <p className="mt-[4px] text-[15px] font-medium leading-[1.55] text-[#4A5568]">
                           {service.organisation}
                         </p>
                       </div>
@@ -604,52 +719,54 @@ export function ReliefColumn({
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-[24px] gap-y-[10px] text-[14px] leading-[1.5] text-[#1D2433]">
+                    <div className="space-y-[8px] max-w-[68ch] text-[15px] leading-[1.6] text-[#1D2433]">
                       <div className="flex items-start gap-[8px]">
-                        <span className="mt-[3px] text-[#1565D8]"><PinIcon /></span>
+                        <span className="mt-[4px] text-[#1565D8] shrink-0"><PinIcon /></span>
                         <span>{service.locationText}</span>
                       </div>
                       <div className="flex items-start gap-[8px]">
-                        <span className="mt-[3px] text-[#1565D8]"><ClockIcon /></span>
+                        <span className="mt-[4px] text-[#1565D8] shrink-0"><ClockIcon /></span>
                         <span>{service.hours}</span>
                       </div>
                       {service.phone && (
-                        <a
-                          href={formatTelHref(service.phone)}
-                          className="inline-flex items-center gap-[6px] h-[34px] px-[14px] rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-[14px] font-bold text-[#174EA6] no-underline whitespace-nowrap transition-colors"
-                        >
-                          <PhoneIcon />
-                          <span>Call {service.phone}</span>
-                        </a>
+                        <div className="pt-[2px]">
+                          <a
+                            href={formatTelHref(service.phone)}
+                            className="inline-flex items-center gap-[6px] h-[36px] px-[14px] rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-[14px] font-bold leading-none text-[#174EA6] no-underline whitespace-nowrap transition-colors"
+                          >
+                            <PhoneIcon />
+                            <span>Call {service.phone}</span>
+                          </a>
+                        </div>
                       )}
                     </div>
 
-                    <div className="space-y-[10px] text-[15px] leading-[1.55] text-[#1D2433]">
+                    <div className="space-y-[10px] max-w-[68ch] text-[15px] leading-[1.65] text-[#1D2433]">
                       <p>{service.servicesProvidedInline}</p>
                       <p className="text-[#4A5568]">{service.summary}</p>
                     </div>
 
-                    <div className="bg-[#FFFFFF] rounded-[16px] p-[16px]">
-                      <h3 className="font-heading text-[15px] font-bold leading-[1.3] text-[#1D2433]">
+                    <div className="max-w-[68ch] space-y-[6px]">
+                      <h3 className="font-heading text-[15px] font-bold leading-[1.4] text-[#1D2433]">
                         Who can use this service
                       </h3>
-                      <ul className="mt-[8px] list-disc ps-[20px] space-y-[4px] text-[14px] leading-[1.5] text-[#4A5568]">
+                      <ul className="list-disc ps-[20px] space-y-[4px] text-[15px] leading-[1.65] text-[#4A5568]">
                         {service.eligibility.map((line) => (
                           <li key={line}>{line}</li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-[8px]">
+                    <div className="pt-[2px] flex flex-wrap items-center gap-[8px]">
                       <span
-                        className={`inline-flex items-center px-[12px] py-[6px] rounded-full text-[13px] font-semibold ${SCOPE_BADGE[service.jurisdiction].className}`}
+                        className={`inline-flex items-center px-[12px] py-[6px] rounded-full text-[13px] font-semibold leading-none ${SCOPE_BADGE[service.jurisdiction].className}`}
                       >
                         {SCOPE_BADGE[service.jurisdiction].label}
                       </span>
                       {service.accessFeatures.map((feature) => (
                         <span
                           key={feature.label}
-                          className="inline-flex items-center gap-[6px] px-[12px] py-[6px] rounded-full bg-[#FFFFFF] text-[13px] font-medium text-[#1D2433]"
+                          className="inline-flex items-center gap-[6px] px-[12px] py-[6px] rounded-full bg-[#FFFFFF] text-[13px] font-medium leading-none text-[#1D2433]"
                         >
                           <span className="text-[#1E8E3E]">
                             <AccessFeatureIcon type={feature.type} />

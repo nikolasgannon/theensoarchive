@@ -280,7 +280,7 @@ export default function EnsoWorkspace() {
       />
 
       {activeNav === 'about' ? (
-        <main className="flex-1 w-full bg-[#F8FAFD]">
+        <main className="flex-1 w-full bg-[#FFFFFF]">
           <AboutView
             aiPromptsEnabled={Boolean(effectiveSettings.aiPromptsEnabled)}
             onToggleAiPrompts={handleToggleAiPrompts}
@@ -302,7 +302,7 @@ export default function EnsoWorkspace() {
                 What do you need help with?
               </h1>
               <p className="mt-[10px] max-w-[680px] mx-auto text-[16px] leading-[1.55] text-[#4A5568]">
-                Built in response to one of the strongest El Niño events on record heading into next year. Find local relief for floods, drought, heat, and storms.
+                Built in response to the 2026–27 El Niño, one of the strongest events on record. Putting as many local resources as possible in one place for floods, drought, heat, storms, and everyday support.
               </p>
 
               <form
