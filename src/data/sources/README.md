@@ -1,27 +1,19 @@
-# Verified Data Sources
+# Data sources
 
-All external datasets used by `ensoarchive.info` live in this directory so source provenance stays explicit and reproducible.
+All external data snapshots used by [ensoarchive.info](https://ensoarchive.info) live here.
 
-## Static and monthly snapshots
+## Static snapshots
 
-- `global_baseline_enriched.json`
-  224 populated countries, territories, and regional hubs built from IFRC GO National Societies, EmergencyNumbersAPI (184 countries), and `mledoze/countries` metadata (regions, subregions, capitals, and native country names). All broken or insecure URLs are routed to `https://www.ifrc.org/national-societies-directory`.
-- `national_disaster_agencies.json`
-  Verified live HTTPS governmental meteorological services and offices of emergency management pulled from Wikidata (`Q28060193`, `Q1266087`, `Q7079212`) and live-checked before saving.
-- `noaa_oni.json`
-  Official NOAA Climate Prediction Center Oceanic Nino Index (`oni.ascii.txt`), containing the latest reading, 24 recent seasonal windows, and full history count.
+- `global_baseline_enriched.json` covers 224 populated countries and territories with Red Cross and Red Crescent links, emergency numbers, capitals, and native country names.
+- `national_disaster_agencies.json` holds live-checked official weather and emergency agency links.
+- `noaa_oni.json` holds the NOAA Climate Prediction Center Oceanic Niño Index readings.
 
-## Live hourly feed fallbacks (server-only)
+## Server-only live feed backups
 
-These three files are imported only by `src/pages/api/live-alerts.json.ts` (never bundled into client JavaScript) as automatic safety fallbacks if a live upstream feed times out.
+These three files are loaded only by `src/pages/api/live-alerts.json.ts` if a live feed times out, and stay out of client JavaScript
 
-- `gdacs_alerts.json`
-  UN and European Commission GDACS active Flood, Tropical Cyclone, Drought, and Wildfire RSS snapshot.
-- `nasa_eonet_live.json`
-  NASA Earth Observatory Natural Event Tracker v3 open weather events snapshot.
-- `reliefweb_disasters.json`
-  UN OCHA ReliefWeb ongoing weather and climate disasters RSS snapshot.
+- `gdacs_alerts.json` (UN and European Commission GDACS alerts)
+- `nasa_eonet_live.json` (NASA EONET weather events)
+- `reliefweb_disasters.json` (UN OCHA ReliefWeb disaster reports)
 
-## Refreshing snapshots
-
-Run `npm run refresh-sources` from the repository root to re-fetch and live-verify all six datasets.
+Run `npm run refresh-sources` from the repo root to fetch and verify fresh snapshots.

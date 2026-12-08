@@ -1,52 +1,52 @@
-name: Add or update a local relief service
-description: Submit a verified council, shelter, helpline, health, or recovery service for a city, region, or country.
+name: Suggest a local service
+description: Share a verified council, shelter, helpline, food relief, health, or recovery service.
 title: "[Service] "
 labels: ["local-service", "needs-verification"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for helping expand local coverage on The ENSO Archive.
-        We only list official municipal, regional, national, Red Cross / Red Crescent, or recognised humanitarian and crisis services.
+        Thanks for helping keep local info accurate on The ENSO Archive.
+        We only list official council, state, national, Red Cross or Red Crescent, or recognised community crisis services.
   - type: input
     id: country
     attributes:
       label: Country
-      placeholder: e.g. Ecuador, Kenya, Philippines, Australia
+      placeholder: e.g. Australia, Ecuador, Philippines
     validations:
       required: true
   - type: input
     id: city_region
     attributes:
-      label: City, municipality, or province (optional)
-      placeholder: e.g. Guayaquil, Guayas (leave blank if nationwide)
+      label: Town, city, or region (optional)
+      placeholder: Leave blank if it covers the whole country
     validations:
       required: false
   - type: input
     id: organisation
     attributes:
-      label: Service and organisation name
-      placeholder: e.g. Municipio de Guayaquil, Gestión de Riesgos
+      label: Organisation name
+      placeholder: e.g. NSW State Emergency Service
     validations:
       required: true
   - type: input
     id: url
     attributes:
-      label: Official website URL (HTTPS)
+      label: Website link
       placeholder: https://...
     validations:
       required: true
   - type: input
     id: phone
     attributes:
-      label: Official phone number or hotline (optional)
-      placeholder: e.g. 911, 171, 132 500
+      label: Phone number (optional)
+      placeholder: e.g. 132 500 or 1800 152 152
     validations:
       required: false
   - type: checkboxes
     id: categories
     attributes:
-      label: Which categories does this service help with?
+      label: How they help
       options:
         - label: Food & Water
         - label: Housing & Evacuation
@@ -60,25 +60,25 @@ body:
   - type: dropdown
     id: horizon
     attributes:
-      label: When is this service most useful?
+      label: When people need this
       options:
-        - Right now (immediate crisis / emergency)
-        - Longer-term recovery (weeks and months after)
-        - Both right now and longer-term recovery
+        - Right now
+        - Over the next weeks and months
+        - Both
     validations:
       required: true
   - type: textarea
     id: details
     attributes:
-      label: What help do they provide and who can use it?
-      description: Include hours, languages spoken, and any local El Niño flood/drought context that helps people understand when to contact them.
-      placeholder: Free municipal flood shelters, clean water tankers, and emergency food kits...
+      label: Details
+      description: Share what help they offer, opening hours, languages spoken, and who can use it.
+      placeholder: Free flood relief, emergency accommodation, open 24/7...
     validations:
       required: true
   - type: checkboxes
     id: verification
     attributes:
-      label: Quick verification
+      label: Quick check
       options:
-        - label: I opened the official URL and confirmed it works and belongs to the named organisation.
+        - label: I opened the website link and confirmed it works and belongs to this organisation.
           required: true

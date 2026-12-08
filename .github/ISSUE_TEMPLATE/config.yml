@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Visit The ENSO Archive live site
+  - name: Visit The ENSO Archive
     url: https://ensoarchive.info
-    about: Open the live relief directory and El Niño climate guide.
-  - name: Read the Contributing Guide
+    about: Open the live local help directory and El Niño guide.
+  - name: Read the contributing guide
     url: https://github.com/nikolasgannon/theensoarchive/blob/main/CONTRIBUTING.md
-    about: Learn how to fork, submit verified local services, and open Pull Requests for review.
+    about: See how to suggest updates or open a Pull Request.

@@ -1,36 +1,36 @@
-name: Report a bug or broken link
-description: Report a broken service URL, wrong emergency number, layout issue, or accessibility bug.
+name: Report a broken link or bug
+description: Flag a broken link, wrong phone number, or something not working on the site.
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: textarea
     id: description
     attributes:
-      label: What went wrong?
-      placeholder: Describe the broken link, wrong number, or bug clearly.
+      label: What is broken or wrong?
+      placeholder: Tell us which link, phone number, or page is not working.
     validations:
       required: true
   - type: input
     id: location_context
     attributes:
-      label: Country, city, and language selected (if relevant)
-      placeholder: e.g. Guayaquil, Ecuador (Spanish)
+      label: Location and language (optional)
+      placeholder: e.g. Sydney, Australia (English)
     validations:
       required: false
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
+      label: How to see it
       placeholder: |
-        1. Select country/city...
-        2. Click category...
-        3. See issue...
+        1. Choose a country or city
+        2. Open a category or update
+        3. See the issue
     validations:
       required: true
   - type: input
     id: device
     attributes:
-      label: Device and browser
-      placeholder: e.g. iPhone Safari, Chrome on Windows
+      label: Phone or browser (optional)
+      placeholder: e.g. iPhone Safari, Chrome on Mac
     validations:
       required: false

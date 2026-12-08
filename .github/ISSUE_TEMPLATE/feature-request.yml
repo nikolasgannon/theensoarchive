@@ -1,25 +1,25 @@
-name: Suggest a feature or improvement
-description: Propose a new feature, language improvement, accessibility upgrade, or UX idea for review.
+name: Share an idea
+description: Suggest a feature, wording fix, or accessibility improvement.
 title: "[Feature] "
 labels: ["enhancement"]
 body:
   - type: textarea
     id: problem
     attributes:
-      label: What problem does this solve for people looking for help?
-      placeholder: Describe what someone navigating floods, drought, storms, or heat needs.
+      label: What would help?
+      placeholder: Share what someone looking for help during severe weather needs.
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Your idea or proposed improvement
-      placeholder: Share how you imagine this working.
+      label: Your idea
+      placeholder: Describe how you picture it working.
     validations:
       required: true
   - type: checkboxes
     id: willing
     attributes:
-      label: Would you like to help build it?
+      label: Want to help build it?
       options:
-        - label: I would like to fork the repo and open a Pull Request for review once agreed.
+        - label: I would like to fork the repo and open a Pull Request once agreed.

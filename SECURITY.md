@@ -1,17 +1,10 @@
-# Security and Data Integrity Policy
+# Security and Data Safety
 
-The ENSO Archive directs people facing severe weather, flooding, drought, heat, and displacement to real-world emergency and relief services. Keeping links accurate, safe, and free from abuse matters deeply.
+People rely on The ENSO Archive for real emergency numbers and local help.
 
-## Reporting a security issue or dangerous link
+- **Broken link or wrong phone number** Use the [Suggest a local service](https://github.com/nikolasgannon/theensoarchive/issues/new?template=add-local-service.yml) form so it gets checked and fixed quickly.
+- **Security bug** Use GitHub's **Security** tab and click **Report a vulnerability** to send a private report instead of posting details publicly.
 
-If you find a security vulnerability, a hijacked or broken crisis domain, or an inaccurate emergency phone number:
+## Privacy
 
-1. **Outdated or broken crisis links or phone numbers** Open an issue using the [Suggest or Update a Local Service](https://github.com/nikolasgannon/theensoarchive/issues/new?template=add-local-service.yml) form so it can be verified and fixed immediately.
-2. **Security vulnerabilities** Please use GitHub's private vulnerability reporting on this repository (under the **Security** tab -> **Report a vulnerability**) rather than posting exploit details in a public issue.
-
-## Security and privacy commitments
-
-- No user accounts, logins, or personal data collection.
-- Location, language, and saved services stay strictly in the visitor's local browser storage.
-- External URLs are sanitised to allow only `http://` and `https://` schemes.
-- Every relief service must point to a live-verified official government, municipal, meteorological, Red Cross / Red Crescent, or recognised humanitarian domain.
+The ENSO Archive has no accounts, no logins, and no personal data storage. Your chosen location, language, AI prompt setting, and saved list stay strictly in your own browser.
