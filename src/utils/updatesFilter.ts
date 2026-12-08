@@ -222,7 +222,7 @@ export function buildCountryAgencyUpdates(country: string): UpdateItem[] {
     seenUrls.add(svc.url);
     cards.push({
       id: `local-agency-${svc.id}`,
-      title: `${svc.name} (${country})`,
+      title: svc.name,
       source: svc.organisation,
       publishedAt: nowIso,
       formattedDate: 'Live official portal',
@@ -230,8 +230,8 @@ export function buildCountryAgencyUpdates(country: string): UpdateItem[] {
       summary: svc.summary,
       body: [
         svc.summary,
-        `Services and bulletins: ${svc.servicesProvidedInline}`,
-        `Coverage: ${svc.locationText}. Hours: ${svc.hours}.`,
+        `Support offered includes ${svc.servicesProvidedInline}.`,
+        `Covers ${svc.locationText}, open ${svc.hours}.`,
       ],
       scope: 'local',
     });
@@ -245,15 +245,21 @@ export function buildCountryAgencyUpdates(country: string): UpdateItem[] {
       seenUrls.add(agency.url);
       cards.push({
         id: `baseline-agency-${area.code.toLowerCase()}-${agency.type}`,
-        title: `${agency.name} live weather and hazard advisories`,
+        title:
+          agency.type === 'meteorological'
+            ? `${country} weather warnings`
+            : `${country} emergency alerts`,
         source: agency.name,
         publishedAt: nowIso,
         formattedDate: 'Live official portal',
         url: agency.url,
-        summary: `Official national ${agency.type === 'meteorological' ? 'weather' : 'emergency'} updates, rain and flood warnings, and forecasts for ${country}.`,
+        summary:
+          agency.type === 'meteorological'
+            ? `Official rain, flood, heat, and storm warnings for ${country}.`
+            : `Official emergency alerts and safety updates for ${country}.`,
         body: [
-          `${agency.name} is the official national ${agency.type === 'meteorological' ? 'meteorological' : 'emergency management'} authority for ${country}.`,
-          `Check their live bulletin board for local heavy rain, flood, drought, heat, and severe weather alerts affecting ${country}.`,
+          `${agency.name} is the official national ${agency.type === 'meteorological' ? 'weather' : 'emergency'} service for ${country}.`,
+          `Open their site for current rain, flood, heat, drought, and storm alerts across ${country}.`,
         ],
         scope: 'local',
       });
@@ -265,15 +271,15 @@ export function buildCountryAgencyUpdates(country: string): UpdateItem[] {
     seenUrls.add(area.society.url);
     cards.push({
       id: `baseline-society-${area.code.toLowerCase()}`,
-      title: `${area.society.name} severe weather and community updates`,
+      title: area.society.name,
       source: area.society.name,
       publishedAt: nowIso,
       formattedDate: 'Live official portal',
       url: area.society.url,
-      summary: `Official National Red Cross or Red Crescent preparedness alerts, local response updates, and emergency relief coordination in ${country}.`,
+      summary: `Local emergency support, shelter, and community updates in ${country}.`,
       body: [
-        `${area.society.name} coordinates community disaster preparedness, emergency shelter, clean water, and severe weather relief across ${country}.`,
-        `Visit their official portal for current local branch advisories and emergency support updates.`,
+        `${area.society.name} runs local emergency shelter, clean water, and storm relief across ${country}.`,
+        `Open their site for current local branch updates and community support.`,
       ],
       scope: 'local',
     });
@@ -284,15 +290,15 @@ export function buildCountryAgencyUpdates(country: string): UpdateItem[] {
     if (!seenUrls.has(rwUrl)) {
       cards.push({
         id: `reliefweb-country-${country.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-        title: `UN OCHA ReliefWeb weather and crisis updates for ${country}`,
+        title: `Crisis updates for ${country}`,
         source: 'UN OCHA ReliefWeb',
         publishedAt: nowIso,
         formattedDate: 'Live official portal',
         url: rwUrl,
-        summary: `Verified humanitarian situation reports, flood and drought bulletins, and local emergency updates filed for ${country}.`,
+        summary: `Verified flood, drought, and emergency reports for ${country}.`,
         body: [
-          `UN OCHA ReliefWeb aggregates official disaster and severe weather situation reports from national authorities, Red Cross partners, and humanitarian agencies operating in ${country}.`,
-          `Open the live country monitor to read the newest verified weather and crisis bulletins for ${country}.`,
+          `UN OCHA ReliefWeb gathers verified weather and disaster reports from local authorities, Red Cross teams, and aid groups in ${country}.`,
+          `Open the page to read the latest verified local reports for ${country}.`,
         ],
         scope: 'local',
       });
