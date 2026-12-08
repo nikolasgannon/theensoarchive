@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
+import rssNewsSnapshotRaw from '../../data/sources/rss_news_snapshot.json';
 import type { UpdateItem } from '../../types';
 import { parseFeedXml } from '../../utils/rssParser';
 import {
-  buildCountryAgencyUpdates,
   getCountryMatchTerms,
   rankUpdatesForCountry,
   sanitizeRequestedCountry,
@@ -17,13 +17,25 @@ interface FeedSource {
 }
 
 /**
- * Strict hardcoded allowlist of vetted global scientific and humanitarian RSS/Atom feeds.
+ * Strict hardcoded allowlist of vetted RSS and Atom news/climate feeds.
  * No user-supplied URLs are ever accepted or fetched.
  */
 const GLOBAL_VETTED_RSS_SOURCES: FeedSource[] = [
   {
-    source: 'NOAA Climate.gov',
-    url: 'https://www.climate.gov/feeds/all',
+    source: 'The Guardian',
+    url: 'https://www.theguardian.com/environment/climate-crisis/rss',
+  },
+  {
+    source: 'Carbon Brief',
+    url: 'https://www.carbonbrief.org/feed/',
+  },
+  {
+    source: 'Inside Climate News',
+    url: 'https://insideclimatenews.org/feed/',
+  },
+  {
+    source: 'The Conversation',
+    url: 'https://theconversation.com/au/environment/articles.atom',
   },
   {
     source: 'NASA Earth Observatory',
@@ -31,105 +43,15 @@ const GLOBAL_VETTED_RSS_SOURCES: FeedSource[] = [
   },
   {
     source: 'UN OCHA ReliefWeb',
-    url: 'https://reliefweb.int/updates/rss.xml?search=ENSO+OR+cyclone+OR+flood+OR+drought',
+    url: 'https://reliefweb.int/updates/rss.xml?search=El+Nino+OR+flood+OR+drought+OR+cyclone',
   },
   {
     source: 'IFRC',
     url: 'https://www.ifrc.org/rss.xml',
   },
-  {
-    source: 'Direct Relief',
-    url: 'https://www.directrelief.org/feed/',
-  },
 ];
 
-const AUSTRALIA_BOM_FEED: FeedSource = {
-  source: 'Bureau of Meteorology',
-  url: 'https://www.bom.gov.au/fwo/IDZ00059.warnings_land_nsw.xml',
-};
-
-const CURATED_VERIFIED_FALLBACKS: UpdateItem[] = [
-  {
-    id: 'fallback-noaa-enso-diagnostic',
-    title: 'Monthly El Niño update from NOAA',
-    source: 'NOAA Climate Prediction Center',
-    publishedAt: '2026-12-03T12:00:00.000Z',
-    formattedDate: '3 Dec 2026',
-    url: 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml',
-    summary:
-      'How warm the Pacific Ocean is right now and what that means for floods, heat, and drought over the coming months.',
-    body: [
-      'NOAA tracks Pacific Ocean temperatures and trade winds each month to see whether El Niño or La Niña is building, peaking, or easing.',
-      'This update explains how warm Pacific water is shifting rainfall, storm tracks, and heat across different regions.',
-      'Always check your local weather office for rain, flood, and heat warnings in your area.',
-    ],
-    scope: 'global',
-  },
-  {
-    id: 'fallback-bom-climate-driver',
-    title: 'Australia climate update from the Bureau of Meteorology',
-    source: 'Bureau of Meteorology',
-    publishedAt: '2026-12-01T02:00:00.000Z',
-    formattedDate: '1 Dec 2026',
-    url: 'https://www.bom.gov.au/climate/enso/',
-    summary:
-      'Fortnightly update on Pacific and Indian Ocean conditions shaping rain, heat, and bushfire risk across Australia.',
-    body: [
-      'The Bureau of Meteorology tracks Pacific Ocean temperatures and nearby weather patterns every two weeks to show how El Niño is affecting Australia.',
-      'It covers what those ocean shifts mean for spring and summer rain, heatwaves, storms, and bushfire risk across states and territories.',
-      'Visit the Bureau of Meteorology site for live local warnings and forecasts.',
-    ],
-    scope: 'local',
-  },
-  {
-    id: 'fallback-nasa-earth-obs',
-    title: 'How satellites track El Niño ocean heat and rain',
-    source: 'NASA Earth Observatory',
-    publishedAt: '2026-11-28T16:00:00.000Z',
-    formattedDate: '28 Nov 2026',
-    url: 'https://earthobservatory.nasa.gov/world-of-change/enso',
-    summary:
-      'Satellite maps showing how warm Pacific water shifts heavy rain and dry spells around the world.',
-    body: [
-      'NASA satellites measure ocean temperatures and sea-level height across the Pacific, spotting warm pools before major weather shifts arrive on land.',
-      'Satellite rain and soil-moisture maps show how warmer oceans can bring heavy coastal downpours to some regions and harsh dry spells to others.',
-      'You can view the open satellite maps and charts on NASA Earth Observatory.',
-    ],
-    scope: 'global',
-  },
-  {
-    id: 'fallback-ifrc-anticipatory',
-    title: 'How Red Cross prepares communities before storms hit',
-    source: 'IFRC',
-    publishedAt: '2026-11-25T09:00:00.000Z',
-    formattedDate: '25 Nov 2026',
-    url: 'https://www.ifrc.org/our-work/disasters-climate-and-crises/climate-smart-disaster-risk-reduction',
-    summary:
-      'How local Red Cross and Red Crescent teams get clean water, shelter kits, and cash help ready ahead of floods and drought.',
-    body: [
-      'When severe El Niño weather is on the way, the International Federation of Red Cross and Red Crescent Societies sends emergency funding early so local branches can prepare.',
-      'Clean water gear, shelter kits, and household cash support are moved into at-risk neighbourhoods before roads flood or harvests fail.',
-      'Use the IFRC National Societies Directory to find your local Red Cross or Red Crescent branch.',
-    ],
-    scope: 'global',
-  },
-  {
-    id: 'fallback-ocha-reliefweb',
-    title: 'Latest weather and disaster reports worldwide',
-    source: 'UN OCHA ReliefWeb',
-    publishedAt: '2026-11-22T14:30:00.000Z',
-    formattedDate: '22 Nov 2026',
-    url: 'https://reliefweb.int/disasters',
-    summary:
-      'Verified reports tracking active floods, storms, landslides, and drought support around the world.',
-    body: [
-      'UN OCHA ReliefWeb shares verified updates from local emergency agencies, UN teams, and aid groups during floods, storms, and drought.',
-      'Reports highlight where clean water, shelter, food, and health support are most needed.',
-      'Open ReliefWeb to view country-by-country updates and local contacts.',
-    ],
-    scope: 'global',
-  },
-];
+const RSS_NEWS_SNAPSHOT = rssNewsSnapshotRaw as UpdateItem[];
 
 const CACHE_TTL_MS = 60 * 60 * 1000;
 let globalBaseCache: UpdateItem[] = [];
@@ -137,7 +59,7 @@ let globalBaseCachedAt = 0;
 
 const countryResultCache = new Map<string, { items: UpdateItem[]; fetchedAt: number }>();
 
-async function fetchSingleFeed(feed: FeedSource, maxItems = 4): Promise<UpdateItem[]> {
+async function fetchSingleFeed(feed: FeedSource, maxItems = 3): Promise<UpdateItem[]> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5000);
   try {
@@ -165,20 +87,23 @@ async function getGlobalBaseItems(): Promise<UpdateItem[]> {
   }
 
   const [settledFeeds, liveAlertsPayload] = await Promise.all([
-    Promise.allSettled(GLOBAL_VETTED_RSS_SOURCES.map((feed) => fetchSingleFeed(feed, 4))),
+    Promise.allSettled(GLOBAL_VETTED_RSS_SOURCES.map((feed) => fetchSingleFeed(feed, 3))),
     getLiveAlertsPayload().catch(() => null),
   ]);
 
-  const liveItems: UpdateItem[] = [];
+  const liveRssItems: UpdateItem[] = [];
   for (const result of settledFeeds) {
     if (result.status === 'fulfilled') {
-      liveItems.push(...result.value);
+      liveRssItems.push(...result.value);
     }
   }
 
+  const rssItems = liveRssItems.length > 0 ? liveRssItems : RSS_NEWS_SNAPSHOT;
+  const combined: UpdateItem[] = [...rssItems];
+
   if (liveAlertsPayload) {
     for (const alert of liveAlertsPayload.alerts) {
-      liveItems.push({
+      combined.push({
         id: alert.id,
         title: alert.title,
         source: alert.source,
@@ -194,7 +119,7 @@ async function getGlobalBaseItems(): Promise<UpdateItem[]> {
     }
   }
 
-  globalBaseCache = [...liveItems, ...CURATED_VERIFIED_FALLBACKS];
+  globalBaseCache = combined;
   globalBaseCachedAt = now;
   return globalBaseCache;
 }
@@ -211,10 +136,6 @@ async function fetchCountrySpecificFeeds(country: string): Promise<UpdateItem[]>
     },
   ];
 
-  if (country === 'Australia') {
-    feeds.push(AUSTRALIA_BOM_FEED);
-  }
-
   const settled = await Promise.allSettled(feeds.map((feed) => fetchSingleFeed(feed, 6)));
   const { localTerms } = getCountryMatchTerms(country);
   const items: UpdateItem[] = [];
@@ -223,9 +144,9 @@ async function fetchCountrySpecificFeeds(country: string): Promise<UpdateItem[]>
     if (res.status !== 'fulfilled') continue;
     for (const item of res.value) {
       const titleAndSummary = `${item.title} ${item.summary}`.toLowerCase();
-      const mentionsCountry =
-        item.source === 'Bureau of Meteorology' ||
-        localTerms.some((term) => term.length >= 3 && titleAndSummary.includes(term));
+      const mentionsCountry = localTerms.some(
+        (term) => term.length >= 3 && titleAndSummary.includes(term),
+      );
       if (mentionsCountry) {
         items.push({ ...item, scope: 'local' });
       }
@@ -252,8 +173,7 @@ async function getUpdatesForCountry(rawCountry: string | null): Promise<{
     fetchCountrySpecificFeeds(country),
   ]);
 
-  const agencyCards = buildCountryAgencyUpdates(country);
-  const ranked = rankUpdatesForCountry([...countryLive, ...agencyCards, ...globalBase], country, 14);
+  const ranked = rankUpdatesForCountry([...countryLive, ...globalBase], country, 14);
 
   if (countryResultCache.size >= 100) {
     const oldestKey = countryResultCache.keys().next().value;

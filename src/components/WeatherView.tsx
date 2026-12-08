@@ -136,9 +136,7 @@ function isLiveAlert(item: UpdateItem): boolean {
   return (
     item.source === 'GDACS' ||
     item.source === 'NASA EONET' ||
-    item.source === 'UN OCHA ReliefWeb' ||
-    item.formattedDate === 'Live official portal' ||
-    (item.source === 'Bureau of Meteorology' && !item.id.includes('climate-driver'))
+    item.source === 'UN OCHA ReliefWeb'
   );
 }
 
@@ -479,14 +477,14 @@ export function WeatherView({
                 id="updates-heading"
                 className="font-heading text-[22px] sm:text-[26px] font-extrabold leading-[1.2] text-[#1D2433]"
               >
-                Alerts and official updates
+                News and alerts
               </h2>
               <p className="mt-[4px] text-[15px] leading-[1.55] text-[#4A5568]">
                 {updatesLoading && updates.length > 0 && hasSpecificCountry
-                  ? `Updating alerts and articles for ${locationLabel}…`
+                  ? `Updating alerts and news for ${locationLabel}…`
                   : hasSpecificCountry
-                    ? `Local warnings, official weather portals, and articles for ${locationLabel}.`
-                    : 'Recent global weather alerts and El Niño articles.'}
+                    ? `Live weather alerts and climate news for ${locationLabel}.`
+                    : 'Live global weather alerts and climate news.'}
               </p>
             </div>
 
@@ -494,7 +492,7 @@ export function WeatherView({
               {(
                 [
                   { id: 'all', label: 'All' },
-                  { id: 'outlooks', label: 'Articles' },
+                  { id: 'outlooks', label: 'News' },
                   { id: 'alerts', label: 'Active alerts' },
                 ] as const
               ).map((tab) => {
