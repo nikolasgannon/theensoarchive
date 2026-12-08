@@ -121,7 +121,7 @@ export function AboutView({
               <p className="text-[15px] leading-[1.65] text-[#1D2433]">
                 Started by{' '}
                 <a
-                  href="https://www.nikgannonphotography.com/"
+                  href="https://nikolasgannon.com.au"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-[#145C2E] no-underline hover:opacity-80 transition-opacity"

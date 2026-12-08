@@ -2,7 +2,7 @@
 
 A free, open-source local help directory and El Niño guide built in response to the 2026–27 El Niño, live at [ensoarchive.info](https://ensoarchive.info).
 
-Started by [Nikolas Gannon](https://www.nikgannonphotography.com/) in collaboration with National Geographic Young Explorer [Erfan Firouzi](https://thewildlifefocus.com/).
+Started by [Nikolas Gannon](https://nikolasgannon.com.au) in collaboration with National Geographic Young Explorer [Erfan Firouzi](https://thewildlifefocus.com/).
 
 ## What is on the site
 
