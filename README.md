@@ -1,43 +1,41 @@
-# Astro Starter Kit: Minimal
+# The ENSO Archive (`ensoarchive.info`)
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Global severe weather relief directory and El Nino–Southern Oscillation (ENSO) resource hub built for the Gannon X Firouzi collaboration.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- GitHub board (Project #35) https://github.com/users/nikolasgannon/projects/35
+- Collaboration board (Project #28) https://github.com/users/nikolasgannon/projects/28
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Structure
 
 ```text
-/
-├── public/
+ensoarchive-info/
+├── index.html          Entry HTML shell and favicons
+├── public/             Static favicon assets
+├── server/
+│   └── index.ts        Express server + /api/updates vetted RSS feed endpoint
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── App.tsx         Main app layout and navigation state
+│   ├── main.tsx        Entry point + analytics bootstrap
+│   ├── index.css       Tailwind CSS v4 entry and typography tokens
+│   ├── types.ts        Shared TypeScript types
+│   ├── components/     UI components, drawers, and setup modal
+│   ├── data/           Countries, languages, categories, ENSO guide, and relief services
+│   └── utils/          Routing, locale, RSS parser, storage, travel, analytics, and tests
+├── AGENTS.md           AI agent instructions and project rules
+└── .env.example        Runtime and analytics tracker configuration template
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Commands
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```bash
+npm install      # Install dependencies
+npm run dev      # Start local dev server (Express + Vite middleware on port 3000)
+npm run check    # TypeScript type-check (tsc --noEmit)
+npm test         # Run unit tests (src/utils/*.test.ts)
+npm run build    # Build production frontend bundle to dist/
+npm start        # Run production server from dist/
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Analytics trackers
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Copy `.env.example` to `.env` (or configure your hosting environment variables) and add any tracking IDs you want active on the live `ensoarchive.info` domain (`VITE_GA4_ID`, `VITE_CLARITY_ID`, `VITE_UMAMI_URL`, `VITE_UMAMI_WEBSITE_ID`, `VITE_BING_SITE_AUTH`). Trackers are automatically disabled on `localhost` and preview deployments.

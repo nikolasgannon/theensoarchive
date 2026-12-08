@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getLanguageLocale } from './locale';
+
+test('resolves all RTL languages to dir="rtl" with accurate BCP-47 tags', () => {
+  assert.deepEqual(getLanguageLocale('Arabic'), { lang: 'ar', dir: 'rtl' });
+  assert.deepEqual(getLanguageLocale('Hebrew'), { lang: 'he', dir: 'rtl' });
+  assert.deepEqual(getLanguageLocale('Persian (Farsi)'), { lang: 'fa', dir: 'rtl' });
+  assert.deepEqual(getLanguageLocale('Persian'), { lang: 'fa', dir: 'rtl' });
+  assert.deepEqual(getLanguageLocale('Farsi'), { lang: 'fa', dir: 'rtl' });
+  assert.deepEqual(getLanguageLocale('Urdu'), { lang: 'ur', dir: 'rtl' });
+  assert.deepEqual(getLanguageLocale('Pashto'), { lang: 'ps', dir: 'rtl' });
+  assert.deepEqual(getLanguageLocale('Kurdish'), { lang: 'ku', dir: 'rtl' });
+});
+
+test('resolves LTR Latin and non-Latin languages with accurate BCP-47 tags', () => {
+  assert.deepEqual(getLanguageLocale('English'), { lang: 'en-AU', dir: 'ltr' });
+  assert.deepEqual(getLanguageLocale('Hindi'), { lang: 'hi', dir: 'ltr' });
+  assert.deepEqual(getLanguageLocale('Mandarin Chinese'), { lang: 'zh-Hans', dir: 'ltr' });
+  assert.deepEqual(getLanguageLocale('Japanese'), { lang: 'ja', dir: 'ltr' });
+  assert.deepEqual(getLanguageLocale('Korean'), { lang: 'ko', dir: 'ltr' });
+  assert.deepEqual(getLanguageLocale('Thai'), { lang: 'th', dir: 'ltr' });
+  assert.deepEqual(getLanguageLocale('Māori'), { lang: 'mi', dir: 'ltr' });
+  assert.deepEqual(getLanguageLocale('Spanish'), { lang: 'es', dir: 'ltr' });
+});
+
+test('falls back safely to en-AU LTR for empty or unknown values', () => {
+  assert.deepEqual(getLanguageLocale(''), { lang: 'en-AU', dir: 'ltr' });
+  assert.deepEqual(getLanguageLocale(null), { lang: 'en-AU', dir: 'ltr' });
+  assert.deepEqual(getLanguageLocale(undefined), { lang: 'en-AU', dir: 'ltr' });
+  assert.deepEqual(getLanguageLocale('Unknown Tongue'), { lang: 'en-AU', dir: 'ltr' });
+});

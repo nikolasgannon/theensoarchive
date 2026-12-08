@@ -1,0 +1,155 @@
+import { findCitySuggestion } from '../data/countries';
+import type { CategoryId, JurisdictionLevel, ReliefService, UserSettings } from '../types';
+
+const JURISDICTION_RANK: Record<JurisdictionLevel, number> = {
+  local: 0,
+  state: 1,
+  national: 2,
+  international: 3,
+};
+
+export interface FilterServicesParams {
+  services: ReliefService[];
+  settings: UserSettings;
+  categoryId?: CategoryId | null;
+  subOptionId?: string | null;
+  searchQuery?: string;
+}
+
+/**
+ * Resolves and orders verified relief services hierarchically for the user's saved location:
+ * Local / Municipal -> State / Provincial -> National -> International.
+ */
+export function filterAndSortServices({
+  services,
+  settings,
+  categoryId,
+  subOptionId,
+  searchQuery = '',
+}: FilterServicesParams): ReliefService[] {
+  const country = settings.country || 'Global';
+  const normalizedCity = settings.city.trim().toLowerCase();
+  const matchedCityMeta = findCitySuggestion(country, settings.city);
+  const matchedState = matchedCityMeta?.state?.toLowerCase();
+  const trimmedQuery = searchQuery.trim().toLowerCase();
+  const queryTerms = trimmedQuery ? trimmedQuery.split(/\s+/).filter(Boolean) : [];
+
+  const matched = services.filter((service) => {
+    // 1. Country / jurisdiction match
+    const isInternational = service.countries.includes('*');
+    const isCountryMatch =
+      country === 'Global'
+        ? isInternational
+        : isInternational || service.countries.includes(country);
+
+    if (!isCountryMatch) {
+      return false;
+    }
+
+    // 2. Local & State scoping when country is specific
+    if (country !== 'Global') {
+      if (service.jurisdiction === 'local') {
+        // Only show local municipal services if user entered a matching city
+        if (!normalizedCity) {
+          return false;
+        }
+        const cityList = service.cities ?? [];
+        const cityHit = cityList.some(
+          (c) => c === normalizedCity || normalizedCity.includes(c) || c.includes(normalizedCity),
+        );
+        if (!cityHit) {
+          return false;
+        }
+      } else if (service.jurisdiction === 'state' && normalizedCity && matchedState) {
+        // If user entered a known city with a state, prefer matching state services
+        const states = (service.states ?? []).map((s) => s.toLowerCase());
+        const cities = service.cities ?? [];
+        const stateHit = states.includes(matchedState);
+        const cityHit = cities.some((c) => c === normalizedCity);
+        if (states.length > 0 && !stateHit && !cityHit) {
+          return false;
+        }
+      }
+    }
+
+    // 3. Category filter
+    if (categoryId && !service.categories.includes(categoryId)) {
+      return false;
+    }
+
+    // 4. Search query filter
+    if (queryTerms.length > 0) {
+      const searchable = [
+        service.name,
+        service.organisation,
+        service.jurisdictionLabel,
+        service.locationText,
+        service.servicesProvidedInline,
+        service.summary,
+        service.eligibility.join(' '),
+        service.categories.join(' '),
+        (service.subOptions ?? []).join(' '),
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      const allMatch = queryTerms.every((term) => searchable.includes(term));
+      if (!allMatch) {
+        return false;
+      }
+    }
+
+    return true;
+  });
+
+  // Sort strictly by Jurisdiction Hierarchy first (Local -> State -> National -> International),
+  // then by whether the service directly matches the selected sub-option, then alphabetically.
+  return [...matched].sort((a, b) => {
+    const rankDiff = JURISDICTION_RANK[a.jurisdiction] - JURISDICTION_RANK[b.jurisdiction];
+    if (rankDiff !== 0) {
+      return rankDiff;
+    }
+
+    if (subOptionId) {
+      const aSub = a.subOptions?.includes(subOptionId) ? 0 : 1;
+      const bSub = b.subOptions?.includes(subOptionId) ? 0 : 1;
+      if (aSub !== bSub) {
+        return aSub - bSub;
+      }
+    }
+
+    return a.name.localeCompare(b.name);
+  });
+}
+
+/**
+ * Formats the flat context strip parts separated strictly by vertical pipes (" | "),
+ * never commas.
+ */
+export function buildContextStripParts(params: {
+  categoryTitle?: string;
+  subOptionLabel?: string;
+  searchQuery?: string;
+  settings: UserSettings;
+}): string[] {
+  const parts: string[] = [];
+
+  if (params.searchQuery && params.searchQuery.trim()) {
+    parts.push(`Search: ${params.searchQuery.trim()}`);
+  } else if (params.categoryTitle) {
+    parts.push(params.categoryTitle);
+    if (params.subOptionLabel) {
+      parts.push(params.subOptionLabel);
+    }
+  }
+
+  const city = params.settings.city.trim();
+  const country = params.settings.country || 'Global';
+  if (city && country !== 'Global') {
+    parts.push(`${city} | ${country}`);
+  } else {
+    parts.push(country);
+  }
+
+  return parts;
+}
