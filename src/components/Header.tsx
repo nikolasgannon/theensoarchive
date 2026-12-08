@@ -61,7 +61,7 @@ export function Header({
   return (
     <>
       <div className="w-full sticky top-0 z-30 bg-[#FFFFFF]/95 backdrop-blur-md">
-        <header className="max-w-[1120px] mx-auto min-h-[68px] px-[14px] sm:px-[24px] py-[10px] flex items-center justify-between gap-[8px] sm:gap-[16px]">
+        <header className="max-w-[1080px] mx-auto min-h-[68px] px-[16px] sm:px-[24px] py-[10px] flex items-center justify-between gap-[8px] sm:gap-[16px]">
           <div className="flex items-center gap-[16px] lg:gap-[32px] min-w-0">
             <button
               type="button"
@@ -125,7 +125,7 @@ export function Header({
 
         <nav
           aria-label="Mobile navigation"
-          className="flex md:hidden items-center gap-[8px] px-[14px] pb-[10px] overflow-x-auto"
+          className="flex md:hidden items-center gap-[8px] px-[16px] pb-[10px] overflow-x-auto"
         >
           {navItems.map((item) => {
             const isActive = activeNav === item.id;
@@ -152,9 +152,9 @@ export function Header({
         <div
           role="region"
           aria-label="Official emergency numbers"
-          className="w-full bg-[#EEF4FF] py-[12px] px-[14px] sm:px-[24px]"
+          className="w-full bg-[#EEF4FF] py-[12px]"
         >
-          <div className="max-w-[1120px] mx-auto flex flex-wrap items-center justify-center gap-[8px] sm:gap-[12px]">
+          <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] flex flex-wrap items-center justify-center gap-[8px] sm:gap-[12px]">
             {emergencyContacts.map((contact, idx) => {
               const digitsOnly = contact.number.replace(/[^0-9+]/g, '');
               const isDialable = digitsOnly.length >= 3;

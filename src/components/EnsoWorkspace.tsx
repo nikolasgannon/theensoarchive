@@ -207,12 +207,12 @@ export default function EnsoWorkspace() {
         </main>
       ) : (
         <main className="flex-1 w-full">
-          {/* Bright, welcoming Google-style search hero (zero scary dark green banner) */}
+          {/* Bright, welcoming Google-style search hero aligned to the same 1080px page rails */}
           <section
             aria-labelledby="relief-heading"
-            className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[36px] sm:pt-[48px] pb-[28px] px-[16px] sm:px-[24px]"
+            className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[36px] sm:pt-[48px] pb-[28px]"
           >
-            <div className="max-w-[760px] mx-auto text-center">
+            <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] text-center">
               <h1
                 id="relief-heading"
                 className="font-heading text-[32px] sm:text-[42px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]"
@@ -220,12 +220,12 @@ export default function EnsoWorkspace() {
                 What do you need help with?
               </h1>
               <p className="mt-[10px] text-[16px] leading-[1.5] text-[#4A5568]">
-                Find local weather support, practical relief, and simple guides for El Niño and La Niña.
+                Find local weather support, practical relief, and guides to El Niño and La Niña.
               </p>
 
               <form
                 onSubmit={handleHeroSearchSubmit}
-                className="mt-[24px] bg-[#FFFFFF] rounded-full p-[6px] ps-[20px] flex items-center gap-[8px] shadow-[0_8px_28px_rgba(21,101,216,0.12)] ring-1 ring-[#D7E3F8] focus-within:ring-2 focus-within:ring-[#1565D8] transition-shadow"
+                className="mt-[24px] w-full bg-[#FFFFFF] rounded-full p-[6px] ps-[22px] flex items-center gap-[8px] shadow-[0_8px_28px_rgba(21,101,216,0.12)] ring-1 ring-[#D7E3F8] focus-within:ring-2 focus-within:ring-[#1565D8] transition-shadow"
                 role="search"
               >
                 <label htmlFor="relief-search-input" className="sr-only">
@@ -266,8 +266,8 @@ export default function EnsoWorkspace() {
             </div>
           </section>
 
-          {/* Open full-width Relief Finder (zero locked split-pane) */}
-          <div className="max-w-[1120px] mx-auto px-[16px] sm:px-[24px] pb-[48px]">
+          {/* Open full-width Relief Finder aligned to the same 1080px rails */}
+          <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pb-[48px]">
             <ReliefColumn
               settings={effectiveSettings}
               savedServiceIds={savedServiceIds}
@@ -278,9 +278,9 @@ export default function EnsoWorkspace() {
             />
           </div>
 
-          {/* Open, sunny ENSO Guide and Latest Updates below (zero Shadcn right sidebar) */}
-          <div className="w-full bg-[#F7FAFF] py-[48px] sm:py-[56px] px-[16px] sm:px-[24px]">
-            <div className="max-w-[1120px] mx-auto">
+          {/* Open, sunny ENSO Guide and Weather Updates aligned to the same 1080px rails */}
+          <div className="w-full bg-[#F7FAFF] py-[48px] sm:py-[56px]">
+            <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px]">
               <EducationAndUpdatesColumn
                 updates={orderedUpdates}
                 updatesLoading={updatesLoading}

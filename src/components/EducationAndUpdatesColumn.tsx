@@ -221,7 +221,7 @@ export function EducationAndUpdatesColumn({
     <div className="space-y-[56px]">
       {/* Open Material Design 3 ENSO Guide section */}
       <section id="enso-guide-section" aria-labelledby="enso-guide-heading" className="scroll-mt-[92px] space-y-[24px]">
-        <div className="max-w-[600px]">
+        <div>
           <h2
             id="enso-guide-heading"
             className="font-heading text-[26px] sm:text-[30px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#1D2433] text-start"
@@ -229,7 +229,7 @@ export function EducationAndUpdatesColumn({
             Understand El Niño and La Niña
           </h2>
           <p className="mt-[6px] text-[15px] leading-[1.55] text-[#4A5568] text-start">
-            Simple, plain-language guides to how Pacific ocean temperatures shape rainfall, storms, heat, and drought.
+            How Pacific ocean temperatures shape rainfall, storms, heat, and drought.
           </p>
         </div>
 
@@ -309,7 +309,7 @@ export function EducationAndUpdatesColumn({
       {/* Calm, single-column Weather Updates reading list */}
       <section id="updates-section" aria-labelledby="updates-heading" className="scroll-mt-[92px] space-y-[20px]">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-[16px]">
-          <div className="max-w-[540px]">
+          <div>
             <h2
               id="updates-heading"
               className="font-heading text-[26px] sm:text-[30px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#1D2433] text-start"
@@ -317,7 +317,7 @@ export function EducationAndUpdatesColumn({
               Weather updates
             </h2>
             <p className="mt-[6px] text-[15px] leading-[1.55] text-[#4A5568] text-start">
-              Recent weather alerts and seasonal outlooks in plain English.
+              Recent weather alerts and seasonal outlooks.
             </p>
           </div>
 

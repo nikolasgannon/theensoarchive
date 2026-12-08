@@ -271,7 +271,7 @@ export function ReliefColumn({
 
       {/* Stage 2: Friendly pill-style sub-options drill-down (zero divider lines) */}
       {stage === 'sub-options' && selectedCategory && (
-        <div className="max-w-[780px] mx-auto space-y-[18px]" data-testid="sub-options-panel">
+        <div className="w-full space-y-[18px]" data-testid="sub-options-panel">
           <div
             className={`${CATEGORY_TILE_STYLES[selectedCategory.id].surface} rounded-[22px] py-[16px] px-[20px] flex flex-wrap items-center justify-between gap-[12px]`}
           >
@@ -328,7 +328,7 @@ export function ReliefColumn({
 
       {/* Stage 3: Clean tonal service cards (zero grey divider lines) */}
       {stage === 'results' && (
-        <div className="max-w-[840px] mx-auto space-y-[18px]" data-testid="results-panel">
+        <div className="w-full space-y-[18px]" data-testid="results-panel">
           <div
             className={`${
               selectedCategory ? CATEGORY_TILE_STYLES[selectedCategory.id].surface : 'bg-[#EEF4FF]'

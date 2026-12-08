@@ -4,39 +4,43 @@ interface AboutViewProps {
 
 export function AboutView({ onReturnToRelief }: AboutViewProps) {
   return (
-    <div className="max-w-[820px] mx-auto px-[16px] sm:px-[24px] py-[40px] sm:py-[56px] text-start">
-      <div className="bg-[#FFFFFF] rounded-[28px] p-[28px] sm:p-[40px] shadow-[0_6px_28px_rgba(29,36,51,0.06)] space-y-[20px]">
-        <h1 className="font-heading text-[28px] sm:text-[32px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#1D2433]">
-          About The ENSO Archive
-        </h1>
+    <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] py-[40px] sm:py-[56px] text-start">
+      <div className="bg-[#FFFFFF] rounded-[28px] p-[28px] sm:p-[40px] shadow-[0_6px_28px_rgba(29,36,51,0.06)] space-y-[24px]">
+        <div className="space-y-[14px] max-w-[740px]">
+          <h1 className="font-heading text-[28px] sm:text-[32px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#1D2433]">
+            About The ENSO Archive
+          </h1>
 
-        <p className="text-[15px] leading-[1.6] text-[#1D2433]">
-          The ENSO Archive is a public-interest relief directory and climate guide built for people and communities navigating severe weather linked to the El Niño and La Niña cycle.
-        </p>
+          <p className="text-[15px] leading-[1.6] text-[#1D2433]">
+            The ENSO Archive is a public-interest relief directory and climate guide built for people and communities navigating severe weather linked to the El Niño and La Niña cycle.
+          </p>
 
-        <p className="text-[15px] leading-[1.6] text-[#4A5568]">
-          Floods, cyclones, droughts, bushfires, and heatwaves are stressful enough without having to dig through clunky websites. We point people to local council and state recovery services first, followed by national agencies, Red Cross and Red Crescent societies, and established international humanitarian organisations.
-        </p>
-
-        <div className="bg-[#F7FAFF] rounded-[20px] p-[22px] space-y-[8px]">
-          <h2 className="font-heading text-[18px] font-bold leading-[1.3] text-[#1D2433]">
-            Where the information comes from
-          </h2>
           <p className="text-[15px] leading-[1.6] text-[#4A5568]">
-            Every service and live update comes strictly from official government emergency agencies, meteorological services (including NOAA, NASA Earth Observatory, and the Bureau of Meteorology), National Red Cross and Red Crescent societies, GDACS, and UN OCHA ReliefWeb. We never list commercial directories or unverified blogs.
+            Floods, cyclones, droughts, bushfires, and heatwaves are stressful enough without having to dig through clunky websites. We point people to local council and state recovery services first, followed by national agencies, Red Cross and Red Crescent societies, and established international humanitarian organisations.
           </p>
         </div>
 
-        <div className="bg-[#F7FAFF] rounded-[20px] p-[22px] space-y-[8px]">
-          <h2 className="font-heading text-[18px] font-bold leading-[1.3] text-[#1D2433]">
-            Private by default
-          </h2>
-          <p className="text-[15px] leading-[1.6] text-[#4A5568]">
-            Your chosen place, language, and My List bookmarks stay right in your browser with no account or sign-in needed. Device location is opt-in and only requested when you tap Get your location to estimate travel times.
-          </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
+          <div className="bg-[#F7FAFF] rounded-[20px] p-[22px] space-y-[8px]">
+            <h2 className="font-heading text-[18px] font-bold leading-[1.3] text-[#1D2433]">
+              Where the information comes from
+            </h2>
+            <p className="text-[15px] leading-[1.6] text-[#4A5568]">
+              Every service and live update comes strictly from official government emergency agencies, meteorological services (including NOAA, NASA Earth Observatory, and the Bureau of Meteorology), National Red Cross and Red Crescent societies, GDACS, and UN OCHA ReliefWeb. We never list commercial directories or unverified blogs.
+            </p>
+          </div>
+
+          <div className="bg-[#F7FAFF] rounded-[20px] p-[22px] space-y-[8px]">
+            <h2 className="font-heading text-[18px] font-bold leading-[1.3] text-[#1D2433]">
+              Private by default
+            </h2>
+            <p className="text-[15px] leading-[1.6] text-[#4A5568]">
+              Your chosen place, language, and My List bookmarks stay right in your browser with no account or sign-in needed. Device location is opt-in and only requested when you tap Get your location to estimate travel times.
+            </p>
+          </div>
         </div>
 
-        <div className="pt-[6px]">
+        <div className="pt-[4px]">
           <button
             type="button"
             onClick={onReturnToRelief}
