@@ -162,6 +162,11 @@ export interface WeatherHeadsUp {
   detail: string;
 }
 
+export interface MainWeatherImpact {
+  label: string;
+  tone: 'warm' | 'cool' | 'calm';
+}
+
 export interface LocalForecast {
   locationLabel: string;
   resolvedPlace: string;

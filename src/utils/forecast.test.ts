@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   buildWeatherHeadsUp,
+  deriveMainWeatherImpact,
   describeWeatherCode,
   normalizeOpenMeteoForecast,
 } from './forecast';
@@ -129,4 +130,73 @@ test('normalizeOpenMeteoForecast transforms Open-Meteo JSON into 7-day plain-Eng
   assert.equal(result.days[2].dayLabel, 'Thu');
   assert.equal(result.days[4].condition, 'Storms');
   assert.match(result.attribution, /Open-Meteo/);
+});
+
+test('deriveMainWeatherImpact prioritises active local alerts over weekly forecast', () => {
+  const impact = deriveMainWeatherImpact(
+    null,
+    [
+      {
+        id: 'gdacs-fire-au',
+        title: 'Fire update in Australia',
+        source: 'GDACS',
+        publishedAt: '2026-12-08T00:00:00.000Z',
+        formattedDate: '8 Dec 2026',
+        url: 'https://www.gdacs.org/',
+        summary: 'Active forest fire activity reported in Australia.',
+        body: [],
+        scope: 'local',
+      },
+    ],
+    true,
+  );
+  assert.deepEqual(impact, { label: 'Active fire alert', tone: 'warm' });
+});
+
+test('deriveMainWeatherImpact picks 7-day heat, storm, wind, and mild conditions', () => {
+  const baseForecast = normalizeOpenMeteoForecast(
+    {
+      timezone: 'Australia/Sydney',
+      current: { temperature_2m: 22, weather_code: 1, wind_speed_10m: 12 },
+      daily: {
+        time: ['2026-12-08', '2026-12-09'],
+        weather_code: [1, 2],
+        temperature_2m_max: [24, 25],
+        temperature_2m_min: [15, 16],
+        precipitation_sum: [0, 2],
+        precipitation_probability_max: [10, 20],
+        wind_gusts_10m_max: [20, 25],
+        uv_index_max: [6, 6],
+      },
+    },
+    { locationLabel: 'Sydney, Australia', resolvedPlace: 'Sydney, New South Wales' },
+  );
+
+  assert.deepEqual(deriveMainWeatherImpact(baseForecast, [], true), {
+    label: 'Mild conditions ahead',
+    tone: 'calm',
+  });
+
+  const hotForecast = {
+    ...baseForecast,
+    days: [{ ...baseForecast.days[0], tempMaxC: 37 }, baseForecast.days[1]],
+  };
+  assert.deepEqual(deriveMainWeatherImpact(hotForecast, [], true), {
+    label: 'Heat risk this week',
+    tone: 'warm',
+  });
+
+  const stormForecast = {
+    ...baseForecast,
+    days: [baseForecast.days[0], { ...baseForecast.days[1], weatherCode: 95, rainMm: 30 }],
+  };
+  assert.deepEqual(deriveMainWeatherImpact(stormForecast, [], true), {
+    label: 'Heavy rain & storms ahead',
+    tone: 'cool',
+  });
+
+  assert.deepEqual(deriveMainWeatherImpact(null, [], false), {
+    label: '2026–27 El Niño watch',
+    tone: 'warm',
+  });
 });

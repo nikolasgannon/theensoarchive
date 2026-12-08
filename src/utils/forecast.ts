@@ -1,5 +1,12 @@
 import { findBaselineArea } from '../data/baseline';
-import type { ForecastDay, LocalForecast, WeatherHeadsUp, WeatherIconKind } from '../types';
+import type {
+  ForecastDay,
+  LocalForecast,
+  MainWeatherImpact,
+  UpdateItem,
+  WeatherHeadsUp,
+  WeatherIconKind,
+} from '../types';
 
 export interface OpenMeteoForecastPayload {
   timezone?: string;
@@ -248,4 +255,59 @@ export async function fetchClientForecast(
   } catch {
     return null;
   }
+}
+
+export function deriveMainWeatherImpact(
+  forecast: LocalForecast | null,
+  updates: UpdateItem[],
+  hasSpecificCountry: boolean,
+): MainWeatherImpact | null {
+  const localAlerts = updates.filter(
+    (item) =>
+      item.scope === 'local' &&
+      (item.source === 'GDACS' ||
+        item.source === 'NASA EONET' ||
+        item.source === 'UN OCHA ReliefWeb' ||
+        (item.source === 'Bureau of Meteorology' && !item.id.includes('climate-driver'))),
+  );
+
+  for (const item of localAlerts) {
+    const text = `${item.title} ${item.summary}`.toLowerCase();
+    if (/(fire|wildfire|bushfire)/.test(text)) {
+      return { label: 'Active fire alert', tone: 'warm' };
+    }
+    if (/flood/.test(text)) {
+      return { label: 'Active flood alert', tone: 'cool' };
+    }
+    if (/(cyclone|storm|hurricane|typhoon)/.test(text)) {
+      return { label: 'Active storm alert', tone: 'cool' };
+    }
+    if (/(drought|heatwave)/.test(text)) {
+      return { label: 'Active drought alert', tone: 'warm' };
+    }
+  }
+
+  const days = forecast?.days ?? [];
+  if (days.some((d) => d.tempMaxC >= 35)) {
+    return { label: 'Heat risk this week', tone: 'warm' };
+  }
+  if (days.some((d) => d.weatherCode >= 95 || d.rainMm >= 25)) {
+    return { label: 'Heavy rain & storms ahead', tone: 'cool' };
+  }
+  if (days.some((d) => d.windGustMaxKmh >= 60)) {
+    return { label: 'Strong winds ahead', tone: 'cool' };
+  }
+  if (days.some((d) => d.rainMm >= 10)) {
+    return { label: 'Wet weather ahead', tone: 'cool' };
+  }
+  if (days.some((d) => d.uvIndexMax >= 8)) {
+    return { label: 'High UV this week', tone: 'warm' };
+  }
+  if (forecast) {
+    return { label: 'Mild conditions ahead', tone: 'calm' };
+  }
+  if (!hasSpecificCountry) {
+    return { label: '2026–27 El Niño watch', tone: 'warm' };
+  }
+  return null;
 }

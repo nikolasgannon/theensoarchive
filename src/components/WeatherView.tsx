@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { LocalForecast, UpdateItem, WeatherIconKind } from '../types';
+import { deriveMainWeatherImpact } from '../utils/forecast';
 
 interface WeatherViewProps {
   country: string;
@@ -290,19 +291,49 @@ export function WeatherView({
   const visibleUpdates = showAllUpdates ? filteredUpdates : filteredUpdates.slice(0, 6);
   const hiddenCount = Math.max(0, filteredUpdates.length - visibleUpdates.length);
   const todayForecast = forecast?.days[0];
+  const mainImpact = useMemo(
+    () => deriveMainWeatherImpact(forecast, updates, hasSpecificCountry),
+    [forecast, updates, hasSpecificCountry],
+  );
 
   return (
     <div className="w-full text-start">
       <section className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[36px] sm:pt-[48px] pb-[20px]">
-        <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] space-y-[10px]">
-          <h1 className="font-heading text-[32px] sm:text-[42px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]">
-            {hasSpecificCountry ? `Weather for ${locationLabel}` : 'Local weather'}
-          </h1>
-          <p className="text-[16px] leading-[1.6] text-[#4A5568]">
-            {hasSpecificCountry
-              ? `Today's weather, 7-day forecast, and local alerts for ${locationLabel}.`
-              : 'Local 7-day forecasts, alerts, and official weather updates.'}
-          </p>
+        <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-[16px]">
+          <div className="space-y-[10px]">
+            <h1 className="font-heading text-[32px] sm:text-[42px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]">
+              {hasSpecificCountry ? `Weather for ${locationLabel}` : 'Local weather'}
+            </h1>
+            <p className="text-[16px] leading-[1.6] text-[#4A5568]">
+              {hasSpecificCountry
+                ? `Today's weather, 7-day forecast, and local alerts for ${locationLabel}.`
+                : 'Local 7-day forecasts, alerts, and official weather updates.'}
+            </p>
+          </div>
+
+          {mainImpact && (
+            <span
+              className={`inline-flex items-center gap-[8px] h-[40px] px-[18px] rounded-full text-[14px] font-semibold whitespace-nowrap shrink-0 self-start sm:self-center ${
+                mainImpact.tone === 'warm'
+                  ? 'bg-[#FFF1E5] text-[#9A3C00]'
+                  : mainImpact.tone === 'cool'
+                    ? 'bg-[#E8F3FF] text-[#174EA6]'
+                    : 'bg-[#E7F6EC] text-[#145C2E]'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`w-[8px] h-[8px] rounded-full ${
+                  mainImpact.tone === 'warm'
+                    ? 'bg-[#E37400]'
+                    : mainImpact.tone === 'cool'
+                      ? 'bg-[#1A73E8]'
+                      : 'bg-[#137333]'
+                }`}
+              />
+              <span>{mainImpact.label}</span>
+            </span>
+          )}
         </div>
       </section>
 
