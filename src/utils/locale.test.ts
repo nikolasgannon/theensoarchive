@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getLanguageLocale } from './locale';
+import {
+  detectBrowserLanguage,
+  detectBrowserLocation,
+  getLanguageLocale,
+} from './locale';
 
 test('resolves all RTL languages to dir="rtl" with accurate BCP-47 tags', () => {
   assert.deepEqual(getLanguageLocale('Arabic'), { lang: 'ar', dir: 'rtl' });
@@ -29,4 +33,34 @@ test('falls back safely to en-AU LTR for empty or unknown values', () => {
   assert.deepEqual(getLanguageLocale(null), { lang: 'en-AU', dir: 'ltr' });
   assert.deepEqual(getLanguageLocale(undefined), { lang: 'en-AU', dir: 'ltr' });
   assert.deepEqual(getLanguageLocale('Unknown Tongue'), { lang: 'en-AU', dir: 'ltr' });
+});
+
+test('detectBrowserLanguage maps browser BCP-47 tags to supported languages', () => {
+  assert.equal(detectBrowserLanguage(['es-EC', 'en-AU']), 'Spanish');
+  assert.equal(detectBrowserLanguage(['zh-HK']), 'Cantonese');
+  assert.equal(detectBrowserLanguage(['zh-CN']), 'Mandarin Chinese');
+  assert.equal(detectBrowserLanguage(['ar-EG']), 'Arabic');
+  assert.equal(detectBrowserLanguage(['fil-PH']), 'Filipino (Tagalog)');
+  assert.equal(detectBrowserLanguage(['xx-YY']), 'English');
+  assert.equal(detectBrowserLanguage([]), 'English');
+});
+
+test('detectBrowserLocation resolves timezone and fallback locale region without network calls', () => {
+  assert.deepEqual(detectBrowserLocation('Australia/Sydney', ['en-AU']), {
+    country: 'Australia',
+    city: 'Sydney',
+  });
+  assert.deepEqual(detectBrowserLocation('America/Guayaquil', ['es-EC']), {
+    country: 'Ecuador',
+    city: 'Guayaquil',
+  });
+  assert.deepEqual(detectBrowserLocation('Asia/Manila', ['fil-PH']), {
+    country: 'Philippines',
+    city: 'Manila',
+  });
+  assert.deepEqual(detectBrowserLocation('Etc/Unknown', ['en-AU']), {
+    country: 'Australia',
+    city: '',
+  });
+  assert.equal(detectBrowserLocation('', []), null);
 });

@@ -2,6 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { CITIES_BY_COUNTRY, filterCountryOptions } from '../data/countries';
 import { LANGUAGES } from '../data/languages';
 import type { UserSettings } from '../types';
+import {
+  detectBrowserLanguage,
+  detectBrowserLocation,
+  type DetectedLocation,
+} from '../utils/locale';
 
 interface SetupModalProps {
   isOpen: boolean;
@@ -26,15 +31,21 @@ export function SetupModal({
   const [cityInput, setCityInput] = useState(initialSettings?.city ?? '');
   const [languageSearch, setLanguageSearch] = useState('');
   const [selectedLanguage, setSelectedLanguage] = useState(initialSettings?.language ?? 'English');
+  const [detectedLocation, setDetectedLocation] = useState<DetectedLocation | null>(null);
+  const [detectedLanguage, setDetectedLanguage] = useState('English');
 
   useEffect(() => {
     if (isOpen) {
+      const autoLang = detectBrowserLanguage();
+      const autoLoc = detectBrowserLocation();
+      setDetectedLanguage(autoLang);
+      setDetectedLocation(autoLoc);
       setStep(1);
       setCountrySearch('');
       setSelectedCountry(initialSettings?.country ?? '');
       setCityInput(initialSettings?.city ?? '');
       setLanguageSearch('');
-      setSelectedLanguage(initialSettings?.language ?? 'English');
+      setSelectedLanguage(initialSettings?.language ?? autoLang);
     }
   }, [isOpen, initialSettings]);
 
@@ -100,6 +111,14 @@ export function SetupModal({
     });
   }
 
+  function handleUseDetected() {
+    if (!detectedLocation) return;
+    setSelectedCountry(detectedLocation.country);
+    setCityInput(detectedLocation.city);
+    setSelectedLanguage(detectedLanguage);
+    setStep(4);
+  }
+
   return (
     <div
       role="dialog"
@@ -134,6 +153,29 @@ export function SetupModal({
         {/* Step 1: Country picker */}
         {step === 1 && (
           <div className="mt-[22px] space-y-[12px]" data-testid="setup-step-1">
+            {detectedLocation && (
+              <div className="rounded-[18px] bg-[#EEF5FF] p-[14px] flex items-center justify-between gap-[12px]">
+                <div className="min-w-0">
+                  <span className="block text-[12px] font-medium text-[#174EA6]">
+                    Detected from your device
+                  </span>
+                  <span className="block text-[15px] font-bold text-[#1D2433] truncate">
+                    {detectedLocation.city
+                      ? `${detectedLocation.city}, ${detectedLocation.country}`
+                      : detectedLocation.country}{' '}
+                    · {detectedLanguage}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleUseDetected}
+                  className="h-[36px] px-[14px] rounded-full bg-[#1565D8] hover:bg-[#1152B3] text-[#FFFFFF] text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                >
+                  Use this
+                </button>
+              </div>
+            )}
+
             <label
               htmlFor="setup-country-search"
               className="block font-heading text-[17px] font-bold leading-[1.3] text-[#1D2433]"
