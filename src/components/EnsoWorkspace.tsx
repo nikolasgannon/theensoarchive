@@ -102,7 +102,7 @@ export default function EnsoWorkspace() {
 
       const ensoEl = document.getElementById('enso-guide-section');
       const updatesEl = document.getElementById('updates-section');
-      const activationLine = 160;
+      const activationLine = 190;
       const nearBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
 

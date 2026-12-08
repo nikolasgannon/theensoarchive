@@ -256,7 +256,7 @@ export function EducationAndUpdatesColumn({
   return (
     <div className="space-y-[56px]">
       {/* Open Material Design 3 ENSO Guide section */}
-      <section id="enso-guide-section" aria-labelledby="enso-guide-heading" className="scroll-mt-[92px] space-y-[24px]">
+      <section id="enso-guide-section" aria-labelledby="enso-guide-heading" className="scroll-mt-[168px] md:scroll-mt-[136px] space-y-[24px]">
         <div>
           <h2
             id="enso-guide-heading"
@@ -343,7 +343,7 @@ export function EducationAndUpdatesColumn({
       </section>
 
       {/* Calm, single-column Weather Updates reading list */}
-      <section id="updates-section" aria-labelledby="updates-heading" className="scroll-mt-[92px] space-y-[20px]">
+      <section id="updates-section" aria-labelledby="updates-heading" className="scroll-mt-[168px] md:scroll-mt-[136px] space-y-[20px]">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-[16px]">
           <div>
             <h2
