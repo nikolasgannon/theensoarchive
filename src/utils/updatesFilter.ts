@@ -250,7 +250,7 @@ export function buildCountryAgencyUpdates(country: string): UpdateItem[] {
         publishedAt: nowIso,
         formattedDate: 'Live official portal',
         url: agency.url,
-        summary: `Official national ${agency.type === 'meteorological' ? 'meteorological' : 'emergency management'} bulletins, river or rain warnings, and seasonal outlooks for ${country}.`,
+        summary: `Official national ${agency.type === 'meteorological' ? 'weather' : 'emergency'} updates, rain and flood warnings, and forecasts for ${country}.`,
         body: [
           `${agency.name} is the official national ${agency.type === 'meteorological' ? 'meteorological' : 'emergency management'} authority for ${country}.`,
           `Check their live bulletin board for local heavy rain, flood, drought, heat, and severe weather alerts affecting ${country}.`,

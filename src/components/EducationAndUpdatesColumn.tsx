@@ -356,8 +356,8 @@ export function EducationAndUpdatesColumn({
               {updatesLoading && updates.length > 0 && hasSpecificCountry
                 ? `Updating alerts and official bulletins for ${locationLabel}…`
                 : hasSpecificCountry
-                  ? `Local alerts, national weather portals, and seasonal outlooks for ${locationLabel}.`
-                  : 'Recent global weather alerts and seasonal El Niño outlooks.'}
+                  ? `Local alerts, weather forecasts, and official updates for ${locationLabel}.`
+                  : 'Recent global weather alerts and El Niño forecasts.'}
             </p>
           </div>
 
@@ -365,7 +365,7 @@ export function EducationAndUpdatesColumn({
             {(
               [
                 { id: 'all', label: 'All' },
-                { id: 'outlooks', label: 'Seasonal outlooks' },
+                { id: 'outlooks', label: 'Forecasts' },
                 { id: 'alerts', label: 'Active alerts' },
               ] as const
             ).map((tab) => {
