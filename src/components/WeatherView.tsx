@@ -293,33 +293,22 @@ export function WeatherView({
 
   return (
     <div className="w-full text-start">
-      <section className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[36px] sm:pt-[48px] pb-[28px]">
+      <section className="w-full bg-gradient-to-b from-[#EEF5FF] via-[#F7FAFF] to-[#FFFFFF] pt-[36px] sm:pt-[48px] pb-[20px]">
         <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] space-y-[10px]">
           <h1 className="font-heading text-[32px] sm:text-[42px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]">
             {hasSpecificCountry ? `Weather for ${locationLabel}` : 'Local weather'}
           </h1>
           <p className="text-[16px] leading-[1.6] text-[#4A5568]">
-            Live 7-day forecast, plain-English safety heads-ups, and official alerts and articles for your area.
+            {hasSpecificCountry
+              ? `Today's weather, 7-day forecast, and local alerts for ${locationLabel}.`
+              : 'Local 7-day forecasts, alerts, and official weather updates.'}
           </p>
         </div>
       </section>
 
-      <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pt-[12px] pb-[56px] space-y-[48px]">
+      <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pt-0 pb-[56px] space-y-[48px]">
         {/* Local 7-day forecast section */}
-        <section aria-labelledby="forecast-heading" className="space-y-[18px]">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-[12px]">
-            <h2
-              id="forecast-heading"
-              className="font-heading text-[22px] sm:text-[26px] font-extrabold leading-[1.2] text-[#1D2433]"
-            >
-              7-day forecast
-            </h2>
-            {forecast && (
-              <span className="text-[13px] font-medium text-[#5C667A]">
-                {forecast.resolvedPlace}
-              </span>
-            )}
-          </div>
+        <section aria-label="Local 7-day forecast" className="space-y-[18px]">
 
           {!hasSpecificCountry ? (
             <div className="rounded-[24px] bg-[#F4F8FF] p-[24px] sm:p-[28px] flex flex-col sm:flex-row sm:items-center justify-between gap-[16px]">
@@ -361,7 +350,7 @@ export function WeatherView({
                       </span>
                     </div>
                     <p className="text-[14px] text-[#4A5568]">
-                      Feels like {forecast.current.feelsLikeC}°C
+                      {forecast.resolvedPlace} · Feels like {forecast.current.feelsLikeC}°C
                     </p>
                   </div>
                 </div>

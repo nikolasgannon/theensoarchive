@@ -17,6 +17,56 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://ensoarchive.info').toString();
+const siteOrigin = new URL(Astro.site ?? 'https://ensoarchive.info').origin;
+
+const schemaGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteOrigin}/#website`,
+      url: siteOrigin,
+      name: 'The ENSO Archive',
+      alternateName: 'ENSO Archive',
+      description,
+      inLanguage: 'en-AU',
+      publisher: { '@id': `${siteOrigin}/#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${siteOrigin}/#organization`,
+      name: 'The ENSO Archive',
+      url: siteOrigin,
+      description,
+      sameAs: ['https://github.com/nikolasgannon/theensoarchive'],
+      founder: [
+        {
+          '@type': 'Person',
+          name: 'Nikolas Gannon',
+          url: 'https://www.nikgannonphotography.com/',
+        },
+        {
+          '@type': 'Person',
+          name: 'Erfan Firouzi',
+          url: 'https://thewildlifefocus.com/',
+        },
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${siteOrigin}/#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': `${siteOrigin}/#website` },
+      inLanguage: 'en-AU',
+      about: {
+        '@type': 'Thing',
+        name: '2026–27 El Niño',
+      },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -30,12 +80,15 @@ const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://ensoarchive.i
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The ENSO Archive" />
+    <meta property="og:locale" content="en_AU" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schemaGraph)} />
     <Analytics />
   </head>
   <body>
