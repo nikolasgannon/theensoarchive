@@ -17,7 +17,7 @@ export function AboutView({
           <h1 className="font-heading text-[32px] sm:text-[42px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#1D2433]">
             About The ENSO Archive
           </h1>
-          <p className="max-w-[720px] text-[16px] leading-[1.6] text-[#4A5568]">
+          <p className="text-[16px] leading-[1.6] text-[#4A5568]">
             Built in response to the 2026–27 El Niño, one of the strongest events on record. We want to put as many free, verified local resources as possible in one place for floods, drought, heatwaves, storms, and the everyday pressures they bring.
           </p>
         </div>
@@ -67,16 +67,16 @@ export function AboutView({
           </section>
         </div>
 
-        <div className="space-y-[16px]">
+        <div className="space-y-[20px]">
           <section
             aria-labelledby="about-ai-heading"
-            className="bg-[#EEF4FF] rounded-[24px] p-[24px] sm:p-[28px] space-y-[14px]"
+            className="bg-[#EEF4FF] rounded-[24px] p-[28px] sm:p-[32px] space-y-[18px]"
             data-testid="about-ai-stance-section"
           >
-            <div className="space-y-[10px] max-w-[78ch]">
+            <div className="space-y-[12px]">
               <h2
                 id="about-ai-heading"
-                className="font-heading text-[19px] font-bold leading-[1.3] text-[#174EA6]"
+                className="font-heading text-[20px] font-bold leading-[1.3] text-[#174EA6]"
               >
                 Why AI is optional and never built in
               </h2>
@@ -87,7 +87,7 @@ export function AboutView({
                 For emergency situations where you have internet access and choose to turn it on, we offer a simple opt-in copyable prompt. It is just a faster way to take full service details and local emergency numbers into your own AI tool to plan safe travel, organise contacts, and map out short-term goals step by step.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-[12px]">
+            <div className="pt-[2px] flex flex-wrap items-center gap-[12px]">
               <button
                 type="button"
                 onClick={onToggleAiPrompts}
@@ -108,13 +108,13 @@ export function AboutView({
 
           <section
             aria-labelledby="open-source-heading"
-            className="bg-[#ECF7F0] rounded-[24px] p-[24px] sm:p-[28px] space-y-[16px]"
+            className="bg-[#ECF7F0] rounded-[24px] p-[28px] sm:p-[32px] space-y-[18px]"
             data-testid="about-open-source-section"
           >
-            <div className="space-y-[10px] max-w-[78ch]">
+            <div className="space-y-[12px]">
               <h2
                 id="open-source-heading"
-                className="font-heading text-[19px] font-bold leading-[1.3] text-[#145C2E]"
+                className="font-heading text-[20px] font-bold leading-[1.3] text-[#145C2E]"
               >
                 Free, open source, and community built
               </h2>
@@ -143,7 +143,7 @@ export function AboutView({
                 No ads, no paywalls, and improvements are welcome. Suggest a verified local service, report a broken link, or fork the repository to propose features and fixes for review.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-[10px]">
+            <div className="pt-[2px] flex flex-wrap items-center gap-[10px]">
               <a
                 href="https://github.com/nikolasgannon/ensoarchive-info"
                 target="_blank"
