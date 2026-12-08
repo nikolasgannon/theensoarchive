@@ -45,15 +45,10 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
     const phase = latestOni?.phase ?? 'ENSO-Neutral';
     const hasSpecificCountry = Boolean(country && country !== 'Global');
     if (phase === 'El Niño') {
-      const isHistoric = (latestOni?.anomaly ?? 0) >= 2.0;
       return {
         headline: hasSpecificCountry
-          ? isHistoric
-            ? `The 2026–27 El Niño is one of the strongest on record, and what that means in ${country}`
-            : `The Pacific is in El Niño, and what that means in ${country}`
-          : isHistoric
-            ? 'The 2026–27 El Niño is one of the strongest on record'
-            : 'The Pacific Ocean is in an El Niño phase',
+          ? `What it means in ${country}`
+          : 'One of the strongest events on record',
         summary: hasSpecificCountry
           ? regionalRisk.elNino
           : 'Extreme Pacific warmth during the 2026–27 El Niño is driving severe weather around the world, bringing coastal flooding and landslides in some places, harsh drought and heat in others, and sudden flash floods when heavy rain hits baked-dry ground.',
@@ -64,7 +59,7 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
     if (phase === 'La Niña') {
       return {
         headline: hasSpecificCountry
-          ? `The Pacific is in La Niña, and what that means in ${country}`
+          ? `What La Niña means in ${country}`
           : 'The Pacific Ocean is in a La Niña phase',
         summary: hasSpecificCountry
           ? regionalRisk.laNina
@@ -75,8 +70,8 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
     }
     return {
       headline: hasSpecificCountry
-        ? `The Pacific is near normal, and what to watch in ${country}`
-        : 'The Pacific Ocean is near normal right now',
+        ? `What to watch in ${country}`
+        : 'Near normal in the Pacific',
       summary: hasSpecificCountry
         ? regionalRisk.ensoNeutral
         : 'Ocean temperatures are close to average, so local weather patterns and regional ocean warmth are driving most conditions.',
@@ -129,43 +124,44 @@ export function EnsoGuideView({ country, onSelectTopic }: EnsoGuideViewProps) {
             >
               The 2026–27 El Niño right now
             </h2>
-            <div className="bg-[#F7FAFF] rounded-[24px] p-[24px] sm:p-[28px] space-y-[20px]">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[16px]">
-                <div className="space-y-[6px] max-w-[660px]">
-                  <h3 className="font-heading text-[18px] font-bold leading-[1.3] text-[#1D2433]">
-                    {currentPhaseCopy.headline}
-                  </h3>
-                  <p className="text-[15px] leading-[1.65] text-[#4A5568]">
-                    {currentPhaseCopy.summary}
-                  </p>
+            <div className="bg-[#F7FAFF] rounded-[24px] p-[28px] sm:p-[32px] space-y-[24px]">
+              <div className="space-y-[8px]">
+                <h3 className="font-heading text-[18px] font-bold leading-[1.3] text-[#1D2433]">
+                  {currentPhaseCopy.headline}
+                </h3>
+                <p className="text-[15px] leading-[1.65] text-[#4A5568]">
+                  {currentPhaseCopy.summary}
+                </p>
+              </div>
+
+              <div className="relative pt-[8px] pb-[4px]">
+                <div
+                  aria-hidden="true"
+                  className="h-[14px] w-full rounded-full bg-gradient-to-r from-[#1A73E8] via-[#34A853] via-50% to-[#EA4335]"
+                />
+                <div
+                  aria-hidden="true"
+                  style={{ left: `${gaugePercent}%` }}
+                  className="absolute top-[3px] -translate-x-1/2 w-[24px] h-[24px] rounded-full bg-[#FFFFFF] ring-4 ring-[#1D2433] shadow-sm"
+                />
+                <div className="mt-[12px] flex items-center justify-between text-[13px] font-medium text-[#4A5568]">
+                  <span>Cooler (La Niña)</span>
+                  <span>Near normal</span>
+                  <span>Warmer (El Niño)</span>
                 </div>
+              </div>
+
+              <div className="pt-[4px]">
                 <button
                   type="button"
                   onClick={() => onSelectTopic(currentPhaseTopic)}
-                  className="inline-flex items-center justify-center gap-[8px] h-[42px] px-[18px] rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-[14px] font-semibold text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors self-start sm:self-center"
+                  className="inline-flex items-center justify-center gap-[8px] h-[42px] px-[18px] rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-[14px] font-semibold text-[#174EA6] whitespace-nowrap cursor-pointer transition-colors"
                 >
                   <span>{currentPhaseCopy.buttonLabel}</span>
                   <span aria-hidden="true" className="rtl:rotate-180">
                     →
                   </span>
                 </button>
-              </div>
-
-              <div className="relative pt-[6px]">
-                <div
-                  aria-hidden="true"
-                  className="h-[12px] w-full rounded-full bg-gradient-to-r from-[#1A73E8] via-[#34A853] via-50% to-[#EA4335]"
-                />
-                <div
-                  aria-hidden="true"
-                  style={{ left: `${gaugePercent}%` }}
-                  className="absolute top-[1px] -translate-x-1/2 w-[22px] h-[22px] rounded-full bg-[#FFFFFF] ring-4 ring-[#1D2433] shadow-sm"
-                />
-                <div className="mt-[10px] flex items-center justify-between text-[13px] font-medium text-[#4A5568]">
-                  <span>Cooler (La Niña)</span>
-                  <span>Near normal</span>
-                  <span>Warmer (El Niño)</span>
-                </div>
               </div>
             </div>
           </section>
