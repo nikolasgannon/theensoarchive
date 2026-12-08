@@ -54,7 +54,7 @@ export function EnsoGuideView({ country }: EnsoGuideViewProps) {
             Understand El Niño and La Niña
           </h1>
           <p className="text-[16px] leading-[1.6] text-[#4A5568]">
-            A plain guide to what ENSO is, why the 2026–27 El Niño is hitting so hard, and how Pacific shifts shape local weather.
+            A plain guide to what ENSO is, how the Pacific cycle works, and why we built The ENSO Archive for the 2026–27 El Niño.
           </p>
         </div>
       </section>
@@ -72,52 +72,10 @@ export function EnsoGuideView({ country }: EnsoGuideViewProps) {
               ENSO stands for the El Niño–Southern Oscillation, a natural cycle of warming and cooling across the central and eastern Pacific Ocean that shifts where rain, heat, drought, and storms land around the world.
             </p>
             <p>
-              Normally, steady winds push warm surface water west towards Australia and Asia. When those winds weaken or reverse, warm water builds in the eastern Pacific instead, redirecting storm tracks and rain belts thousands of kilometres away.
+              Normally, steady winds push warm surface water west towards Australia and Asia. When those winds weaken or reverse, warm water builds in the eastern Pacific instead, redirecting storm tracks and rain belts thousands of kilometres away. Because those shifts affect communities weeks and months before and after a storm hits, The ENSO Archive brings local weather, clear guidance, and everyday support together in one place.
             </p>
           </div>
         </section>
-
-        {latestOni && (
-          <section aria-labelledby="enso-right-now-heading" className="space-y-[14px]">
-            <h2
-              id="enso-right-now-heading"
-              className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
-            >
-              The 2026–27 El Niño right now
-            </h2>
-            <div className="bg-[#F7FAFF] rounded-[24px] p-[28px] sm:p-[32px] space-y-[22px]">
-              <div className="space-y-[8px]">
-                <h3 className="font-heading text-[18px] font-bold leading-[1.3] text-[#1D2433]">
-                  {currentPhaseCopy.headline}
-                </h3>
-                <p className="text-[15px] leading-[1.65] text-[#4A5568]">
-                  {currentPhaseCopy.summary}
-                </p>
-              </div>
-
-              <div className="relative pt-[8px] pb-[4px]">
-                <div
-                  aria-hidden="true"
-                  className="h-[14px] w-full rounded-full bg-gradient-to-r from-[#1A73E8] via-[#34A853] via-50% to-[#EA4335]"
-                />
-                <div
-                  aria-hidden="true"
-                  style={{ left: `${gaugePercent}%` }}
-                  className="absolute top-[3px] -translate-x-1/2 w-[24px] h-[24px] rounded-full bg-[#FFFFFF] ring-4 ring-[#1D2433] shadow-sm"
-                />
-                <div className="mt-[12px] flex items-center justify-between text-[13px] font-medium text-[#4A5568]">
-                  <span>Cooler (La Niña)</span>
-                  <span>Near normal</span>
-                  <span>Warmer (El Niño)</span>
-                </div>
-              </div>
-
-              <p className="text-[15px] leading-[1.65] text-[#4A5568]">
-                Even after Pacific ocean heat peaks, impacts linger for months across rivers, dry soil, crops, reservoirs, and local power supplies.
-              </p>
-            </div>
-          </section>
-        )}
 
         <section aria-labelledby="three-phases-heading" className="space-y-[16px]">
           <h2
@@ -163,6 +121,48 @@ export function EnsoGuideView({ country }: EnsoGuideViewProps) {
           </div>
         </section>
 
+        {latestOni && (
+          <section aria-labelledby="enso-right-now-heading" className="space-y-[14px]">
+            <h2
+              id="enso-right-now-heading"
+              className="font-heading text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-[#1D2433]"
+            >
+              The 2026–27 El Niño right now
+            </h2>
+            <div className="bg-[#F7FAFF] rounded-[24px] p-[28px] sm:p-[32px] space-y-[22px]">
+              <div className="space-y-[8px]">
+                <h3 className="font-heading text-[18px] font-bold leading-[1.3] text-[#1D2433]">
+                  {currentPhaseCopy.headline}
+                </h3>
+                <p className="text-[15px] leading-[1.65] text-[#4A5568]">
+                  {currentPhaseCopy.summary}
+                </p>
+              </div>
+
+              <div className="relative pt-[8px] pb-[4px]">
+                <div
+                  aria-hidden="true"
+                  className="h-[14px] w-full rounded-full bg-gradient-to-r from-[#1A73E8] via-[#34A853] via-50% to-[#EA4335]"
+                />
+                <div
+                  aria-hidden="true"
+                  style={{ left: `${gaugePercent}%` }}
+                  className="absolute top-[3px] -translate-x-1/2 w-[24px] h-[24px] rounded-full bg-[#FFFFFF] ring-4 ring-[#1D2433] shadow-sm"
+                />
+                <div className="mt-[12px] flex items-center justify-between text-[13px] font-medium text-[#4A5568]">
+                  <span>Cooler (La Niña)</span>
+                  <span>Near normal</span>
+                  <span>Warmer (El Niño)</span>
+                </div>
+              </div>
+
+              <p className="text-[15px] leading-[1.65] text-[#4A5568]">
+                Even after Pacific ocean heat peaks, impacts linger for months across rivers, dry soil, crops, reservoirs, and local power supplies. That is why this directory covers both immediate emergency help and longer-term local recovery.
+              </p>
+            </div>
+          </section>
+        )}
+
         <section aria-labelledby="stronger-extremes-heading" className="space-y-[10px]">
           <h2
             id="stronger-extremes-heading"
@@ -175,7 +175,7 @@ export function EnsoGuideView({ country }: EnsoGuideViewProps) {
               Oceans have absorbed most of the extra heat trapped by greenhouse gases, raising the starting temperature for every El Niño and La Niña. Warmer seas feed more energy into cyclones and storms, while warmer air holds more moisture and turns rain bands into heavier downpours that overwhelm local drains.
             </p>
             <p>
-              In drying regions, hotter air pulls moisture out of soil and bushland much faster, drying out landscapes earlier in the year and pushing heatwaves and fire danger higher.
+              In drying regions, hotter air pulls moisture out of soil and bushland much faster, drying out landscapes earlier in the year and pushing heatwaves and fire danger higher, making clear local warnings and easy-to-find support more important than ever.
             </p>
           </div>
         </section>
@@ -188,7 +188,7 @@ export function EnsoGuideView({ country }: EnsoGuideViewProps) {
             How severe weather folds into everyday life
           </h2>
           <p className="text-[15px] leading-[1.65] text-[#4A5568]">
-            Floods, heat, and drought never stay separate from daily life. They fold straight into rent stress, lost work, higher food prices, power outages, and crowded temporary housing. During high-stress periods, domestic and family violence, homelessness, food pressure, and health strain often rise while families and neighbours lean on each other to get through. That is why shelters, women&apos;s and domestic violence support, homelessness lines, and food relief sit right alongside weather warnings here.
+            Floods, heat, and drought never stay separate from daily life. They fold straight into rent stress, lost work, higher food prices, power outages, and crowded temporary housing. During high-stress periods, domestic and family violence, homelessness, food pressure, and health strain often rise while families and neighbours lean on each other to get through. That is why this directory puts shelters, women&apos;s and domestic violence support, homelessness lines, and food relief right alongside weather warnings.
           </p>
         </section>
       </div>
