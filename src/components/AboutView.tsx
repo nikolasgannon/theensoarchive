@@ -24,12 +24,12 @@ export function AboutView({
       </section>
 
       <div className="max-w-[1080px] mx-auto px-[16px] sm:px-[24px] pt-[12px] pb-[56px] space-y-[40px]">
-        <div className="space-y-[32px]">
-          <section className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-[10px] md:gap-[32px] items-start">
-            <h2 className="font-heading text-[18px] font-bold leading-[1.35] text-[#1D2433]">
+        <div className="space-y-[28px]">
+          <section className="space-y-[8px]">
+            <h2 className="font-heading text-[20px] font-bold leading-[1.3] text-[#1D2433]">
               Everyday life and severe weather
             </h2>
-            <div className="space-y-[12px] text-[15px] leading-[1.65] text-[#4A5568]">
+            <div className="space-y-[10px] text-[15px] leading-[1.65] text-[#4A5568]">
               <p>
                 Extreme weather never stays separate from everyday life. Floods, heat, drought, lost work, and cramped temporary housing put heavy stress on households, and everyday struggles fold straight back into how people survive a crisis.
               </p>
@@ -39,8 +39,8 @@ export function AboutView({
             </div>
           </section>
 
-          <section className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-[10px] md:gap-[32px] items-start">
-            <h2 className="font-heading text-[18px] font-bold leading-[1.35] text-[#1D2433]">
+          <section className="space-y-[8px]">
+            <h2 className="font-heading text-[20px] font-bold leading-[1.3] text-[#1D2433]">
               Local help first
             </h2>
             <p className="text-[15px] leading-[1.65] text-[#4A5568]">
@@ -48,8 +48,8 @@ export function AboutView({
             </p>
           </section>
 
-          <section className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-[10px] md:gap-[32px] items-start">
-            <h2 className="font-heading text-[18px] font-bold leading-[1.35] text-[#1D2433]">
+          <section className="space-y-[8px]">
+            <h2 className="font-heading text-[20px] font-bold leading-[1.3] text-[#1D2433]">
               Where the information comes from
             </h2>
             <p className="text-[15px] leading-[1.65] text-[#4A5568]">
@@ -57,8 +57,8 @@ export function AboutView({
             </p>
           </section>
 
-          <section className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-[10px] md:gap-[32px] items-start">
-            <h2 className="font-heading text-[18px] font-bold leading-[1.35] text-[#1D2433]">
+          <section className="space-y-[8px]">
+            <h2 className="font-heading text-[20px] font-bold leading-[1.3] text-[#1D2433]">
               Private by default
             </h2>
             <p className="text-[15px] leading-[1.65] text-[#4A5568]">
