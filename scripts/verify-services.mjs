@@ -11,6 +11,7 @@ const validSubOptions = new Set(
 );
 
 const seenIds = new Set();
+const seenUrls = new Map();
 const errors = [];
 
 const categoryCounts = new Map();
@@ -32,6 +33,13 @@ for (const service of RELIEF_SERVICES) {
 
   if (typeof service.url !== 'string' || !/^https:\/\/.+/.test(service.url)) {
     errors.push(`Invalid https:// URL on ${service.id}: ${service.url}`);
+  } else {
+    const normUrl = service.url.replace(/\/+$/, '').toLowerCase();
+    if (seenUrls.has(normUrl)) {
+      errors.push(`Duplicate URL on ${service.id} (used by ${seenUrls.get(normUrl)}): ${service.url}`);
+    } else {
+      seenUrls.set(normUrl, service.id);
+    }
   }
 
   if (!Array.isArray(service.countries) || service.countries.length === 0) {

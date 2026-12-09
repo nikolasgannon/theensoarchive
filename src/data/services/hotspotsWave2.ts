@@ -1123,35 +1123,6 @@ export const HOTSPOT_RELIEF_SERVICES_WAVE2: ReliefService[] = [
     actionHorizon: 'both',
   },
   {
-    id: 'vn-red-cross',
-    name: 'Viet Nam Red Cross Society',
-    url: 'https://redcross.org.vn/',
-    organisation: 'Viet Nam Red Cross Society',
-    jurisdiction: 'national',
-    jurisdictionLabel: 'National Humanitarian Agency',
-    countries: ['Viet Nam'],
-    cities: ['hanoi', 'ho chi minh city', 'da nang', 'can tho'],
-    categories: ['food-water', 'housing-evacuation', 'health-wellbeing', 'everyday-needs'],
-    subOptions: ['drinking-water', 'emergency-food', 'evacuation-centre', 'first-aid-clinics', 'hygiene-packs'],
-    locationText: 'Hanoi, Ho Chi Minh City, Mekong Delta, and all provinces of Viet Nam',
-    hours: 'Monday to Friday 8:00am to 5:00pm, 24/7 disaster field response',
-    servicesProvidedInline:
-      'Fresh drinking water during Mekong saltwater intrusion and drought, flood food packs, storm shelter kits, and medical aid.',
-    summary:
-      'National Red Cross society helping households across Viet Nam through typhoons, central-coast floods, and Mekong Delta drought and salinity.',
-    eligibility: [
-      'Open to all flood- and drought-affected households in Viet Nam.',
-      'Free humanitarian assistance with no referral required.',
-    ],
-    accessFeatures: [
-      { type: 'free', label: 'Free' },
-      { type: 'no-referral', label: 'No referral required' },
-      { type: 'multilingual', label: 'Vietnamese local support' },
-    ],
-    coords: { lat: 21.0227, lng: 105.8442 },
-    actionHorizon: 'both',
-  },
-  {
     id: 'bd-brcs',
     name: 'Bangladesh Red Crescent Society (BDRCS)',
     url: 'https://bdrcs.org/',

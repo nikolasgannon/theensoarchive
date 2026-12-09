@@ -11,6 +11,10 @@ import { LOCAL_ASIA_SERVICES } from './localAsia';
 import { LOCAL_PACIFIC_AFRICA_SERVICES } from './localPacificAfrica';
 import { LOCAL_MENA_EUROPE_SERVICES } from './localMenaEurope';
 import { LOCAL_GLOBAL_EXPANSION_SERVICES } from './localGlobalExpansion';
+import { LOCAL_LATAM_FRONTLINE_SERVICES } from './localLatamFrontline';
+import { LOCAL_ASIA_PACIFIC_FRONTLINE_SERVICES } from './localAsiaPacificFrontline';
+import { LOCAL_AFRICA_FRONTLINE_SERVICES } from './localAfricaFrontline';
+import { LOCAL_NA_EUROPE_FRONTLINE_SERVICES } from './localNorthAmericaEuropeFrontline';
 
 export { BASE_RELIEF_SERVICES };
 
@@ -27,4 +31,8 @@ export const RELIEF_SERVICES: ReliefService[] = [
   ...LOCAL_PACIFIC_AFRICA_SERVICES,
   ...LOCAL_MENA_EUROPE_SERVICES,
   ...LOCAL_GLOBAL_EXPANSION_SERVICES,
+  ...LOCAL_LATAM_FRONTLINE_SERVICES,
+  ...LOCAL_ASIA_PACIFIC_FRONTLINE_SERVICES,
+  ...LOCAL_AFRICA_FRONTLINE_SERVICES,
+  ...LOCAL_NA_EUROPE_FRONTLINE_SERVICES,
 ];

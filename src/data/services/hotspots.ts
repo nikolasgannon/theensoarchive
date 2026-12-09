@@ -324,33 +324,6 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
   // PERU - Coastal El Niño rains, mudslides (huaicos) & Andean drought
   // =========================================================================
   {
-    id: 'pe-indeci',
-    name: 'INDECI, Civil Defence & Disaster Shelters',
-    url: 'https://www.gob.pe/indeci',
-    organisation: 'Instituto Nacional de Defensa Civil',
-    jurisdiction: 'national',
-    jurisdictionLabel: 'National Disaster Agency',
-    countries: ['Peru'],
-    categories: ['housing-evacuation', 'food-water', 'everyday-needs'],
-    subOptions: ['evacuation-centre', 'temporary-accommodation', 'emergency-food', 'drinking-water', 'clothing-bedding'],
-    locationText: 'Nationwide across Peru (COEN national operations and regional centres)',
-    hours: '24 hours, 7 days',
-    servicesProvidedInline:
-      'Flood and huaico (mudslide) evacuation routes, emergency shelter modules, food and water rations, and civil defence alerts.',
-    summary:
-      'Peru national civil defence institute coordinating immediate evacuation, shelter kits, and regional disaster relief during El Niño storms and drought.',
-    eligibility: [
-      'All residents and communities in Peru affected by floods, landslides, drought, or earthquakes.',
-    ],
-    accessFeatures: [
-      { type: 'free', label: 'Free' },
-      { type: 'no-referral', label: 'No referral required' },
-      { type: 'phone-online', label: '24/7 hotline and online portal' },
-    ],
-    phone: '115',
-    actionHorizon: 'immediate',
-  },
-  {
     id: 'pe-linea-100',
     name: 'Línea 100, 24/7 Family Violence & Safety Helpline',
     url: 'https://www.gob.pe/mimp',
@@ -1364,48 +1337,6 @@ export const HOTSPOT_RELIEF_SERVICES: ReliefService[] = [
   // =========================================================================
   // EAST & SOUTHERN AFRICA - Horn floods + Southern Africa El Niño drought
   // =========================================================================
-  {
-    id: 'ke-redcross-1199',
-    name: 'Kenya Red Cross (1199), Emergency Flood & Drought Relief',
-    url: 'https://www.redcross.or.ke/',
-    organisation: 'Kenya Red Cross Society',
-    jurisdiction: 'national',
-    jurisdictionLabel: 'National Humanitarian Society',
-    countries: ['Kenya'],
-    categories: [
-      'food-water',
-      'housing-evacuation',
-      'health-wellbeing',
-      'everyday-needs',
-      'support-counselling',
-      'money-help',
-    ],
-    subOptions: [
-      'emergency-food',
-      'drinking-water',
-      'evacuation-centre',
-      'first-aid-clinics',
-      'clothing-bedding',
-      'disaster-trauma',
-      'emergency-bills',
-    ],
-    locationText: 'County branches nationwide across Kenya (Nairobi, Mombasa, Kisumu, Garissa, Turkana)',
-    hours: '24/7 toll-free hotline 1199',
-    servicesProvidedInline:
-      'Emergency flood evacuation, clean water trucking, food and cash help, mobile clinics, and emotional support.',
-    summary:
-      'Kenya primary humanitarian responder running county-level relief for both intense El Niño short-rain floods and arid-county droughts.',
-    eligibility: [
-      'Any household or community in Kenya affected by floods, landslides, or drought.',
-    ],
-    accessFeatures: [
-      { type: 'free', label: 'Free' },
-      { type: 'no-referral', label: 'No referral required' },
-      { type: 'phone-online', label: '24/7 toll-free 1199' },
-    ],
-    phone: '1199',
-    actionHorizon: 'both',
-  },
   {
     id: 'ke-reliefweb-gbv',
     name: 'Kenya Humanitarian Response & National GBV Helpline (1195)',

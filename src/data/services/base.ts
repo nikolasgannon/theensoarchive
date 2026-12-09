@@ -428,7 +428,7 @@ export const BASE_RELIEF_SERVICES: ReliefService[] = [
   {
     id: 'au-nsw-link2home',
     name: 'Link2home NSW Homelessness & Emergency Shelter',
-    url: 'https://dcj.nsw.gov.au/',
+    url: 'https://www.nsw.gov.au/',
     organisation: 'NSW Government (Homes NSW & DCJ)',
     jurisdiction: 'state',
     jurisdictionLabel: 'State housing helpline',

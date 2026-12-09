@@ -450,88 +450,10 @@ export const LOCAL_GLOBAL_EXPANSION_SERVICES: ReliefService[] = [
   // =========================================================================
   // GUATEMALA
   // =========================================================================
-  {
-    id: 'glob-loc-gt-cruzroja',
-    name: 'Cruz Roja Guatemalteca Western and Southern Branches',
-    url: 'https://www.cruzroja.gt/',
-    organisation: 'Cruz Roja Guatemalteca',
-    jurisdiction: 'local',
-    jurisdictionLabel: 'Local Red Cross Branch Network',
-    countries: ['Guatemala'],
-    states: ['Quetzaltenango', 'Escuintla'],
-    cities: [
-      'quetzaltenango',
-      'xela',
-      'escuintla',
-      'puerto san jose',
-      'santa lucia cotzumalguapa',
-      'tiquisate',
-    ],
-    serviceRadiusKm: 75,
-    categories: ['health-wellbeing', 'food-water', 'support-counselling'],
-    subOptions: ['first-aid-clinics', 'emergency-food', 'disaster-trauma'],
-    locationText: 'Red Cross branches in Quetzaltenango and Escuintla departments',
-    hours: 'Branch offices daytime, emergency brigades on call during volcanic and storm events',
-    servicesProvidedInline:
-      'First aid and ambulance support, family food kits after storms and eruptions, and psychological first aid for evacuated families.',
-    summary:
-      'Guatemalan Red Cross branches serving Quetzaltenango and Escuintla with first aid, emergency food, and emotional support during volcanic eruptions, storms, and floods.',
-    eligibility: [
-      'Families and individuals in the western highlands and southern coast affected by disaster.',
-      'Free humanitarian service, no referral needed.',
-    ],
-    accessFeatures: [
-      { type: 'free', label: 'Free service' },
-      { type: 'no-referral', label: 'No referral required' },
-      { type: 'confidential', label: 'Confidential support' },
-      { type: 'multilingual', label: 'Spanish, Kiche, and English support' },
-    ],
-    coords: { lat: 14.8347, lng: -91.5186 },
-    actionHorizon: 'both',
-  },
 
   // =========================================================================
   // HONDURAS
   // =========================================================================
-  {
-    id: 'glob-loc-hn-sanpedrosula',
-    name: 'Municipalidad de San Pedro Sula Emergency and Social Desk',
-    url: 'https://www.sanpedrosula.hn/',
-    organisation: 'Municipalidad de San Pedro Sula',
-    jurisdiction: 'local',
-    jurisdictionLabel: 'Local Municipal Service',
-    countries: ['Honduras'],
-    states: ['Cortes', 'Atlantida'],
-    cities: [
-      'san pedro sula',
-      'la ceiba',
-      'choloma',
-      'el progreso',
-      'puerto cortes',
-      'tela',
-    ],
-    serviceRadiusKm: 75,
-    categories: ['housing-evacuation', 'food-water', 'money-help'],
-    subOptions: ['evacuation-centre', 'emergency-food', 'emergency-bills'],
-    locationText: 'San Pedro Sula municipal palace, shelters, and Cortes department social offices',
-    hours: '24/7 storm and flood operations, weekday office hours for social support',
-    servicesProvidedInline:
-      'Hurricane and flood shelters, family food rations, drinking water, and help with urgent utility and rent bills.',
-    summary:
-      'Northern Honduras municipal desk for San Pedro Sula and La Ceiba families needing storm shelters, food rations, water, and short term bill help.',
-    eligibility: [
-      'Residents and displaced families across the Sula Valley and Atlantida coast.',
-      'Free municipal service with priority for low income households.',
-    ],
-    accessFeatures: [
-      { type: 'free', label: 'Free service' },
-      { type: 'no-referral', label: 'No referral for emergency shelter' },
-      { type: 'multilingual', label: 'Spanish and English support' },
-      { type: 'phone-online', label: 'Phone and online alerts' },
-    ],
-    coords: { lat: 15.5042, lng: -88.025 },
-    actionHorizon: 'both',
-  },
 
   // =========================================================================
   // EL SALVADOR
@@ -617,46 +539,6 @@ export const LOCAL_GLOBAL_EXPANSION_SERVICES: ReliefService[] = [
       { type: 'phone-online', label: 'Phone and online alerts' },
     ],
     coords: { lat: 10.6346, lng: -85.4407 },
-    actionHorizon: 'both',
-  },
-  {
-    id: 'glob-loc-cr-cruzroja',
-    name: 'Cruz Roja Costarricense Caribbean and Pacific Branches',
-    url: 'https://www.cruzroja.or.cr/',
-    organisation: 'Cruz Roja Costarricense',
-    jurisdiction: 'local',
-    jurisdictionLabel: 'Local Red Cross Branch Network',
-    countries: ['Costa Rica'],
-    states: ['Limon', 'Puntarenas'],
-    cities: [
-      'limon',
-      'puerto limon',
-      'puntarenas',
-      'jaco',
-      'quepos',
-      'golfito',
-      'puerto viejo',
-    ],
-    serviceRadiusKm: 75,
-    categories: ['health-wellbeing', 'support-counselling', 'everyday-needs'],
-    subOptions: ['first-aid-clinics', 'crisis-helpline', 'clothing-bedding'],
-    locationText: 'Red Cross branches in Limon and Puntarenas provinces',
-    hours: 'Branches daytime, emergency crews on call around the clock during floods',
-    servicesProvidedInline:
-      'First aid and ambulance support, flood relief with clothing and bedding, and confidential emotional support for displaced families.',
-    summary:
-      'Costa Rican Red Cross branches on the Caribbean and Pacific coasts helping Limon and Puntarenas families with first aid, flood relief, clothing, and stress support.',
-    eligibility: [
-      'Families and individuals affected by floods, storms, or displacement in both provinces.',
-      'Free humanitarian service, no referral needed.',
-    ],
-    accessFeatures: [
-      { type: 'free', label: 'Free service' },
-      { type: 'no-referral', label: 'No referral required' },
-      { type: 'confidential', label: 'Confidential support' },
-      { type: 'multilingual', label: 'Spanish and English support' },
-    ],
-    coords: { lat: 9.9907, lng: -83.035 },
     actionHorizon: 'both',
   },
 
@@ -1190,36 +1072,4 @@ export const LOCAL_GLOBAL_EXPANSION_SERVICES: ReliefService[] = [
   // =========================================================================
   // BOTSWANA
   // =========================================================================
-  {
-    id: 'glob-loc-bw-redcross',
-    name: 'Botswana Red Cross Society Gaborone and Northern Branches',
-    url: 'https://www.botswanaredcross.org.bw/',
-    organisation: 'Botswana Red Cross Society',
-    jurisdiction: 'local',
-    jurisdictionLabel: 'Local Red Cross Branch Network',
-    countries: ['Botswana'],
-    states: ['Gaborone', 'Francistown', 'North West'],
-    cities: ['gaborone', 'francistown', 'maun', 'molepolole', 'serowe', 'palapye'],
-    serviceRadiusKm: 75,
-    categories: ['health-wellbeing', 'support-counselling', 'everyday-needs'],
-    subOptions: ['first-aid-clinics', 'crisis-helpline', 'hygiene-packs'],
-    locationText: 'Red Cross branches in Gaborone, Francistown, Maun, and Serowe',
-    hours: 'Branch offices daytime, volunteers on call during drought, heat, and flood events',
-    servicesProvidedInline:
-      'First aid training and posts, confidential listening support, and hygiene and household kits during drought and flood relief.',
-    summary:
-      'Botswana Red Cross branches in Gaborone, Francistown, and Maun offering first aid, confidential emotional support, and household kits during drought and floods.',
-    eligibility: [
-      'Communities affected by drought, heat, flood, or displacement in branch areas.',
-      'Free humanitarian service, no referral needed.',
-    ],
-    accessFeatures: [
-      { type: 'free', label: 'Free service' },
-      { type: 'no-referral', label: 'No referral required' },
-      { type: 'confidential', label: 'Confidential support' },
-      { type: 'multilingual', label: 'English and Setswana support' },
-    ],
-    coords: { lat: -24.6282, lng: 25.9231 },
-    actionHorizon: 'both',
-  },
 ];

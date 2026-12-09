@@ -846,39 +846,6 @@ export const LOCAL_SUBJECT_RELIEF_SERVICES: ReliefService[] = [
     phone: '03 9448 5528',
     actionHorizon: 'both',
   },
-  {
-    id: 'za-local-sadag',
-    name: 'SADAG (South African Depression & Anxiety Group Local Support)',
-    url: 'https://www.sadag.org/',
-    organisation: 'South African Depression and Anxiety Group',
-    jurisdiction: 'local',
-    jurisdictionLabel: 'Local Community Service',
-    countries: ['South Africa'],
-    states: ['Gauteng', 'Western Cape'],
-    cities: ['johannesburg', 'sandton', 'pretoria', 'cape town', 'durban'],
-    categories: ['support-counselling', 'health-wellbeing'],
-    subOptions: ['crisis-helpline', 'disaster-trauma', 'youth-family-support'],
-    locationText: 'Johannesburg office and 24/7 toll-free helplines across South African cities',
-    hours: '24/7 toll-free suicide crisis line 0800 567 567 and mental health line 0800 456 789',
-    servicesProvidedInline:
-      'Free 24/7 mental health and trauma counselling, local peer support groups, and emergency psychiatric referrals.',
-    summary:
-      'Free 24/7 counselling helplines and local support groups helping South Africans cope with trauma, grief, and disaster stress.',
-    eligibility: [
-      'Open to everyone across South Africa.',
-      'Free and confidential.',
-    ],
-    accessFeatures: [
-      { type: 'free', label: 'Free service' },
-      { type: 'confidential', label: 'Confidential' },
-      { type: 'no-referral', label: 'No referral required' },
-      { type: 'phone-online', label: '24/7 helpline 0800 567 567' },
-      { type: 'multilingual', label: '11 South African official languages' },
-    ],
-    coords: { lat: -26.1076, lng: 28.0567 },
-    phone: '0800 567 567',
-    actionHorizon: 'both',
-  },
 
   // =========================================================================
   // FOOD, WATER & EVERYDAY DIGNITY (SHOWERS, LAUNDRY, MARKETS)
@@ -942,46 +909,6 @@ export const LOCAL_SUBJECT_RELIEF_SERVICES: ReliefService[] = [
     ],
     coords: { lat: -37.8049, lng: 144.9997 },
     phone: '03 9428 0044',
-    actionHorizon: 'both',
-  },
-  {
-    id: 'au-local-orange-sky',
-    name: 'Orange Sky Free Mobile Laundry, Showers & Shifts',
-    url: 'https://orangesky.org.au/',
-    organisation: 'Orange Sky Australia',
-    jurisdiction: 'local',
-    jurisdictionLabel: 'Local Community Service',
-    countries: ['Australia'],
-    states: ['Queensland', 'New South Wales', 'Victoria', 'Western Australia', 'South Australia'],
-    cities: [
-      'sydney',
-      'marrickville',
-      'melbourne',
-      'brisbane',
-      'west end',
-      'perth',
-      'adelaide',
-      'townsville',
-      'lismore',
-    ],
-    categories: ['everyday-needs', 'support-counselling'],
-    subOptions: ['showers-laundry', 'hygiene-packs', 'community-hubs'],
-    locationText: 'Regular neighbourhood van shifts across Australian cities and flood recovery towns',
-    hours: 'Weekly local van shifts listed by suburb on orangesky.org.au',
-    servicesProvidedInline:
-      'Free clothes washing and drying, warm showers, and non-judgemental chat in parks, shelters, and flood-affected towns.',
-    summary:
-      'Free mobile laundry and shower vans visiting local parks and shelters across Australia, including disaster recovery deployments.',
-    eligibility: [
-      'Anyone experiencing homelessness, power/water outages, or flood damage.',
-      'Free with no referral or ID needed.',
-    ],
-    accessFeatures: [
-      { type: 'free', label: 'Free laundry & showers' },
-      { type: 'no-referral', label: 'No referral required' },
-    ],
-    coords: { lat: -27.4488, lng: 153.0339 },
-    phone: '07 3067 5800',
     actionHorizon: 'both',
   },
   {
