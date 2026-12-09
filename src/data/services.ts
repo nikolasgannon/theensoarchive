@@ -4,6 +4,7 @@ import { HOTSPOT_RELIEF_SERVICES_WAVE2 } from './hotspotServicesWave2';
 import { HOTSPOT_RELIEF_SERVICES_WAVE3 } from './hotspotServicesWave3';
 import { HOTSPOT_RELIEF_SERVICES_WAVE4 } from './hotspotServicesWave4';
 import { LOCAL_CITY_RELIEF_SERVICES } from './localCityServices';
+import { LOCAL_SUBJECT_RELIEF_SERVICES } from './localSubjectServices';
 
 /**
  * Verified relief listings from government emergency agencies, state or provincial
@@ -1660,4 +1661,5 @@ export const RELIEF_SERVICES: ReliefService[] = [
   ...HOTSPOT_RELIEF_SERVICES_WAVE3,
   ...HOTSPOT_RELIEF_SERVICES_WAVE4,
   ...LOCAL_CITY_RELIEF_SERVICES,
+  ...LOCAL_SUBJECT_RELIEF_SERVICES,
 ];
