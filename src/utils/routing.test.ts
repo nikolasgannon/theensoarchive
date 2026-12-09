@@ -9,7 +9,9 @@ import {
   buildContextStripParts,
   filterAndSortServices,
   getServiceActionHorizon,
+  normalisePlace,
 } from './routing';
+import type { ReliefService } from '../types';
 
 test('country list contains all 249 ISO countries plus Global (250 total)', () => {
   assert.equal(ISO_COUNTRIES.length, 249);
@@ -137,4 +139,106 @@ test('regional ENSO profiles capture Ecuador coastal-highland duality and dry-gr
 
   const australia = getRegionalRisk('Australia');
   assert.ok(australia.elNino.toLowerCase().includes('flash flood'));
+});
+
+function makeLocalService(overrides: Partial<ReliefService> & { id: string; name: string }): ReliefService {
+  return {
+    url: 'https://example.org',
+    organisation: 'Test Org',
+    jurisdiction: 'local',
+    jurisdictionLabel: 'Local',
+    countries: ['Peru'],
+    categories: ['food-water'],
+    locationText: 'Test',
+    hours: '24/7',
+    servicesProvidedInline: 'Food & water',
+    summary: 'Test summary',
+    eligibility: ['Everyone'],
+    accessFeatures: [],
+    ...overrides,
+  };
+}
+
+test('normalisePlace strips diacritics, lowercases, and trims whitespace', () => {
+  assert.equal(normalisePlace('  São Paulo  '), 'sao paulo');
+  assert.equal(normalisePlace('San José de Piura'), 'san jose de piura');
+  assert.equal(normalisePlace('Nukuʻalofa'), 'nukuʻalofa');
+  assert.equal(normalisePlace('  Cebu City '), 'cebu city');
+});
+
+test('filterAndSortServices matches accented cities, districts, and region states insensitively', () => {
+  const servicios: ReliefService[] = [
+    makeLocalService({
+      id: 'pe-piura-city',
+      name: 'Municipalidad de Piura',
+      cities: ['Piura'],
+      districts: ['Castilla', 'Veintiséis de Octubre'],
+    }),
+    makeLocalService({
+      id: 'pe-tumbes-region',
+      name: 'COER Tumbes',
+      states: ['Tumbes'],
+      cities: ['Tumbes'],
+    }),
+  ];
+
+  const byAccentedDistrict = filterAndSortServices({
+    services: servicios,
+    settings: { country: 'Peru', city: 'Veintiseis de Octubre', language: 'Spanish' },
+    categoryId: 'food-water',
+  });
+  assert.equal(byAccentedDistrict[0].id, 'pe-piura-city');
+  assert.equal(byAccentedDistrict.some((s) => s.id === 'pe-tumbes-region'), false);
+
+  const byRegion = filterAndSortServices({
+    services: servicios,
+    settings: {
+      country: 'Peru',
+      city: 'Zorritos',
+      region: 'Túmbés',
+      language: 'Spanish',
+    },
+    categoryId: 'food-water',
+  });
+  assert.equal(byRegion[0].id, 'pe-tumbes-region');
+});
+
+test('filterAndSortServices matches villages within 75 km radius and sorts closer local services first', () => {
+  const userCoords = { lat: -5.1945, lng: -80.6328 }; // Piura
+  const services: ReliefService[] = [
+    makeLocalService({
+      id: 'far-local',
+      name: 'Aardvark Distant Centre',
+      cities: ['Sullana'],
+      coords: { lat: -4.9039, lng: -80.6853 }, // ~33 km from Piura
+      subOptions: ['emergency-food'],
+    }),
+    makeLocalService({
+      id: 'near-local',
+      name: 'Zebra Nearby Centre',
+      cities: ['Catacaos'],
+      coords: { lat: -5.2667, lng: -80.6833 }, // ~9.8 km from Piura
+    }),
+    makeLocalService({
+      id: 'out-of-radius',
+      name: 'Chiclayo Centre',
+      cities: ['Chiclayo'],
+      coords: { lat: -6.7714, lng: -79.8409 }, // ~196 km from Piura
+    }),
+  ];
+
+  const results = filterAndSortServices({
+    services,
+    settings: {
+      country: 'Peru',
+      city: 'Village Near Piura',
+      coords: userCoords,
+      language: 'Spanish',
+    },
+    categoryId: 'food-water',
+    subOptionId: 'emergency-food',
+  });
+
+  const localIds = results.filter((r) => r.jurisdiction === 'local').map((r) => r.id);
+  assert.deepEqual(localIds, ['near-local', 'far-local']);
 });

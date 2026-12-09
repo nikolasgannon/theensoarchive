@@ -47,6 +47,28 @@ export default function EnsoWorkspace() {
 
   useEffect(() => {
     const existing = loadUserSettings();
+    if (existing && typeof window !== 'undefined') {
+      try {
+        const raw = window.localStorage.getItem('enso_archive_settings_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<UserSettings>;
+          if (typeof parsed.region === 'string' && parsed.region.trim()) {
+            existing.region = parsed.region.trim();
+          }
+          if (
+            parsed.coords &&
+            typeof parsed.coords.lat === 'number' &&
+            Number.isFinite(parsed.coords.lat) &&
+            typeof parsed.coords.lng === 'number' &&
+            Number.isFinite(parsed.coords.lng)
+          ) {
+            existing.coords = { lat: parsed.coords.lat, lng: parsed.coords.lng };
+          }
+        }
+      } catch {
+        // Ignore storage read errors cleanly
+      }
+    }
     let resolved: UserSettings | null = existing;
     if (!resolved && typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);

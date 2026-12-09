@@ -1,12 +1,22 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CITIES_BY_COUNTRY, filterCountryOptions } from '../data/countries';
 import { LANGUAGES } from '../data/languages';
-import type { UserSettings } from '../types';
+import type { GeoCoords, UserSettings } from '../types';
 import {
   detectBrowserLanguage,
   detectBrowserLocation,
   type DetectedLocation,
 } from '../utils/locale';
+import { normalisePlace } from '../utils/routing';
+
+interface OpenMeteoGeoResult {
+  id: number;
+  name: string;
+  admin1?: string;
+  country?: string;
+  latitude: number;
+  longitude: number;
+}
 
 interface SetupModalProps {
   isOpen: boolean;
@@ -29,6 +39,12 @@ export function SetupModal({
   const [countrySearch, setCountrySearch] = useState('');
   const [selectedCountry, setSelectedCountry] = useState(initialSettings?.country ?? '');
   const [cityInput, setCityInput] = useState(initialSettings?.city ?? '');
+  const [selectedRegion, setSelectedRegion] = useState<string | undefined>(initialSettings?.region);
+  const [selectedCoords, setSelectedCoords] = useState<GeoCoords | undefined>(
+    initialSettings?.coords,
+  );
+  const [geoResults, setGeoResults] = useState<OpenMeteoGeoResult[]>([]);
+  const [isSearchingGeo, setIsSearchingGeo] = useState(false);
   const [languageSearch, setLanguageSearch] = useState('');
   const [selectedLanguage, setSelectedLanguage] = useState(initialSettings?.language ?? 'English');
   const [detectedLocation, setDetectedLocation] = useState<DetectedLocation | null>(null);
@@ -44,10 +60,59 @@ export function SetupModal({
       setCountrySearch('');
       setSelectedCountry(initialSettings?.country ?? '');
       setCityInput(initialSettings?.city ?? '');
+      setSelectedRegion(initialSettings?.region);
+      setSelectedCoords(initialSettings?.coords);
+      setGeoResults([]);
+      setIsSearchingGeo(false);
       setLanguageSearch('');
       setSelectedLanguage(initialSettings?.language ?? autoLang);
     }
   }, [isOpen, initialSettings]);
+
+  useEffect(() => {
+    const query = cityInput.trim();
+    if (!isOpen || step !== 2 || !selectedCountry || selectedCountry === 'Global' || query.length < 2) {
+      setGeoResults([]);
+      setIsSearchingGeo(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setIsSearchingGeo(true);
+      try {
+        const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=6&language=en&format=json`;
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) {
+          throw new Error('Geocoding lookup failed');
+        }
+        const data = (await res.json()) as { results?: OpenMeteoGeoResult[] };
+        const normCountry = normalisePlace(selectedCountry);
+        const baseCountry = normCountry.split(',')[0].trim();
+        const filtered = (data.results ?? []).filter((item) => {
+          if (!item.country) return false;
+          const normItem = normalisePlace(item.country);
+          return normItem === normCountry || normItem === baseCountry;
+        });
+        if (!controller.signal.aborted) {
+          setGeoResults(filtered);
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setGeoResults([]);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsSearchingGeo(false);
+        }
+      }
+    }, 300);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [isOpen, step, selectedCountry, cityInput]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -83,10 +148,16 @@ export function SetupModal({
     setSelectedCountry(country);
     if (country === 'Global') {
       setCityInput('');
+      setSelectedRegion(undefined);
+      setSelectedCoords(undefined);
+      setGeoResults([]);
       setStep(3);
     } else {
       if (initialSettings?.country !== country) {
         setCityInput('');
+        setSelectedRegion(undefined);
+        setSelectedCoords(undefined);
+        setGeoResults([]);
       }
       setStep(2);
     }
@@ -108,6 +179,8 @@ export function SetupModal({
       city: selectedCountry === 'Global' ? '' : cityInput.trim(),
       language: selectedLanguage || 'English',
       aiPromptsEnabled,
+      ...(selectedCountry !== 'Global' && selectedRegion ? { region: selectedRegion } : {}),
+      ...(selectedCountry !== 'Global' && selectedCoords ? { coords: selectedCoords } : {}),
     });
   }
 
@@ -115,6 +188,8 @@ export function SetupModal({
     if (!detectedLocation) return;
     setSelectedCountry(detectedLocation.country);
     setCityInput(detectedLocation.city);
+    setSelectedRegion(undefined);
+    setSelectedCoords(undefined);
     setSelectedLanguage(detectedLanguage);
     setStep(4);
   }
@@ -238,7 +313,7 @@ export function SetupModal({
           </div>
         )}
 
-        {/* Step 2: City or town */}
+        {/* Step 2: Town, village, suburb, or city */}
         {step === 2 && (
           <form onSubmit={handleCitySubmit} className="mt-[22px] space-y-[14px]" data-testid="setup-step-2">
             <div className="flex items-center justify-between gap-[12px]">
@@ -246,7 +321,7 @@ export function SetupModal({
                 htmlFor="setup-city-input"
                 className="font-heading text-[17px] font-bold leading-[1.3] text-[#1D2433]"
               >
-                City or town (optional)
+                Town, village, suburb, or city (optional)
               </label>
               <button
                 type="button"
@@ -259,7 +334,7 @@ export function SetupModal({
             </div>
 
             <p className="text-[14px] leading-[1.5] text-[#4A5568]">
-              Enter your city or town in {selectedCountry} to see nearby council and state services first.
+              Enter your town, village, suburb, or city in {selectedCountry} to see nearby council and state services first.
             </p>
 
             <div className="relative flex items-center">
@@ -268,15 +343,24 @@ export function SetupModal({
                 type="text"
                 autoComplete="off"
                 value={cityInput}
-                onChange={(e) => setCityInput(e.target.value)}
-                placeholder="Enter your city or town"
+                onChange={(e) => {
+                  setCityInput(e.target.value);
+                  setSelectedRegion(undefined);
+                  setSelectedCoords(undefined);
+                }}
+                placeholder="Town, village, suburb, or city (e.g. Marrickville, Piura, Cebu, Labasa, Beira)"
                 className="w-full h-[46px] ps-[16px] pe-[40px] bg-[#F4F7FC] focus:bg-[#FFFFFF] ring-1 ring-transparent focus:ring-2 focus:ring-[#1565D8] rounded-full text-[15px] text-[#1D2433] placeholder:text-[#5C667A] text-start focus:outline-none transition-colors"
               />
               {cityInput && (
                 <button
                   type="button"
-                  aria-label="Clear city or town"
-                  onClick={() => setCityInput('')}
+                  aria-label="Clear place"
+                  onClick={() => {
+                    setCityInput('');
+                    setSelectedRegion(undefined);
+                    setSelectedCoords(undefined);
+                    setGeoResults([]);
+                  }}
                   className="absolute end-[6px] w-[32px] h-[32px] rounded-full flex items-center justify-center text-[16px] leading-none text-[#4A5568] hover:bg-[#E8F0FE] hover:text-[#1D2433] cursor-pointer"
                 >
                   ×
@@ -284,27 +368,58 @@ export function SetupModal({
               )}
             </div>
 
-            {filteredCities.length > 0 && (
+            {isSearchingGeo && (
+              <p className="text-[13px] text-[#4A5568]">Searching places...</p>
+            )}
+
+            {geoResults.length > 0 ? (
               <div
                 role="list"
-                aria-label="Suggested cities or towns"
+                aria-label="Matching places"
                 className="max-h-[180px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px]"
               >
-                {filteredCities.map((city) => (
+                {geoResults.map((place) => (
                   <button
-                    key={`${city.name}-${city.state}`}
+                    key={place.id}
                     type="button"
                     onClick={() => {
-                      setCityInput(city.name);
+                      setCityInput(place.name);
+                      setSelectedRegion(place.admin1);
+                      setSelectedCoords({ lat: place.latitude, lng: place.longitude });
                       setStep(3);
                     }}
                     className="scroll-row w-full text-start px-[16px] py-[11px] rounded-[14px] flex items-center justify-between gap-[12px] text-[14px] leading-[1.4] bg-transparent hover:bg-[#FFFFFF] cursor-pointer transition-colors"
                   >
-                    <span className="font-medium text-[#1D2433]">{city.name}</span>
-                    <span className="text-[#4A5568]">{city.state}</span>
+                    <span className="font-medium text-[#1D2433]">{place.name}</span>
+                    <span className="text-[#4A5568]">{place.admin1 ?? place.country ?? ''}</span>
                   </button>
                 ))}
               </div>
+            ) : (
+              filteredCities.length > 0 && (
+                <div
+                  role="list"
+                  aria-label="Suggested cities or towns"
+                  className="max-h-[180px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px]"
+                >
+                  {filteredCities.map((city) => (
+                    <button
+                      key={`${city.name}-${city.state}`}
+                      type="button"
+                      onClick={() => {
+                        setCityInput(city.name);
+                        setSelectedRegion(city.state);
+                        setSelectedCoords(city.coords);
+                        setStep(3);
+                      }}
+                      className="scroll-row w-full text-start px-[16px] py-[11px] rounded-[14px] flex items-center justify-between gap-[12px] text-[14px] leading-[1.4] bg-transparent hover:bg-[#FFFFFF] cursor-pointer transition-colors"
+                    >
+                      <span className="font-medium text-[#1D2433]">{city.name}</span>
+                      <span className="text-[#4A5568]">{city.state}</span>
+                    </button>
+                  ))}
+                </div>
+              )
             )}
 
             <div className="flex items-center justify-between gap-[16px] pt-[6px]">
@@ -318,6 +433,8 @@ export function SetupModal({
                 type="button"
                 onClick={() => {
                   setCityInput('');
+                  setSelectedRegion(undefined);
+                  setSelectedCoords(undefined);
                   setStep(3);
                 }}
                 className="h-[44px] px-[18px] rounded-full bg-[#F4F7FC] hover:bg-[#E8F0FE] text-[14px] font-semibold text-[#174EA6] cursor-pointer transition-colors"

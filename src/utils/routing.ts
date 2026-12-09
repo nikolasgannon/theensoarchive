@@ -7,6 +7,18 @@ import type {
   ReliefService,
   UserSettings,
 } from '../types';
+import { calculateDistanceKm } from './travel';
+
+/**
+ * Normalises a place name for accent-insensitive, case-insensitive matching.
+ */
+export function normalisePlace(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
 
 const RECOVERY_ONLY_CATEGORIES: CategoryId[] = ['advice-advocacy', 'work-learning'];
 
@@ -57,9 +69,10 @@ export function filterAndSortServices({
   actionHorizonFilter = 'all',
 }: FilterServicesParams): ReliefService[] {
   const country = settings.country || 'Global';
-  const normalizedCity = settings.city.trim().toLowerCase();
+  const normalizedCity = normalisePlace(settings.city);
+  const normalizedRegion = settings.region ? normalisePlace(settings.region) : '';
   const matchedCityMeta = findCitySuggestion(country, settings.city);
-  const matchedState = matchedCityMeta?.state?.toLowerCase();
+  const matchedState = matchedCityMeta?.state ? normalisePlace(matchedCityMeta.state) : undefined;
   const trimmedQuery = searchQuery.trim().toLowerCase();
   const queryTerms = trimmedQuery ? trimmedQuery.split(/\s+/).filter(Boolean) : [];
   const pool =
@@ -80,21 +93,37 @@ export function filterAndSortServices({
     // 2. Local & State scoping when country is specific
     if (country !== 'Global') {
       if (service.jurisdiction === 'local') {
-        // Only show local municipal services if user entered a matching city
-        if (!normalizedCity) {
-          return false;
-        }
-        const cityList = service.cities ?? [];
-        const cityHit = cityList.some(
-          (c) => c === normalizedCity || normalizedCity.includes(c) || c.includes(normalizedCity),
-        );
-        if (!cityHit) {
+        const placeEntries = [...(service.cities ?? []), ...(service.districts ?? [])]
+          .map(normalisePlace)
+          .filter(Boolean);
+        const cityHit =
+          normalizedCity.length > 0 &&
+          placeEntries.some(
+            (entry) =>
+              entry === normalizedCity ||
+              normalizedCity.includes(entry) ||
+              entry.includes(normalizedCity),
+          );
+        const radiusHit =
+          Boolean(settings.coords && service.coords) &&
+          calculateDistanceKm(settings.coords!, service.coords!) <=
+            (service.serviceRadiusKm ?? 75);
+        const stateEntries = (service.states ?? []).map(normalisePlace).filter(Boolean);
+        const regionHit =
+          normalizedRegion.length > 0 &&
+          stateEntries.some(
+            (entry) =>
+              entry === normalizedRegion ||
+              normalizedRegion.includes(entry) ||
+              entry.includes(normalizedRegion),
+          );
+        if (!cityHit && !radiusHit && !regionHit) {
           return false;
         }
       } else if (service.jurisdiction === 'state' && normalizedCity && matchedState) {
         // If user entered a known city with a state, prefer matching state services
-        const states = (service.states ?? []).map((s) => s.toLowerCase());
-        const cities = service.cities ?? [];
+        const states = (service.states ?? []).map(normalisePlace);
+        const cities = (service.cities ?? []).map(normalisePlace);
         const stateHit = states.includes(matchedState);
         const cityHit = cities.some((c) => c === normalizedCity);
         if (states.length > 0 && !stateHit && !cityHit) {
@@ -142,11 +171,24 @@ export function filterAndSortServices({
   });
 
   // Sort strictly by Jurisdiction Hierarchy first (Local -> State -> National -> International),
+  // then by proximity for local services when user coords are available,
   // then by whether the service directly matches the selected sub-option, then alphabetically.
   return [...matched].sort((a, b) => {
     const rankDiff = JURISDICTION_RANK[a.jurisdiction] - JURISDICTION_RANK[b.jurisdiction];
     if (rankDiff !== 0) {
       return rankDiff;
+    }
+
+    if (a.jurisdiction === 'local' && b.jurisdiction === 'local' && settings.coords) {
+      const distA = a.coords
+        ? calculateDistanceKm(settings.coords, a.coords)
+        : Number.POSITIVE_INFINITY;
+      const distB = b.coords
+        ? calculateDistanceKm(settings.coords, b.coords)
+        : Number.POSITIVE_INFINITY;
+      if (distA !== distB) {
+        return distA - distB;
+      }
     }
 
     if (subOptionId) {
