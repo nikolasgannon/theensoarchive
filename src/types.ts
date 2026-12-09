@@ -3,6 +3,8 @@ export interface UserSettings {
   city: string;
   language: string;
   aiPromptsEnabled?: boolean;
+  region?: string;
+  coords?: GeoCoords;
 }
 
 export type CategoryId =
@@ -67,6 +69,8 @@ export interface ReliefService {
   countries: string[]; // ['Australia'] or ['*'] for international
   states?: string[];
   cities?: string[]; // lowercase city matches
+  districts?: string[];
+  serviceRadiusKm?: number;
   categories: CategoryId[];
   subOptions?: string[]; // subOption IDs
   locationText: string;

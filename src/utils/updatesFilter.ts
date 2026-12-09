@@ -1,6 +1,6 @@
 import { findBaselineArea, getBaselineAreasBySubregion } from '../data/baseline';
 import { ISO_COUNTRIES } from '../data/countries';
-import { HOTSPOT_RELIEF_SERVICES } from '../data/hotspotServices';
+import { HOTSPOT_RELIEF_SERVICES } from '../data/services/hotspots';
 import { RELIEF_SERVICES } from '../data/services';
 import type { UpdateItem } from '../types';
 

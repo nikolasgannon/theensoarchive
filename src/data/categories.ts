@@ -1,5 +1,11 @@
 import type { ReliefCategory } from '../types';
 
+/**
+ * Ordered by urgency so immediate survival and personal safety appear first:
+ * Row 1: Food & Clean Water, Housing & Shelter, Domestic & Family Violence Help
+ * Row 2: Health & Wellbeing, Support & Counselling, Everyday Needs
+ * Row 3: Financial Assistance, Legal & Tenant Advice, Work & Learning
+ */
 export const RELIEF_CATEGORIES: ReliefCategory[] = [
   {
     id: 'food-water',
@@ -58,8 +64,8 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
       },
       {
         id: 'tenancy-displacement',
-        label: 'Help if your rental home is damaged or you risk losing housing',
-        keywords: ['rental', 'tenancy', 'landlord', 'uninhabitable', 'eviction'],
+        label: 'Rent relief and help if storm damage made your home unsafe',
+        keywords: ['tenancy', 'rental', 'eviction', 'landlord', 'bond'],
       },
     ],
     shortTermSteps: [
@@ -69,76 +75,6 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
     longTermSteps: [
       'Check government repair grants, rent help, and your tenant rights before signing a new lease or repair deal.',
       'Ask local housing services about longer-term housing help if rising costs or storm damage made your home unsafe.',
-    ],
-  },
-  {
-    id: 'money-help',
-    title: 'Money Help',
-    sublabel: 'Emergency payments, bill pauses, rent stress, and free money advice',
-    subOptions: [
-      {
-        id: 'disaster-grants',
-        label: 'Government disaster payments and emergency grants',
-        keywords: ['grant', 'payment', 'disaster', 'recovery', 'allowance', 'fema'],
-      },
-      {
-        id: 'emergency-bills',
-        label: 'Help with urgent food, rent, power, and water bills',
-        keywords: ['cash', 'bills', 'electricity', 'gas', 'hardship', 'voucher'],
-      },
-      {
-        id: 'financial-counselling',
-        label: 'Free money advice and help pausing debts',
-        keywords: ['debt', 'financial', 'counselling', 'mortgage', 'loan'],
-      },
-      {
-        id: 'small-business-farm',
-        label: 'Support for farmers, workers, and small businesses hit by weather',
-        keywords: ['farm', 'drought', 'business', 'agricultural', 'livelihood'],
-      },
-    ],
-    shortTermSteps: [
-      'Check emergency cash payments or local vouchers to cover food, fuel, rent, and basics this week.',
-      'Call your power, water, phone, and bank providers right away to ask for a hardship pause on bills.',
-    ],
-    longTermSteps: [
-      'Apply for farm, worker, or small-business recovery grants if drought, heat, or floods cut your income.',
-      'Talk to a free financial counsellor to sort out ongoing bills, rent arrears, and debt without judgement.',
-    ],
-  },
-  {
-    id: 'support-counselling',
-    title: 'Support & Counselling',
-    sublabel: 'Free 24/7 helplines, mental health care, and neighbours checking in',
-    subOptions: [
-      {
-        id: 'crisis-helpline',
-        label: 'Free 24/7 crisis phone and text support',
-        keywords: ['crisis', 'helpline', '24/7', 'lifeline', 'distress', 'suicide'],
-      },
-      {
-        id: 'disaster-trauma',
-        label: 'Stress, grief, and mental health support after severe weather',
-        keywords: ['trauma', 'psychosocial', 'mental health', 'grief', 'anxiety'],
-      },
-      {
-        id: 'youth-family-support',
-        label: 'Support for kids, young people, and stressed families',
-        keywords: ['children', 'youth', 'family', 'parents', 'school'],
-      },
-      {
-        id: 'community-hubs',
-        label: 'Local drop-in centres and neighbour check-ins',
-        keywords: ['recovery hub', 'community', 'peer', 'outreach'],
-      },
-    ],
-    shortTermSteps: [
-      'Call or text a free 24/7 helpline if stress, panic, or family tension feels too heavy right now.',
-      'Check in on older neighbours, friends, and people living alone during heatwaves, power cuts, or evacuations.',
-    ],
-    longTermSteps: [
-      'Reach out to local clinics or free counsellors in the weeks ahead. Exhaustion and stress often hit after the storm passes.',
-      'Lean on local community centres and neighbour groups so you are not carrying recovery on your own.',
     ],
   },
   {
@@ -169,41 +105,6 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
     longTermSteps: [
       'Connect with free legal aid or a family violence worker for protection orders, safe housing transfers, and money support.',
       'Ask for ongoing free counselling and safe longer-term housing options for you and your children.',
-    ],
-  },
-  {
-    id: 'everyday-needs',
-    title: 'Everyday Needs',
-    sublabel: 'Clothes, free showers, laundry, phone charging, and lost IDs',
-    subOptions: [
-      {
-        id: 'clothing-bedding',
-        label: 'Free clothes, warm blankets, and bedding',
-        keywords: ['clothes', 'clothing', 'blanket', 'bedding', 'shoes'],
-      },
-      {
-        id: 'showers-laundry',
-        label: 'Free showers, washing machines, and phone charging',
-        keywords: ['shower', 'laundry', 'charging', 'power', 'hygiene'],
-      },
-      {
-        id: 'hygiene-packs',
-        label: 'Toiletries, period products, nappies, and soap',
-        keywords: ['toiletries', 'hygiene', 'sanitary', 'nappies', 'soap'],
-      },
-      {
-        id: 'documents-id',
-        label: 'Replacing lost IDs, birth certificates, and key papers',
-        keywords: ['id', 'passport', 'documents', 'records', 'birth certificate'],
-      },
-    ],
-    shortTermSteps: [
-      'Pick up dry clothes, blankets, nappies, and toiletries from local relief hubs, charities, or Red Cross centres.',
-      'Find free local showers, mobile laundry vans, and places to charge phones or medical devices.',
-    ],
-    longTermSteps: [
-      'Ask government offices to replace lost IDs, birth certificates, or school papers for free after a flood or fire.',
-      'Save clear photos of your key IDs and insurance papers on your phone or with a trusted friend.',
     ],
   },
   {
@@ -242,6 +143,111 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
     ],
   },
   {
+    id: 'support-counselling',
+    title: 'Support & Counselling',
+    sublabel: 'Free 24/7 helplines, mental health care, and neighbours checking in',
+    subOptions: [
+      {
+        id: 'crisis-helpline',
+        label: 'Free 24/7 crisis phone and text support',
+        keywords: ['crisis', 'helpline', '24/7', 'lifeline', 'distress', 'suicide'],
+      },
+      {
+        id: 'disaster-trauma',
+        label: 'Stress, grief, and mental health support after severe weather',
+        keywords: ['trauma', 'psychosocial', 'mental health', 'grief', 'anxiety'],
+      },
+      {
+        id: 'youth-family-support',
+        label: 'Support for kids, young people, and stressed families',
+        keywords: ['children', 'youth', 'family', 'parents', 'school'],
+      },
+      {
+        id: 'community-hubs',
+        label: 'Local drop-in centres and neighbour check-ins',
+        keywords: ['recovery hub', 'community', 'peer', 'outreach'],
+      },
+    ],
+    shortTermSteps: [
+      'Call or text a free 24/7 helpline if stress, panic, or family tension feels too heavy right now.',
+      'Check in on older neighbours, friends, and people living alone during heatwaves, power cuts, or evacuations.',
+    ],
+    longTermSteps: [
+      'Reach out to local clinics or free counsellors in the weeks ahead. Exhaustion and stress often hit after the storm passes.',
+      'Lean on local community centres and neighbour groups so you are not carrying recovery on your own.',
+    ],
+  },
+  {
+    id: 'everyday-needs',
+    title: 'Everyday Needs',
+    sublabel: 'Clothes, free showers, laundry, phone charging, and lost IDs',
+    subOptions: [
+      {
+        id: 'clothing-bedding',
+        label: 'Free clothes, warm blankets, and bedding',
+        keywords: ['clothes', 'clothing', 'blanket', 'bedding', 'shoes'],
+      },
+      {
+        id: 'showers-laundry',
+        label: 'Free showers, washing machines, and phone charging',
+        keywords: ['shower', 'laundry', 'charging', 'power', 'hygiene'],
+      },
+      {
+        id: 'hygiene-packs',
+        label: 'Toiletries, period products, nappies, and soap',
+        keywords: ['toiletries', 'hygiene', 'sanitary', 'nappies', 'soap'],
+      },
+      {
+        id: 'documents-id',
+        label: 'Replacing lost IDs, birth certificates, and key papers',
+        keywords: ['id', 'passport', 'documents', 'records', 'birth certificate'],
+      },
+    ],
+    shortTermSteps: [
+      'Pick up dry clothes, blankets, nappies, and toiletries from local relief hubs, charities, or Red Cross centres.',
+      'Find free local showers, mobile laundry vans, and places to charge phones or medical devices.',
+    ],
+    longTermSteps: [
+      'Ask government offices to replace lost IDs, birth certificates, or school papers for free after a flood or fire.',
+      'Save clear photos of your key IDs and insurance papers on your phone or with a trusted friend.',
+    ],
+  },
+  {
+    id: 'money-help',
+    title: 'Financial Assistance',
+    sublabel: 'Emergency payments, bill pauses, rent stress, and free financial advice',
+    subOptions: [
+      {
+        id: 'disaster-grants',
+        label: 'Government disaster payments and emergency grants',
+        keywords: ['grant', 'payment', 'disaster', 'recovery', 'allowance', 'fema'],
+      },
+      {
+        id: 'emergency-bills',
+        label: 'Help with urgent food, rent, power, and water bills',
+        keywords: ['cash', 'bills', 'electricity', 'gas', 'hardship', 'voucher'],
+      },
+      {
+        id: 'financial-counselling',
+        label: 'Free financial counselling and help pausing debts',
+        keywords: ['debt', 'financial', 'counselling', 'mortgage', 'loan'],
+      },
+      {
+        id: 'small-business-farm',
+        label: 'Support for farmers, workers, and small businesses hit by weather',
+        keywords: ['farm', 'drought', 'business', 'agricultural', 'livelihood'],
+      },
+    ],
+    shortTermSteps: [
+      'Check emergency cash payments or local vouchers to cover food, fuel, rent, and basics this week.',
+      'Call your power, water, phone, and bank providers right away to ask for a hardship pause on bills.',
+    ],
+    longTermSteps: [
+      'Apply for farm, worker, or small-business recovery grants if drought, heat, or floods cut your income.',
+      'Talk to a free financial counsellor to sort out ongoing bills, rent arrears, and debt without judgement.',
+    ],
+  },
+  {
     id: 'advice-advocacy',
     title: 'Legal & Tenant Advice',
     sublabel: 'Free legal help, tenant rights, and insurance disputes',
@@ -273,8 +279,8 @@ export const RELIEF_CATEGORIES: ReliefCategory[] = [
   },
   {
     id: 'work-learning',
-    title: 'Work, School & Neighbours',
-    sublabel: 'Lost shifts, school support, and local people helping each other',
+    title: 'Work & Learning',
+    sublabel: 'Lost shifts, school support, and local recovery volunteering',
     subOptions: [
       {
         id: 'employment-loss',
