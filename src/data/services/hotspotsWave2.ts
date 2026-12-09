@@ -1,4 +1,4 @@
-import type { ReliefService } from '../types';
+import type { ReliefService } from '../../types';
 
 /**
  * Wave 2 verified relief, food, shelter, and family-safety services for

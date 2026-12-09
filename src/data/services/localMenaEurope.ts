@@ -1,4 +1,4 @@
-import type { ReliefService } from '../types';
+import type { ReliefService } from '../../types';
 
 /**
  * Verified local and regional relief services across MENA (Morocco, Egypt, Jordan, Lebanon)

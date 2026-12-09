@@ -1,4 +1,4 @@
-import type { ReliefService } from '../types';
+import type { ReliefService } from '../../types';
 
 /**
  * Verified local, municipal, district, and community relief services across
