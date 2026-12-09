@@ -149,8 +149,14 @@ export function ReliefColumn({
   const [userCoords, setUserCoords] = useState<GeoCoords | null>(null);
   const [geoNotice, setGeoNotice] = useState('');
 
+  const effectiveCoords = userCoords ?? settings.coords ?? null;
+
   useEffect(() => {
     onStageChange?.(stage);
+    if (typeof window !== 'undefined' && (stage === 'sub-options' || stage === 'results') && window.scrollY > 120) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    }
   }, [stage, onStageChange]);
 
   useEffect(() => {
@@ -197,9 +203,10 @@ export function ReliefColumn({
 
   const results = useMemo(() => {
     if (stage !== 'results') return [];
+    const effectiveSettings = effectiveCoords ? { ...settings, coords: effectiveCoords } : settings;
     const base = filterAndSortServices({
       services: RELIEF_SERVICES,
-      settings,
+      settings: effectiveSettings,
       categoryId: submittedSearch ? null : selectedCategoryId,
       subOptionId: submittedSearch ? null : selectedSubOptionId,
       searchQuery: submittedSearch,
@@ -214,6 +221,7 @@ export function ReliefColumn({
   }, [
     stage,
     settings,
+    effectiveCoords,
     selectedCategoryId,
     selectedSubOptionId,
     submittedSearch,
@@ -287,7 +295,7 @@ export function ReliefColumn({
           lng: position.coords.longitude,
         });
         setGeoStatus('active');
-        setGeoNotice('Estimated travel times from your current location are shown below.');
+        setGeoNotice('Updated results to show nearby local services and estimated travel times from your location.');
       },
       () => {
         const cityMeta = findCitySuggestion(settings.country, settings.city);
@@ -658,7 +666,7 @@ export function ReliefColumn({
             <div className="flex flex-col gap-[16px]" data-testid="service-results-list">
               {results.map((service) => {
                 const isSaved = savedIdSet.has(service.id);
-                const travel = userCoords ? estimateTravelTimes(userCoords, service.coords) : null;
+                const travel = effectiveCoords ? estimateTravelTimes(effectiveCoords, service.coords) : null;
                 const isShareOpen = expandedShareId === service.id || Boolean(openedServiceIds[service.id]);
 
                 return (

@@ -8,6 +8,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
   }
 
   html,
@@ -33,6 +34,7 @@
   a,
   input {
     font-family: inherit;
+    touch-action: manipulation;
   }
 
   :focus-visible {
