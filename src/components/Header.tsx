@@ -1,4 +1,5 @@
 import { getEmergencyContacts } from '../data/countries';
+import { getUiStrings } from '../i18n/ui';
 import type { UserSettings } from '../types';
 import { GlobeIcon } from './CategoryIcons';
 
@@ -23,18 +24,19 @@ export function Header({
 }: HeaderProps) {
   const emergencyContacts = settings ? getEmergencyContacts(settings.country) : [];
   const showEmergencyBar = Boolean(settings && settings.country !== 'Global' && emergencyContacts.length > 0);
+  const ui = getUiStrings(settings?.language);
 
   const locationLabel = settings
     ? settings.city.trim()
       ? `${settings.city.trim()}, ${settings.country}`
       : settings.country
-    : 'Choose location';
+    : ui['location.choose'];
 
   const navItems: { id: ActiveNavSection; label: string }[] = [
-    { id: 'relief', label: 'Relief' },
-    { id: 'weather', label: 'Weather' },
-    { id: 'enso-guide', label: 'ENSO Guide' },
-    { id: 'about', label: 'About' },
+    { id: 'relief', label: ui['nav.relief'] },
+    { id: 'weather', label: ui['nav.weather'] },
+    { id: 'enso-guide', label: ui['nav.ensoGuide'] },
+    { id: 'about', label: ui['nav.about'] },
   ];
 
   return (
@@ -45,6 +47,7 @@ export function Header({
             type="button"
             onClick={() => onSelectNav('relief')}
             aria-label="The ENSO Archive"
+            translate="no"
             className="inline-flex items-center py-[4px] font-heading text-[18px] sm:text-[20px] font-extrabold leading-none tracking-[-0.02em] text-[#1D2433] whitespace-nowrap shrink-0 cursor-pointer hover:text-[#1565D8] transition-colors text-start"
           >
             <span className="sm:hidden">ENSO Archive</span>
@@ -92,7 +95,7 @@ export function Header({
             onClick={onOpenMyList}
             className="inline-flex items-center gap-[6px] sm:gap-[8px] h-[38px] sm:h-[40px] px-[12px] sm:px-[16px] bg-[#E8F0FE] hover:bg-[#D2E3FC] rounded-full text-[13px] sm:text-[14px] font-semibold leading-none text-[#174EA6] whitespace-nowrap shrink-0 cursor-pointer transition-colors tabular-nums"
           >
-            <span>My List</span>
+            <span>{ui['nav.myList']}</span>
             <span className="inline-flex items-center justify-center min-w-[20px] sm:min-w-[22px] h-[20px] sm:h-[22px] px-[5px] sm:px-[6px] rounded-full bg-[#FFFFFF] text-[#174EA6] text-[12px] sm:text-[13px] font-bold">
               {savedCount}
             </span>
@@ -150,6 +153,7 @@ export function Header({
                       <span className="font-medium text-[#4A5568]">{contact.label}</span>
                       <span
                         dir="ltr"
+                        translate="no"
                         className={`font-bold tabular-nums ${
                           isPrimary ? 'text-[#B3261E]' : 'text-[#174EA6]'
                         }`}
@@ -163,7 +167,7 @@ export function Header({
                 return (
                   <span key={`${contact.label}-${contact.number}`} className={pillClasses}>
                     <span className="font-medium text-[#4A5568]">{contact.label}</span>
-                    <span dir="ltr" className="font-bold text-[#1D2433] tabular-nums">
+                    <span dir="ltr" translate="no" className="font-bold text-[#1D2433] tabular-nums">
                       {contact.number}
                     </span>
                   </span>
