@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { findBaselineServiceById } from '../data/baseline';
 import { RELIEF_SERVICES } from '../data/services';
+import { getUiStrings } from '../i18n/ui';
 import type { LocalForecast, UpdateItem, UserSettings } from '../types';
 import { fetchClientForecast } from '../utils/forecast';
 import { getTranslateBannerCopy } from '../utils/locale';
@@ -10,14 +11,19 @@ import {
   saveServiceIds,
   saveUserSettings,
 } from '../utils/storage';
-import { AboutView } from './AboutView';
-import { EnsoGuideView } from './EnsoGuideView';
 import { Header, type ActiveNavSection } from './Header';
-import { MyListDrawer } from './MyListDrawer';
-import { ReaderDrawer, type ReaderContent } from './ReaderDrawer';
+import type { ReaderContent } from './ReaderDrawer';
 import { ReliefColumn, type DrillStage } from './ReliefColumn';
 import { SetupModal } from './SetupModal';
-import { WeatherGlyph, WeatherView } from './WeatherView';
+import { WeatherGlyph } from './WeatherView';
+
+const AboutView = lazy(() => import('./AboutView').then((m) => ({ default: m.AboutView })));
+const EnsoGuideView = lazy(() =>
+  import('./EnsoGuideView').then((m) => ({ default: m.EnsoGuideView })),
+);
+const WeatherView = lazy(() => import('./WeatherView').then((m) => ({ default: m.WeatherView })));
+const MyListDrawer = lazy(() => import('./MyListDrawer').then((m) => ({ default: m.MyListDrawer })));
+const ReaderDrawer = lazy(() => import('./ReaderDrawer').then((m) => ({ default: m.ReaderDrawer })));
 
 const DEFAULT_SETTINGS: UserSettings = {
   country: 'Global',
@@ -258,7 +264,8 @@ export default function EnsoWorkspace() {
       setReliefResetCount((c) => c + 1);
     }
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     }
   }
 
@@ -312,29 +319,35 @@ export default function EnsoWorkspace() {
 
       {activeNav === 'about' ? (
         <main className="flex-1 w-full bg-[#FFFFFF]">
-          <AboutView
-            aiPromptsEnabled={Boolean(effectiveSettings.aiPromptsEnabled)}
-            onToggleAiPrompts={handleToggleAiPrompts}
-            onReturnToRelief={() => handleSelectNav('relief')}
-          />
+          <Suspense fallback={<div className="max-w-[1080px] mx-auto px-[24px] py-[48px]" />}>
+            <AboutView
+              aiPromptsEnabled={Boolean(effectiveSettings.aiPromptsEnabled)}
+              onToggleAiPrompts={handleToggleAiPrompts}
+              onReturnToRelief={() => handleSelectNav('relief')}
+            />
+          </Suspense>
         </main>
       ) : activeNav === 'weather' ? (
         <main className="flex-1 w-full bg-[#FFFFFF]">
-          <WeatherView
-            country={effectiveSettings.country}
-            city={effectiveSettings.city}
-            language={effectiveSettings.language}
-            forecast={forecast}
-            forecastLoading={forecastLoading}
-            updates={orderedUpdates}
-            updatesLoading={updatesLoading}
-            onOpenSetup={() => setIsSetupOpen(true)}
-            onSelectUpdate={handleSelectUpdate}
-          />
+          <Suspense fallback={<div className="max-w-[1080px] mx-auto px-[24px] py-[48px]" />}>
+            <WeatherView
+              country={effectiveSettings.country}
+              city={effectiveSettings.city}
+              language={effectiveSettings.language}
+              forecast={forecast}
+              forecastLoading={forecastLoading}
+              updates={orderedUpdates}
+              updatesLoading={updatesLoading}
+              onOpenSetup={() => setIsSetupOpen(true)}
+              onSelectUpdate={handleSelectUpdate}
+            />
+          </Suspense>
         </main>
       ) : activeNav === 'enso-guide' ? (
         <main className="flex-1 w-full bg-[#FFFFFF]">
-          <EnsoGuideView country={effectiveSettings.country} />
+          <Suspense fallback={<div className="max-w-[1080px] mx-auto px-[24px] py-[48px]" />}>
+            <EnsoGuideView country={effectiveSettings.country} />
+          </Suspense>
         </main>
       ) : (
         <main className="flex-1 w-full">
@@ -348,7 +361,7 @@ export default function EnsoWorkspace() {
                 id="relief-heading"
                 className="font-heading text-[26px] sm:text-[40px] font-extrabold leading-[1.18] sm:leading-[1.15] tracking-[-0.025em] text-[#1D2433]"
               >
-                What do you need help with?
+                {getUiStrings(settings?.language)['hero.title']}
               </h1>
               <p className="mt-[8px] sm:mt-[10px] max-w-[680px] mx-auto text-[15px] sm:text-[16px] leading-[1.55] sm:leading-[1.6] text-[#4A5568]">
                 Built in response to the 2026–27 El Niño, one of the strongest events on record. Putting as many local resources as possible in one place for floods, drought, heat, storms, and everyday support.
@@ -368,7 +381,7 @@ export default function EnsoWorkspace() {
                     type="text"
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
-                    placeholder="Search food, shelter, grants, water, or support"
+                    placeholder={getUiStrings(settings?.language)['hero.searchPlaceholder']}
                     className="w-full h-[42px] sm:h-[46px] pe-[38px] bg-transparent border-0 text-[14px] sm:text-[15px] leading-[1.5] text-[#1D2433] placeholder:text-[#5C667A] text-start focus:outline-none"
                   />
                   {searchInput && (
@@ -484,21 +497,23 @@ export default function EnsoWorkspace() {
         onClose={() => setIsSetupOpen(false)}
       />
 
-      <MyListDrawer
-        isOpen={isMyListOpen}
-        savedServices={savedServices}
-        settings={effectiveSettings}
-        onClose={() => setIsMyListOpen(false)}
-        onRemoveService={handleRemoveSavedService}
-        onClearAll={handleClearSavedServices}
-      />
+      <Suspense fallback={null}>
+        <MyListDrawer
+          isOpen={isMyListOpen}
+          savedServices={savedServices}
+          settings={effectiveSettings}
+          onClose={() => setIsMyListOpen(false)}
+          onRemoveService={handleRemoveSavedService}
+          onClearAll={handleClearSavedServices}
+        />
 
-      <ReaderDrawer
-        content={readerContent}
-        settings={effectiveSettings}
-        onClose={() => setReaderContent(null)}
-        onSwitchTopic={(topic) => setReaderContent({ kind: 'enso', topic })}
-      />
+        <ReaderDrawer
+          content={readerContent}
+          settings={effectiveSettings}
+          onClose={() => setReaderContent(null)}
+          onSwitchTopic={(topic) => setReaderContent({ kind: 'enso', topic })}
+        />
+      </Suspense>
     </div>
   );
 }

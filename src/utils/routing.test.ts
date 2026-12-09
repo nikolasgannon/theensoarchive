@@ -242,3 +242,37 @@ test('filterAndSortServices matches villages within 75 km radius and sorts close
   const localIds = results.filter((r) => r.jurisdiction === 'local').map((r) => r.id);
   assert.deepEqual(localIds, ['near-local', 'far-local']);
 });
+
+test('filterAndSortServices surfaces nearby local services on Global when live GPS coords are provided', () => {
+  const userCoords = { lat: -5.1945, lng: -80.6328 };
+  const services: ReliefService[] = [
+    makeLocalService({
+      id: 'near-gps-local',
+      name: 'Piura Local Hub',
+      countries: ['Peru'],
+      cities: ['Piura'],
+      coords: { lat: -5.2045, lng: -80.6328 },
+    }),
+    makeLocalService({
+      id: 'far-gps-local',
+      name: 'Sydney Local Hub',
+      countries: ['Australia'],
+      cities: ['Sydney'],
+      coords: { lat: -33.8688, lng: 151.2093 },
+    }),
+  ];
+
+  const results = filterAndSortServices({
+    services,
+    settings: {
+      country: 'Global',
+      city: '',
+      coords: userCoords,
+      language: 'English',
+    },
+    categoryId: 'food-water',
+  });
+
+  const localIds = results.filter((r) => r.jurisdiction === 'local').map((r) => r.id);
+  assert.deepEqual(localIds, ['near-gps-local']);
+});

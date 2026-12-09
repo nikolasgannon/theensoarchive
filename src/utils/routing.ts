@@ -79,11 +79,16 @@ export function filterAndSortServices({
     country !== 'Global' ? mergeWithBaselineServices(services, country) : services;
 
   const matched = pool.filter((service) => {
-    // 1. Country / jurisdiction match
+    // 1. Country / jurisdiction match (allow nearby local hubs within radius on Global when live GPS coords exist)
     const isInternational = service.countries.includes('*');
+    const isGlobalRadiusHit =
+      country === 'Global' &&
+      service.jurisdiction === 'local' &&
+      Boolean(settings.coords && service.coords) &&
+      calculateDistanceKm(settings.coords!, service.coords!) <= (service.serviceRadiusKm ?? 75);
     const isCountryMatch =
       country === 'Global'
-        ? isInternational
+        ? isInternational || isGlobalRadiusHit
         : isInternational || service.countries.includes(country);
 
     if (!isCountryMatch) {

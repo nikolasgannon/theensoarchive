@@ -3,6 +3,7 @@ import { getLocalDirectoriesForCountry } from '../data/baseline';
 import { RELIEF_CATEGORIES } from '../data/categories';
 import { findCitySuggestion } from '../data/countries';
 import { RELIEF_SERVICES } from '../data/services';
+import { getUiStrings, type UiKey } from '../i18n/ui';
 import type {
   AccessFeatureType,
   CategoryId,
@@ -133,6 +134,7 @@ export function ReliefColumn({
   onToggleSave,
 }: ReliefColumnProps) {
   const aiPromptsEnabled = Boolean(settings.aiPromptsEnabled);
+  const ui = getUiStrings(settings.language);
   const [stage, setStage] = useState<DrillStage>('categories');
   const [selectedCategoryId, setSelectedCategoryId] = useState<CategoryId | null>(null);
   const [selectedSubOptionId, setSelectedSubOptionId] = useState<string | null>(null);
@@ -147,8 +149,14 @@ export function ReliefColumn({
   const [userCoords, setUserCoords] = useState<GeoCoords | null>(null);
   const [geoNotice, setGeoNotice] = useState('');
 
+  const effectiveCoords = userCoords ?? settings.coords ?? null;
+
   useEffect(() => {
     onStageChange?.(stage);
+    if (typeof window !== 'undefined' && (stage === 'sub-options' || stage === 'results') && window.scrollY > 120) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    }
   }, [stage, onStageChange]);
 
   useEffect(() => {
@@ -195,9 +203,10 @@ export function ReliefColumn({
 
   const results = useMemo(() => {
     if (stage !== 'results') return [];
+    const effectiveSettings = effectiveCoords ? { ...settings, coords: effectiveCoords } : settings;
     const base = filterAndSortServices({
       services: RELIEF_SERVICES,
-      settings,
+      settings: effectiveSettings,
       categoryId: submittedSearch ? null : selectedCategoryId,
       subOptionId: submittedSearch ? null : selectedSubOptionId,
       searchQuery: submittedSearch,
@@ -212,6 +221,7 @@ export function ReliefColumn({
   }, [
     stage,
     settings,
+    effectiveCoords,
     selectedCategoryId,
     selectedSubOptionId,
     submittedSearch,
@@ -285,7 +295,7 @@ export function ReliefColumn({
           lng: position.coords.longitude,
         });
         setGeoStatus('active');
-        setGeoNotice('Estimated travel times from your current location are shown below.');
+        setGeoNotice('Updated results to show nearby local services and estimated travel times from your location.');
       },
       () => {
         const cityMeta = findCitySuggestion(settings.country, settings.city);
@@ -352,7 +362,7 @@ export function ReliefColumn({
                   <CategorySpotIcon categoryId={category.id} size={34} />
                 </div>
                 <div className="font-heading text-[18px] font-bold leading-[1.25] tracking-[-0.01em] text-[#1D2433]">
-                  {category.title}
+                  {ui[`cat.${category.id}` as UiKey]}
                 </div>
                 <p className="mt-[6px] text-[14px] font-normal leading-[1.5] text-[#4A5568]">
                   {category.sublabel}
@@ -518,9 +528,9 @@ export function ReliefColumn({
               >
                 {(
                   [
-                    { id: 'all', label: 'All support' },
-                    { id: 'immediate', label: 'Right now' },
-                    { id: 'recovery', label: 'Longer-term recovery' },
+                    { id: 'all', label: ui['action.all'] },
+                    { id: 'immediate', label: ui['action.rightNow'] },
+                    { id: 'recovery', label: ui['action.nextWeeks'] },
                   ] as const
                 ).map((option) => {
                   const isActive = actionHorizonFilter === option.id;
@@ -656,7 +666,7 @@ export function ReliefColumn({
             <div className="flex flex-col gap-[16px]" data-testid="service-results-list">
               {results.map((service) => {
                 const isSaved = savedIdSet.has(service.id);
-                const travel = userCoords ? estimateTravelTimes(userCoords, service.coords) : null;
+                const travel = effectiveCoords ? estimateTravelTimes(effectiveCoords, service.coords) : null;
                 const isShareOpen = expandedShareId === service.id || Boolean(openedServiceIds[service.id]);
 
                 return (
@@ -700,7 +710,7 @@ export function ReliefColumn({
                           }`}
                         >
                           <ShareIcon />
-                          <span>Share</span>
+                          <span>{ui['action.share']}</span>
                         </button>
                         <button
                           type="button"
@@ -718,7 +728,7 @@ export function ReliefColumn({
                               : 'bg-[#FFFFFF] text-[#174EA6] hover:bg-[#E8F0FE]'
                           }`}
                         >
-                          {isSaved ? 'Saved ✓' : 'Save +'}
+                          {isSaved ? ui['action.saved'] : ui['action.save']}
                         </button>
                       </div>
                     </div>
@@ -739,7 +749,7 @@ export function ReliefColumn({
                             className="inline-flex items-center gap-[6px] h-[34px] sm:h-[36px] px-[12px] sm:px-[14px] rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-[13px] sm:text-[14px] font-bold leading-none text-[#174EA6] no-underline whitespace-nowrap transition-colors"
                           >
                             <PhoneIcon />
-                            <span>Call {service.phone}</span>
+                            <span translate="no">Call {service.phone}</span>
                           </a>
                         </div>
                       )}
