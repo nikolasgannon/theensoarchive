@@ -924,38 +924,6 @@ export const LOCAL_ASIA_SERVICES: ReliefService[] = [
     actionHorizon: 'both',
   },
   {
-    id: 'asia-loc-pk-lahore-rescue',
-    name: 'Rescue 1122 Lahore & Punjab Emergency Hub',
-    url: 'https://www.rescue.gov.pk/',
-    organisation: 'Punjab Emergency Service (Rescue 1122)',
-    jurisdiction: 'local',
-    jurisdictionLabel: 'Local Regional Service',
-    countries: ['Pakistan'],
-    states: ['Punjab'],
-    cities: ['lahore', 'rawalpindi', 'multan', 'faisalabad', 'gujranwala', 'punjab'],
-    categories: ['health-wellbeing', 'housing-evacuation', 'support-counselling'],
-    subOptions: ['first-aid-clinics', 'heat-smoke-health', 'evacuation-centre', 'crisis-helpline'],
-    locationText: 'Ferozepur Road Headquarters, Lahore and district 1122 stations',
-    hours: '24/7 emergency dispatch on 1122',
-    servicesProvidedInline:
-      '24/7 flood and building collapse rescue, heatwave emergency ambulance response, and community disaster first-aid training.',
-    summary:
-      'Lahore-headquartered emergency service providing rapid ambulance, flood rescue, and extreme heat response across Punjab.',
-    eligibility: [
-      'Open to everyone in Lahore and Punjab districts.',
-      'Free public emergency service.',
-    ],
-    accessFeatures: [
-      { type: 'free', label: 'Free service' },
-      { type: 'no-referral', label: 'No referral required' },
-      { type: 'phone-online', label: '24/7 toll-free 1122' },
-      { type: 'multilingual', label: 'Urdu, Punjabi, and English' },
-    ],
-    coords: { lat: 31.5204, lng: 74.3587 },
-    phone: '1122',
-    actionHorizon: 'immediate',
-  },
-  {
     id: 'asia-loc-pk-peshawar-city',
     name: 'Peshawar District & Municipal Relief Portal',
     url: 'https://peshawar.kp.gov.pk/',
@@ -1019,36 +987,6 @@ export const LOCAL_ASIA_SERVICES: ReliefService[] = [
   // =========================================================================
   // SRI LANKA
   // =========================================================================
-  {
-    id: 'asia-loc-lk-redcross-branches',
-    name: 'Sri Lanka Red Cross District Branches (Kandy, Galle, Jaffna, Batticaloa)',
-    url: 'https://www.redcross.lk/',
-    organisation: 'Sri Lanka Red Cross Society',
-    jurisdiction: 'local',
-    jurisdictionLabel: 'Local Humanitarian Service',
-    countries: ['Sri Lanka'],
-    states: ['Central Province', 'Southern Province', 'Northern Province', 'Eastern Province'],
-    cities: ['kandy', 'galle', 'jaffna', 'batticaloa', 'matara', 'trincomalee'],
-    categories: ['housing-evacuation', 'food-water', 'health-wellbeing', 'everyday-needs', 'work-learning'],
-    subOptions: ['evacuation-centre', 'drinking-water', 'first-aid-clinics', 'hygiene-packs', 'volunteer-recovery'],
-    locationText: 'District Red Cross branch offices in Kandy, Galle, Jaffna, and Batticaloa',
-    hours: 'Monday to Friday 8.30am to 4.30pm, 24/7 branch response during floods and cyclones',
-    servicesProvidedInline:
-      'First-aid teams, clean drinking water, family hygiene and dry-ration packs, evacuation camp support, and local volunteer clean-up.',
-    summary:
-      'District Red Cross branches across Kandy, Galle, Jaffna, and Batticaloa providing rapid flood, landslide, and drought relief.',
-    eligibility: [
-      'Open to all disaster-affected families in Kandy, Galle, Jaffna, and Batticaloa.',
-      'Free humanitarian assistance.',
-    ],
-    accessFeatures: [
-      { type: 'free', label: 'Free service' },
-      { type: 'no-referral', label: 'No referral required' },
-      { type: 'multilingual', label: 'Sinhala, Tamil, and English' },
-    ],
-    coords: { lat: 7.2906, lng: 80.6337 },
-    actionHorizon: 'both',
-  },
 
   // =========================================================================
   // NEPAL
