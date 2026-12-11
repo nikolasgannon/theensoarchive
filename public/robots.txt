@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ensoarchive.info/sitemap-index.xml
+Sitemap: https://www.ensoarchive.info/sitemap-index.xml
