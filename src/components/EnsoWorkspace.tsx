@@ -4,7 +4,7 @@ import { RELIEF_SERVICES } from '../data/services';
 import { getUiStrings } from '../i18n/ui';
 import type { LocalForecast, UpdateItem, UserSettings } from '../types';
 import { fetchClientForecast } from '../utils/forecast';
-import { getTranslateBannerCopy } from '../utils/locale';
+import { getLanguageLocale, getTranslateBannerCopy } from '../utils/locale';
 import {
   loadSavedServiceIds,
   loadUserSettings,
@@ -15,7 +15,7 @@ import { Header, type ActiveNavSection } from './Header';
 import type { ReaderContent } from './ReaderDrawer';
 import { ReliefColumn, type DrillStage } from './ReliefColumn';
 import { SetupModal } from './SetupModal';
-import { WeatherGlyph } from './WeatherView';
+import { WeatherGlyph } from './WeatherGlyph';
 
 const AboutView = lazy(() => import('./AboutView').then((m) => ({ default: m.AboutView })));
 const EnsoGuideView = lazy(() =>
@@ -180,6 +180,13 @@ export default function EnsoWorkspace() {
     [effectiveSettings.language],
   );
 
+  const locale = useMemo(
+    () => getLanguageLocale(effectiveSettings.language),
+    [effectiveSettings.language],
+  );
+
+  const ui = useMemo(() => getUiStrings(settings?.language), [settings?.language]);
+
   const savedServices = useMemo(() => {
     return savedServiceIds
       .map(
@@ -274,7 +281,8 @@ export default function EnsoWorkspace() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#FFFFFF] text-[#1D2433] flex flex-col">
+    <div dir={locale.dir} className="min-h-screen w-full bg-[#FFFFFF] text-[#1D2433] flex flex-col">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-[12px] focus:start-[12px] focus:z-50 focus:px-[16px] focus:py-[10px] focus:rounded-full focus:bg-[#1565D8] focus:text-[#FFFFFF] focus:text-[14px] focus:font-semibold focus:shadow-lg">Skip to main content</a>
       <Header
         settings={settings}
         activeNav={activeNav}
@@ -318,7 +326,7 @@ export default function EnsoWorkspace() {
       )}
 
       {activeNav === 'about' ? (
-        <main className="flex-1 w-full bg-[#FFFFFF]">
+        <main id="main-content" tabIndex={-1} className="flex-1 w-full bg-[#FFFFFF]">
           <Suspense fallback={<div className="max-w-[1080px] mx-auto px-[24px] py-[48px]" />}>
             <AboutView
               aiPromptsEnabled={Boolean(effectiveSettings.aiPromptsEnabled)}
@@ -328,7 +336,7 @@ export default function EnsoWorkspace() {
           </Suspense>
         </main>
       ) : activeNav === 'weather' ? (
-        <main className="flex-1 w-full bg-[#FFFFFF]">
+        <main id="main-content" tabIndex={-1} className="flex-1 w-full bg-[#FFFFFF]">
           <Suspense fallback={<div className="max-w-[1080px] mx-auto px-[24px] py-[48px]" />}>
             <WeatherView
               country={effectiveSettings.country}
@@ -344,13 +352,13 @@ export default function EnsoWorkspace() {
           </Suspense>
         </main>
       ) : activeNav === 'enso-guide' ? (
-        <main className="flex-1 w-full bg-[#FFFFFF]">
+        <main id="main-content" tabIndex={-1} className="flex-1 w-full bg-[#FFFFFF]">
           <Suspense fallback={<div className="max-w-[1080px] mx-auto px-[24px] py-[48px]" />}>
             <EnsoGuideView country={effectiveSettings.country} />
           </Suspense>
         </main>
       ) : (
-        <main className="flex-1 w-full">
+        <main id="main-content" tabIndex={-1} className="flex-1 w-full">
           {/* Bright, welcoming Google-style search hero aligned to the same 1080px page rails */}
           <section
             aria-labelledby="relief-heading"
@@ -361,9 +369,9 @@ export default function EnsoWorkspace() {
                 id="relief-heading"
                 className="font-heading text-[26px] sm:text-[40px] font-extrabold leading-[1.18] sm:leading-[1.15] tracking-[-0.025em] text-[#1D2433]"
               >
-                {getUiStrings(settings?.language)['hero.title']}
+                {ui['hero.title']}
               </h1>
-              <p className="mt-[8px] sm:mt-[10px] max-w-[680px] mx-auto text-[15px] sm:text-[16px] leading-[1.55] sm:leading-[1.6] text-[#4A5568]">
+              <p dir="ltr" className="mt-[8px] sm:mt-[10px] max-w-[680px] mx-auto text-[15px] sm:text-[16px] leading-[1.55] sm:leading-[1.6] text-[#4A5568]">
                 Built in response to the 2026–27 El Niño, one of the strongest events on record. Putting as many local resources as possible in one place for floods, drought, heat, storms, and everyday support.
               </p>
 
@@ -381,7 +389,7 @@ export default function EnsoWorkspace() {
                     type="text"
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
-                    placeholder={getUiStrings(settings?.language)['hero.searchPlaceholder']}
+                    placeholder={ui['hero.searchPlaceholder']}
                     className="w-full h-[42px] sm:h-[46px] pe-[38px] bg-transparent border-0 text-[14px] sm:text-[15px] leading-[1.5] text-[#1D2433] placeholder:text-[#5C667A] text-start focus:outline-none"
                   />
                   {searchInput && (
@@ -404,7 +412,7 @@ export default function EnsoWorkspace() {
                   type="submit"
                   className="h-[42px] sm:h-[46px] px-[18px] sm:px-[26px] bg-[#1565D8] text-[#FFFFFF] rounded-full text-[14px] sm:text-[15px] font-semibold leading-none whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#1152B3] transition-colors"
                 >
-                  Search
+                  {ui['hero.searchButton']}
                 </button>
               </form>
             </div>

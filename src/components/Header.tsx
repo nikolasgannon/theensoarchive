@@ -80,8 +80,8 @@ export function Header({
           <button
             type="button"
             onClick={onOpenSetup}
-            aria-label="Edit location and language"
-            title="Edit location and language"
+            aria-label={`${locationLabel}, edit location and language`}
+            title={`${locationLabel}, edit location and language`}
             className="inline-flex items-center gap-[6px] sm:gap-[8px] h-[38px] sm:h-[40px] px-[10px] sm:px-[14px] bg-[#F1F5FB] hover:bg-[#E8F0FE] rounded-full text-[13px] sm:text-[14px] font-medium leading-none text-[#1D2433] max-w-[132px] sm:max-w-[240px] cursor-pointer transition-colors"
           >
             <span className="text-[#1565D8] shrink-0">
