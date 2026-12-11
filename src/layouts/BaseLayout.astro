@@ -16,8 +16,8 @@ const {
   canonicalPath = '/',
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://ensoarchive.info').toString();
-const siteOrigin = new URL(Astro.site ?? 'https://ensoarchive.info').origin;
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://www.ensoarchive.info').toString();
+const siteOrigin = new URL(Astro.site ?? 'https://www.ensoarchive.info').origin;
 
 const schemaGraph = {
   '@context': 'https://schema.org',
