@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReliefService, UserSettings } from '../types';
 import {
   buildSavedListLanguagePrompt,
@@ -8,6 +8,7 @@ import {
   copyTextToClipboard,
   shareOrCopyLink,
 } from '../utils/share';
+import { useDialogFocus } from '../utils/useDialogFocus';
 import { ClockIcon, PinIcon, ShareIcon } from './CategoryIcons';
 
 interface MyListDrawerProps {
@@ -32,6 +33,9 @@ export function MyListDrawer({
   const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
   const [copiedAllPrompt, setCopiedAllPrompt] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useDialogFocus(isOpen, panelRef);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -88,7 +92,11 @@ export function MyListDrawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-[480px] h-full bg-[#F7FAFF] sm:rounded-s-[28px] shadow-[-12px_0_40px_rgba(29,36,51,0.16)] flex flex-col text-start overflow-hidden">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="w-full max-w-[480px] h-full bg-[#F7FAFF] sm:rounded-s-[28px] shadow-[-12px_0_40px_rgba(29,36,51,0.16)] flex flex-col text-start overflow-hidden"
+      >
         <div className="bg-[#FFFFFF] px-[24px] py-[18px] flex items-center justify-between gap-[16px]">
           <h2
             id="my-list-drawer-title"

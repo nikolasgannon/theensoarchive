@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CITIES_BY_COUNTRY, filterCountryOptions } from '../data/countries';
 import { LANGUAGES } from '../data/languages';
 import type { GeoCoords, UserSettings } from '../types';
@@ -8,6 +8,7 @@ import {
   type DetectedLocation,
 } from '../utils/locale';
 import { normalisePlace } from '../utils/routing';
+import { useDialogFocus } from '../utils/useDialogFocus';
 
 interface OpenMeteoGeoResult {
   id: number;
@@ -49,6 +50,9 @@ export function SetupModal({
   const [selectedLanguage, setSelectedLanguage] = useState(initialSettings?.language ?? 'English');
   const [detectedLocation, setDetectedLocation] = useState<DetectedLocation | null>(null);
   const [detectedLanguage, setDetectedLanguage] = useState('English');
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useDialogFocus(isOpen, panelRef, 'input, button');
 
   useEffect(() => {
     if (isOpen) {
@@ -201,7 +205,11 @@ export function SetupModal({
       aria-labelledby="setup-modal-title"
       className="fixed inset-0 z-50 bg-[#1D2433]/35 backdrop-blur-[2px] flex items-center justify-center p-[16px]"
     >
-      <div className="w-full max-w-[540px] bg-[#FFFFFF] rounded-[28px] shadow-[0_24px_60px_rgba(29,36,51,0.2)] p-[24px] sm:p-[32px] text-start">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="w-full max-w-[540px] bg-[#FFFFFF] rounded-[28px] shadow-[0_24px_60px_rgba(29,36,51,0.2)] p-[24px] sm:p-[32px] text-start"
+      >
         <div className="flex items-start justify-between gap-[16px]">
           <h2
             id="setup-modal-title"
@@ -280,36 +288,36 @@ export function SetupModal({
               )}
             </div>
 
-            <div
-              role="list"
+            <ul
               aria-label="Countries"
-              className="max-h-[264px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px]"
+              className="max-h-[264px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px] list-none m-0"
             >
               {filteredCountries.length === 0 ? (
-                <div className="px-[16px] py-[14px] text-[14px] text-[#4A5568]">
+                <li className="px-[16px] py-[14px] text-[14px] text-[#4A5568]">
                   No matching countries found.
-                </div>
+                </li>
               ) : (
                 filteredCountries.map((country) => {
                   const isCurrent = country === selectedCountry;
                   return (
-                    <button
-                      key={country}
-                      type="button"
-                      onClick={() => handleSelectCountry(country)}
-                      className={`scroll-row w-full text-start px-[16px] py-[12px] rounded-[14px] flex items-center justify-between gap-[12px] text-[15px] leading-[1.4] cursor-pointer transition-colors ${
-                        isCurrent
-                          ? 'bg-[#E8F0FE] text-[#174EA6] font-semibold'
-                          : 'bg-transparent text-[#1D2433] font-normal hover:bg-[#FFFFFF]'
-                      }`}
-                    >
-                      <span>{country}</span>
-                      <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[#1565D8]">→</span>
-                    </button>
+                    <li key={country}>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectCountry(country)}
+                        className={`scroll-row w-full text-start px-[16px] py-[12px] rounded-[14px] flex items-center justify-between gap-[12px] text-[15px] leading-[1.4] cursor-pointer transition-colors ${
+                          isCurrent
+                            ? 'bg-[#E8F0FE] text-[#174EA6] font-semibold'
+                            : 'bg-transparent text-[#1D2433] font-normal hover:bg-[#FFFFFF]'
+                        }`}
+                      >
+                        <span>{country}</span>
+                        <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[#1565D8]">→</span>
+                      </button>
+                    </li>
                   );
                 })
               )}
-            </div>
+            </ul>
           </div>
         )}
 
@@ -373,52 +381,52 @@ export function SetupModal({
             )}
 
             {geoResults.length > 0 ? (
-              <div
-                role="list"
+              <ul
                 aria-label="Matching places"
-                className="max-h-[180px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px]"
+                className="max-h-[180px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px] list-none m-0"
               >
                 {geoResults.map((place) => (
-                  <button
-                    key={place.id}
-                    type="button"
-                    onClick={() => {
-                      setCityInput(place.name);
-                      setSelectedRegion(place.admin1);
-                      setSelectedCoords({ lat: place.latitude, lng: place.longitude });
-                      setStep(3);
-                    }}
-                    className="scroll-row w-full text-start px-[16px] py-[11px] rounded-[14px] flex items-center justify-between gap-[12px] text-[14px] leading-[1.4] bg-transparent hover:bg-[#FFFFFF] cursor-pointer transition-colors"
-                  >
-                    <span className="font-medium text-[#1D2433]">{place.name}</span>
-                    <span className="text-[#4A5568]">{place.admin1 ?? place.country ?? ''}</span>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              filteredCities.length > 0 && (
-                <div
-                  role="list"
-                  aria-label="Suggested cities or towns"
-                  className="max-h-[180px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px]"
-                >
-                  {filteredCities.map((city) => (
+                  <li key={place.id}>
                     <button
-                      key={`${city.name}-${city.state}`}
                       type="button"
                       onClick={() => {
-                        setCityInput(city.name);
-                        setSelectedRegion(city.state);
-                        setSelectedCoords(city.coords);
+                        setCityInput(place.name);
+                        setSelectedRegion(place.admin1);
+                        setSelectedCoords({ lat: place.latitude, lng: place.longitude });
                         setStep(3);
                       }}
                       className="scroll-row w-full text-start px-[16px] py-[11px] rounded-[14px] flex items-center justify-between gap-[12px] text-[14px] leading-[1.4] bg-transparent hover:bg-[#FFFFFF] cursor-pointer transition-colors"
                     >
-                      <span className="font-medium text-[#1D2433]">{city.name}</span>
-                      <span className="text-[#4A5568]">{city.state}</span>
+                      <span className="font-medium text-[#1D2433]">{place.name}</span>
+                      <span className="text-[#4A5568]">{place.admin1 ?? place.country ?? ''}</span>
                     </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              filteredCities.length > 0 && (
+                <ul
+                  aria-label="Suggested cities or towns"
+                  className="max-h-[180px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px] list-none m-0"
+                >
+                  {filteredCities.map((city) => (
+                    <li key={`${city.name}-${city.state}`}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCityInput(city.name);
+                          setSelectedRegion(city.state);
+                          setSelectedCoords(city.coords);
+                          setStep(3);
+                        }}
+                        className="scroll-row w-full text-start px-[16px] py-[11px] rounded-[14px] flex items-center justify-between gap-[12px] text-[14px] leading-[1.4] bg-transparent hover:bg-[#FFFFFF] cursor-pointer transition-colors"
+                      >
+                        <span className="font-medium text-[#1D2433]">{city.name}</span>
+                        <span className="text-[#4A5568]">{city.state}</span>
+                      </button>
+                    </li>
                   ))}
-                </div>
+                </ul>
               )
             )}
 
@@ -487,36 +495,36 @@ export function SetupModal({
               )}
             </div>
 
-            <div
-              role="list"
+            <ul
               aria-label="Languages"
-              className="max-h-[264px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px]"
+              className="max-h-[264px] fast-scroll rounded-[20px] bg-[#F8FAFD] p-[6px] space-y-[4px] list-none m-0"
             >
               {filteredLanguages.length === 0 ? (
-                <div className="px-[16px] py-[14px] text-[14px] text-[#4A5568]">
+                <li className="px-[16px] py-[14px] text-[14px] text-[#4A5568]">
                   No matching languages found.
-                </div>
+                </li>
               ) : (
                 filteredLanguages.map((language) => {
                   const isCurrent = language === selectedLanguage;
                   return (
-                    <button
-                      key={language}
-                      type="button"
-                      onClick={() => handleSelectLanguage(language)}
-                      className={`scroll-row w-full text-start px-[16px] py-[12px] rounded-[14px] flex items-center justify-between gap-[12px] text-[15px] leading-[1.4] cursor-pointer transition-colors ${
-                        isCurrent
-                          ? 'bg-[#E8F0FE] text-[#174EA6] font-semibold'
-                          : 'bg-transparent text-[#1D2433] font-normal hover:bg-[#FFFFFF]'
-                      }`}
-                    >
-                      <span>{language}</span>
-                      <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[#1565D8]">→</span>
-                    </button>
+                    <li key={language}>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectLanguage(language)}
+                        className={`scroll-row w-full text-start px-[16px] py-[12px] rounded-[14px] flex items-center justify-between gap-[12px] text-[15px] leading-[1.4] cursor-pointer transition-colors ${
+                          isCurrent
+                            ? 'bg-[#E8F0FE] text-[#174EA6] font-semibold'
+                            : 'bg-transparent text-[#1D2433] font-normal hover:bg-[#FFFFFF]'
+                        }`}
+                      >
+                        <span>{language}</span>
+                        <span aria-hidden="true" className="inline-block rtl:rotate-180 text-[#1565D8]">→</span>
+                      </button>
+                    </li>
                   );
                 })
               )}
-            </div>
+            </ul>
           </div>
         )}
 

@@ -340,7 +340,7 @@ export function ReliefColumn({
   }
 
   return (
-    <section aria-labelledby="relief-heading" className="w-full">
+    <section aria-label="Relief categories and services" className="w-full">
       {/* Stage 1: Cheerful 3x3 Material Design 3 pastel tiles (zero wireframe borders) */}
       {stage === 'categories' && (
         <div
@@ -383,9 +383,9 @@ export function ReliefColumn({
               <div className="w-[44px] h-[44px] rounded-[14px] bg-[#FFFFFF] shadow-[0_2px_6px_rgba(29,36,51,0.06)] flex items-center justify-center shrink-0">
                 <CategorySpotIcon categoryId={selectedCategory.id} size={28} />
               </div>
-              <span className="font-heading text-[20px] font-bold leading-[1.25] text-[#1D2433]">
+              <h2 className="font-heading text-[20px] font-bold leading-[1.25] text-[#1D2433]">
                 {selectedCategory.title}
-              </span>
+              </h2>
             </div>
             <div className="flex flex-wrap items-center gap-[8px] shrink-0">
               {selectedCategory?.id === 'domestic-violence' && (
@@ -456,14 +456,14 @@ export function ReliefColumn({
                   <div className="w-[44px] h-[44px] rounded-[14px] bg-[#FFFFFF] shadow-[0_2px_6px_rgba(29,36,51,0.06)] flex items-center justify-center shrink-0">
                     <CategorySpotIcon categoryId={selectedCategory.id} size={28} />
                   </div>
-                  <span className="font-heading text-[20px] font-bold leading-[1.25] text-[#1D2433]">
+                  <h2 className="font-heading text-[20px] font-bold leading-[1.25] text-[#1D2433]">
                     {selectedCategory.title}
-                  </span>
+                  </h2>
                 </>
               ) : (
-                <span className="font-heading text-[20px] font-bold leading-[1.25] text-[#1D2433]">
+                <h2 className="font-heading text-[20px] font-bold leading-[1.25] text-[#1D2433]">
                   {submittedSearch}
-                </span>
+                </h2>
               )}
             </div>
             <div className="flex flex-wrap items-center gap-[8px] shrink-0">
@@ -551,7 +551,7 @@ export function ReliefColumn({
                   );
                 })}
               </div>
-              <span className="text-[13px] sm:text-[14px] font-medium text-[#4A5568] tabular-nums">
+              <span role="status" aria-live="polite" aria-atomic="true" className="text-[13px] sm:text-[14px] font-medium text-[#4A5568] tabular-nums">
                 {results.length} {results.length === 1 ? 'service' : 'services'} for {locationDisplay}
               </span>
             </div>
@@ -576,7 +576,7 @@ export function ReliefColumn({
                         : 'bg-[#F4F7FC] text-[#1D2433] hover:bg-[#E6F4EA] hover:text-[#137333]'
                     }`}
                   >
-                    <span className={isSelected ? 'text-[#FFFFFF]' : 'text-[#1E8E3E]'}>
+                    <span className={isSelected ? 'text-[#FFFFFF]' : 'text-[#137333]'}>
                       <AccessFeatureIcon type={option.type} />
                     </span>
                     <span>{option.label}</span>
@@ -602,7 +602,7 @@ export function ReliefColumn({
                 <TransitIcon />
                 <CarIcon />
               </span>
-              <span>
+              <span aria-live="polite">
                 {geoStatus === 'active' && geoNotice
                   ? geoNotice
                   : geoStatus === 'denied' && geoNotice
@@ -666,6 +666,7 @@ export function ReliefColumn({
             <div className="flex flex-col gap-[16px]" data-testid="service-results-list">
               {results.map((service) => {
                 const isSaved = savedIdSet.has(service.id);
+                const saveLabel = isSaved ? ui['action.saved'] : ui['action.save'];
                 const travel = effectiveCoords ? estimateTravelTimes(effectiveCoords, service.coords) : null;
                 const isShareOpen = expandedShareId === service.id || Boolean(openedServiceIds[service.id]);
 
@@ -700,8 +701,8 @@ export function ReliefColumn({
                           aria-expanded={isShareOpen}
                           aria-label={
                             aiPromptsEnabled
-                              ? `Share or copy AI prompt for ${service.name}`
-                              : `Share ${service.name}`
+                              ? `${ui['action.share']} or copy AI prompt (${service.name})`
+                              : `${ui['action.share']} (${service.name})`
                           }
                           className={`inline-flex items-center gap-[6px] h-[34px] sm:h-[38px] px-[12px] sm:px-[14px] rounded-full text-[13px] sm:text-[14px] font-semibold leading-none whitespace-nowrap cursor-pointer transition-colors ${
                             isShareOpen
@@ -715,11 +716,7 @@ export function ReliefColumn({
                         <button
                           type="button"
                           onClick={() => onToggleSave(service.id)}
-                          aria-label={
-                            isSaved
-                              ? `Remove ${service.name} from My List`
-                              : `Save ${service.name} to My List`
-                          }
+                          aria-label={`${saveLabel} (${service.name})`}
                           aria-pressed={isSaved}
                           title={isSaved ? 'Saved in My List' : 'Save to My List'}
                           className={`h-[34px] sm:h-[38px] px-[12px] sm:px-[14px] rounded-full text-[13px] sm:text-[14px] font-semibold leading-none whitespace-nowrap cursor-pointer transition-colors ${
@@ -728,7 +725,7 @@ export function ReliefColumn({
                               : 'bg-[#FFFFFF] text-[#174EA6] hover:bg-[#E8F0FE]'
                           }`}
                         >
-                          {isSaved ? ui['action.saved'] : ui['action.save']}
+                          {saveLabel}
                         </button>
                       </div>
                     </div>
@@ -782,7 +779,7 @@ export function ReliefColumn({
                           key={feature.label}
                           className="inline-flex items-center gap-[5px] sm:gap-[6px] px-[10px] sm:px-[12px] py-[5px] sm:py-[6px] rounded-full bg-[#FFFFFF] text-[12px] sm:text-[13px] font-medium leading-none text-[#1D2433] whitespace-nowrap"
                         >
-                          <span className="text-[#1E8E3E]">
+                          <span className="text-[#137333]">
                             <AccessFeatureIcon type={feature.type} />
                           </span>
                           <span>

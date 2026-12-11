@@ -18,6 +18,7 @@ const {
 
 const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://ensoarchive.info').toString();
 const siteOrigin = new URL(Astro.site ?? 'https://ensoarchive.info').origin;
+const ogImageUrl = new URL('/og-image.png', Astro.site ?? 'https://ensoarchive.info').toString();
 
 const schemaGraph = {
   '@context': 'https://schema.org',
@@ -76,6 +77,7 @@ const schemaGraph = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#EEF5FF" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -88,7 +90,12 @@ const schemaGraph = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The ENSO Archive, free verified local El Niño relief directory and climate guide" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schemaGraph)} />

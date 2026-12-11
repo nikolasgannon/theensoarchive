@@ -139,7 +139,12 @@ export function EnsoGuideView({ country }: EnsoGuideViewProps) {
                 </p>
               </div>
 
-              <div className="relative pt-[8px] pb-[4px]">
+              <div
+                dir="ltr"
+                role="img"
+                aria-label={`Pacific ocean temperature gauge showing ${latestOni.phase} at ${latestOni.anomaly > 0 ? '+' : ''}${latestOni.anomaly.toFixed(1)} degrees Celsius anomaly`}
+                className="relative pt-[8px] pb-[4px]"
+              >
                 <div
                   aria-hidden="true"
                   className="h-[14px] w-full rounded-full bg-gradient-to-r from-[#1A73E8] via-[#34A853] via-50% to-[#EA4335]"

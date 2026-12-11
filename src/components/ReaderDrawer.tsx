@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ENSO_TOPICS, getRegionalRisk } from '../data/ensoGuide';
 import type { EnsoTopic, UpdateItem, UserSettings } from '../types';
 import {
@@ -8,6 +8,7 @@ import {
   copyTextToClipboard,
   shareOrCopyLink,
 } from '../utils/share';
+import { useDialogFocus } from '../utils/useDialogFocus';
 import { ShareIcon } from './CategoryIcons';
 
 export type ReaderContent =
@@ -31,6 +32,9 @@ export function ReaderDrawer({
   const aiPromptsEnabled = Boolean(settings.aiPromptsEnabled);
   const [copiedShare, setCopiedShare] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useDialogFocus(Boolean(content), panelRef);
 
   useEffect(() => {
     setCopiedShare(false);
@@ -73,7 +77,11 @@ export function ReaderDrawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-[680px] h-full bg-[#FFFFFF] sm:rounded-s-[28px] shadow-[-12px_0_40px_rgba(29,36,51,0.16)] flex flex-col text-start overflow-hidden">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="w-full max-w-[680px] h-full bg-[#FFFFFF] sm:rounded-s-[28px] shadow-[-12px_0_40px_rgba(29,36,51,0.16)] flex flex-col text-start overflow-hidden"
+      >
         <div className="bg-[#F7FAFF] px-[24px] py-[16px] flex items-center justify-between gap-[16px]">
           <button
             type="button"
