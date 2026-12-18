@@ -75,6 +75,7 @@ test('getTranslateBannerCopy returns null for English and native-language transl
   assert.equal(es.dir, 'ltr');
   assert.equal(es.lang, 'es');
   assert.match(es.url, /tl=es/);
+  assert.ok(es.url.includes(`u=${encodeURIComponent('https://www.ensoarchive.info/')}`));
   assert.match(es.buttonLabel, /Traducir/);
 
   const ar = getTranslateBannerCopy('Arabic');

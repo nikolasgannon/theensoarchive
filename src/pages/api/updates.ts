@@ -66,7 +66,7 @@ async function fetchSingleFeed(feed: FeedSource, maxItems = 3): Promise<UpdateIt
     const response = await fetch(feed.url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'TheENSOArchive/1.0 (+https://ensoarchive.info)',
+        'User-Agent': 'TheENSOArchive/1.0 (+https://www.ensoarchive.info)',
         Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml',
       },
     });
@@ -199,6 +199,7 @@ export const GET: APIRoute = async ({ url }) => {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=600',
+        'X-Robots-Tag': 'noindex, nofollow',
       },
     },
   );

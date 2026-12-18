@@ -1,6 +1,6 @@
 # Repository rules for `theensoarchive`
 
-This repository builds [ensoarchive.info](https://ensoarchive.info).
+This repository builds [ensoarchive.info](https://www.ensoarchive.info/).
 
 - **Astro 7 only** Keep the site on Astro 7 with `@astrojs/react`, `@astrojs/vercel`, `@astrojs/sitemap`, and `@tailwindcss/vite`. Do not wrap it in Express or standalone Vite.
 - **Verified sources only** Keep external data snapshots in `src/data/sources/` and keep server-only live feed fallbacks (`gdacs_alerts.json`, `nasa_eonet_live.json`, `reliefweb_disasters.json`) out of the client bundle. Open and verify every official link and phone number you add.

@@ -1,6 +1,6 @@
 # Data sources
 
-All external data snapshots used by [ensoarchive.info](https://ensoarchive.info) live here.
+All external data snapshots used by [ensoarchive.info](https://www.ensoarchive.info/) live here.
 
 ## Static snapshots
 
