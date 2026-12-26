@@ -1,6 +1,6 @@
 # Contributing to The ENSO Archive
 
-Thanks for helping keep The ENSO Archive accurate, local, and easy for anyone in the world to use. Every change is reviewed before it goes live on [ensoarchive.info](https://ensoarchive.info).
+Thanks for helping keep The ENSO Archive accurate, local, and easy for anyone in the world to use. Every change is reviewed before it goes live on [ensoarchive.info](https://www.ensoarchive.info/).
 
 ## No coding needed
 

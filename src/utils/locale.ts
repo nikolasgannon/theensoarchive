@@ -399,7 +399,7 @@ export function getTranslateBannerCopy(
 
   const { lang, dir } = getLanguageLocale(clean);
   const tl = GOOGLE_TRANSLATE_CODE_OVERRIDES[lang] ?? lang;
-  const url = `https://translate.google.com/translate?sl=en&tl=${encodeURIComponent(tl)}&u=${encodeURIComponent('https://ensoarchive.info')}`;
+  const url = `https://translate.google.com/translate?sl=en&tl=${encodeURIComponent(tl)}&u=${encodeURIComponent('https://www.ensoarchive.info/')}`;
   const nativeCopy = NATIVE_TRANSLATE_STRINGS[clean.toLowerCase()];
 
   return {

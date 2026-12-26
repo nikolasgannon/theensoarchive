@@ -16,9 +16,10 @@ const {
   canonicalPath = '/',
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://ensoarchive.info').toString();
-const siteOrigin = new URL(Astro.site ?? 'https://ensoarchive.info').origin;
-const ogImageUrl = new URL('/og-image.png', Astro.site ?? 'https://ensoarchive.info').toString();
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://www.ensoarchive.info').toString();
+const siteOrigin = new URL(Astro.site ?? 'https://www.ensoarchive.info').origin;
+const siteRootUrl = `${siteOrigin}/`;
+const ogImageUrl = `${siteOrigin}/og-image.png`;
 
 const schemaGraph = {
   '@context': 'https://schema.org',
@@ -26,7 +27,7 @@ const schemaGraph = {
     {
       '@type': 'WebSite',
       '@id': `${siteOrigin}/#website`,
-      url: siteOrigin,
+      url: siteRootUrl,
       name: 'The ENSO Archive',
       alternateName: 'ENSO Archive',
       description,
@@ -37,7 +38,7 @@ const schemaGraph = {
       '@type': 'Organization',
       '@id': `${siteOrigin}/#organization`,
       name: 'The ENSO Archive',
-      url: siteOrigin,
+      url: siteRootUrl,
       description,
       sameAs: ['https://github.com/nikolasgannon/theensoarchive'],
       founder: [

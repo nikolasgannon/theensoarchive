@@ -17,7 +17,7 @@ export const prerender = false;
 
 const CACHE_TTL_MS = 60 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 6000;
-const USER_AGENT = 'TheENSOArchive/1.0 (+https://ensoarchive.info)';
+const USER_AGENT = 'TheENSOArchive/1.0 (+https://www.ensoarchive.info)';
 
 const GDACS_URL = 'https://www.gdacs.org/xml/rss.xml';
 const NASA_EONET_URL =
@@ -111,6 +111,7 @@ export const GET: APIRoute = async () => {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=600',
+      'X-Robots-Tag': 'noindex, nofollow',
     },
   });
 };

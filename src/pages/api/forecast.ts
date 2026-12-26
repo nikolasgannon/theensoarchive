@@ -30,7 +30,7 @@ async function fetchJsonWithTimeout<T>(url: string, timeoutMs: number): Promise<
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'TheENSOArchive/1.0 (+https://ensoarchive.info)',
+        'User-Agent': 'TheENSOArchive/1.0 (+https://www.ensoarchive.info)',
         Accept: 'application/json',
       },
     });
@@ -84,6 +84,7 @@ export const GET: APIRoute = async ({ url }) => {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=1800',
+        'X-Robots-Tag': 'noindex, nofollow',
       },
     });
   }
@@ -97,6 +98,7 @@ export const GET: APIRoute = async ({ url }) => {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=1800',
+        'X-Robots-Tag': 'noindex, nofollow',
       },
     });
   }
@@ -117,6 +119,7 @@ export const GET: APIRoute = async ({ url }) => {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'public, s-maxage=900',
+        'X-Robots-Tag': 'noindex, nofollow',
       },
     });
   }
@@ -134,6 +137,7 @@ export const GET: APIRoute = async ({ url }) => {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'public, s-maxage=900',
+        'X-Robots-Tag': 'noindex, nofollow',
       },
     });
   }
@@ -157,6 +161,7 @@ export const GET: APIRoute = async ({ url }) => {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=1800',
+      'X-Robots-Tag': 'noindex, nofollow',
     },
   });
 };
