@@ -52,7 +52,11 @@ export function SetupModal({
   const [detectedLanguage, setDetectedLanguage] = useState('English');
   const panelRef = useRef<HTMLDivElement>(null);
 
-  useDialogFocus(isOpen, panelRef, 'input, button');
+  useDialogFocus(isOpen, panelRef, {
+    initialFocusSelector: 'input:not([disabled])',
+    onEscape: canClose ? onClose : undefined,
+    refocusKey: step,
+  });
 
   useEffect(() => {
     if (isOpen) {
@@ -117,17 +121,6 @@ export function SetupModal({
       controller.abort();
     };
   }, [isOpen, step, selectedCountry, cityInput]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape' && canClose) {
-        onClose();
-      }
-    }
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, canClose, onClose]);
 
   const filteredCountries = useMemo(() => filterCountryOptions(countrySearch), [countrySearch]);
 
@@ -377,7 +370,9 @@ export function SetupModal({
             </div>
 
             {isSearchingGeo && (
-              <p className="text-[13px] text-[#4A5568]">Searching places...</p>
+              <p role="status" aria-live="polite" className="text-[13px] text-[#4A5568]">
+                Searching places...
+              </p>
             )}
 
             {geoResults.length > 0 ? (

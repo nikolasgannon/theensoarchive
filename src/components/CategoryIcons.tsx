@@ -102,8 +102,8 @@ export function CategorySpotIcon({
     case 'work-learning':
       return (
         <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true" className="shrink-0">
-          <rect x="14" y="6.5" width="12" height="7" rx="3" fill="#1E8E3E" />
-          <rect x="5" y="11.5" width="30" height="23" rx="6.5" fill="#1E8E3E" />
+          <rect x="14" y="6.5" width="12" height="7" rx="3" fill="#137333" />
+          <rect x="5" y="11.5" width="30" height="23" rx="6.5" fill="#137333" />
           <path d="M5 18C5 14.4 7.9 11.5 11.5 11.5H28.5C32.1 11.5 35 14.4 35 18V20.5H5V18Z" fill="#A8DAB5" />
           <rect x="16.5" y="17.5" width="7" height="5.5" rx="2.5" fill="#137333" />
         </svg>

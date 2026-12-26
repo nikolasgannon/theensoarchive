@@ -667,6 +667,7 @@ export function ReliefColumn({
               {results.map((service) => {
                 const isSaved = savedIdSet.has(service.id);
                 const saveLabel = isSaved ? ui['action.saved'] : ui['action.save'];
+                const saveAriaLabel = saveLabel.replace(/[+✓]/g, '').trim();
                 const travel = effectiveCoords ? estimateTravelTimes(effectiveCoords, service.coords) : null;
                 const isShareOpen = expandedShareId === service.id || Boolean(openedServiceIds[service.id]);
 
@@ -716,7 +717,7 @@ export function ReliefColumn({
                         <button
                           type="button"
                           onClick={() => onToggleSave(service.id)}
-                          aria-label={`${saveLabel} (${service.name})`}
+                          aria-label={`${saveAriaLabel} (${service.name})`}
                           aria-pressed={isSaved}
                           title={isSaved ? 'Saved in My List' : 'Save to My List'}
                           className={`h-[34px] sm:h-[38px] px-[12px] sm:px-[14px] rounded-full text-[13px] sm:text-[14px] font-semibold leading-none whitespace-nowrap cursor-pointer transition-colors ${
@@ -746,7 +747,7 @@ export function ReliefColumn({
                             className="inline-flex items-center gap-[6px] h-[34px] sm:h-[36px] px-[12px] sm:px-[14px] rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-[13px] sm:text-[14px] font-bold leading-none text-[#174EA6] no-underline whitespace-nowrap transition-colors"
                           >
                             <PhoneIcon />
-                            <span translate="no">Call {service.phone}</span>
+                            <span translate="no" dir="ltr">Call {service.phone}</span>
                           </a>
                         </div>
                       )}

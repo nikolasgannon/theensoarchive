@@ -34,23 +34,12 @@ export function ReaderDrawer({
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  useDialogFocus(Boolean(content), panelRef);
+  useDialogFocus(Boolean(content), panelRef, { onEscape: onClose });
 
   useEffect(() => {
     setCopiedShare(false);
     setCopiedPrompt(false);
   }, [content]);
-
-  useEffect(() => {
-    if (!content) return;
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    }
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [content, onClose]);
 
   if (!content) return null;
 
@@ -80,7 +69,7 @@ export function ReaderDrawer({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="w-full max-w-[680px] h-full bg-[#FFFFFF] sm:rounded-s-[28px] shadow-[-12px_0_40px_rgba(29,36,51,0.16)] flex flex-col text-start overflow-hidden"
+        className="w-full max-w-[680px] h-full bg-[#FFFFFF] sm:rounded-s-[28px] ltr:shadow-[-12px_0_40px_rgba(29,36,51,0.16)] rtl:shadow-[12px_0_40px_rgba(29,36,51,0.16)] flex flex-col text-start overflow-hidden"
       >
         <div className="bg-[#F7FAFF] px-[24px] py-[16px] flex items-center justify-between gap-[16px]">
           <button

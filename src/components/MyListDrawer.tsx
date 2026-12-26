@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { ReliefService, UserSettings } from '../types';
 import {
   buildSavedListLanguagePrompt,
@@ -35,18 +35,7 @@ export function MyListDrawer({
   const [copiedAllPrompt, setCopiedAllPrompt] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  useDialogFocus(isOpen, panelRef);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    }
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  useDialogFocus(isOpen, panelRef, { onEscape: onClose });
 
   if (!isOpen) return null;
 
@@ -95,7 +84,7 @@ export function MyListDrawer({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="w-full max-w-[480px] h-full bg-[#F7FAFF] sm:rounded-s-[28px] shadow-[-12px_0_40px_rgba(29,36,51,0.16)] flex flex-col text-start overflow-hidden"
+        className="w-full max-w-[480px] h-full bg-[#F7FAFF] sm:rounded-s-[28px] ltr:shadow-[-12px_0_40px_rgba(29,36,51,0.16)] rtl:shadow-[12px_0_40px_rgba(29,36,51,0.16)] flex flex-col text-start overflow-hidden"
       >
         <div className="bg-[#FFFFFF] px-[24px] py-[18px] flex items-center justify-between gap-[16px]">
           <h2
